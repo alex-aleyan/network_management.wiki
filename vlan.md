@@ -184,14 +184,15 @@ Spanning Tree Types:
   * Good to enable **portfast** on interfaces that are connected to **hosts**.
   * Do __**NOT**__ enable **portfast** on an interface to another **hub** or **switch**.
 
-  sw1(configure)# interface Eth1/6
-  sw1(configure-if)# spanning-tree portfast
-
-  sw1(configure)# spanning-tree portfast default #enable portfast globally for interfaces running in access mode
-
-  sw1# debug spanning-tree events
-  sw1# show spanning-tree detail
+    ```
+    sw1(configure)# interface Eth1/6
+    sw1(configure-if)# spanning-tree portfast
   
+    sw1(configure)# spanning-tree portfast default #enable portfast globally for interfaces running in access mode
+  
+    sw1# debug spanning-tree events
+    sw1# show spanning-tree detail
+    ```
 
 ### Rapid Spanning Tree Protocol (RSTP):
   * is an evolution of the original (classic) spanning tree protocol.
@@ -200,8 +201,9 @@ Spanning Tree Types:
     * **Learning**
     * **Forwarding**
 
-^    Port States    ^^^^
-^  Classic State:  ^  Rapid State:   ^  Port Active in Topology:  ^  Learn MAC Addresses  ^
+|  Port States |  |  |  |
+| --- | --- | --- | --- |
+|  Classic State:  |  Rapid State:   |  Port Active in Topology:  |  Learn MAC Addresses  |
 |  Blocking  |  Discarding  |  No  |  No  |
 |  Listening  |  Discarding  |  Yes for Classic, No for Rapid  |  No  |
 |  Learning  |  Learning  |  Yes  |  Yes  |
