@@ -18,16 +18,20 @@
     show interface Eth1/49 trunk
     ```
 1. Creating a VLAN:
-  switch# configure terminal
-  switch(config)# vlan <vlan_number>
-                  vlan 4
-  switch(config-vlan)# name EngineeringPCs
 
+    ```
+    switch# configure terminal
+    switch(config)# vlan <vlan_number>
+                    vlan 4
+    switch(config-vlan)# name EngineeringPCs
+    ```
 1. Deleting a VLAN:
-  switch# configure terminal  
-  switch(config)# no vlan <vlan_number>
-                  no vlan 
 
+    ```
+    switch# configure terminal  
+    switch(config)# no vlan <vlan_number>
+                    no vlan 
+    ```
 1. Configuring VLAN:
 
     ```
