@@ -154,27 +154,29 @@ Spanning Tree Types:
     * The **Root Port** on a switch is the port facing the **Root Switch**
     * The **Root Port** is shortest path to the **Root Switch**.
 
-^    Cost Calculation    ^^
-^  Bandwidth:  ^  Cost:  ^
-|  10 Mbit    |  100  |
-|  100 Mbit   |  19   |
-|  1000 Mbit  |  4    |
+  * Cost Calculation:
 
-  show spanning-tree
-    Priority: as explaind in Bridge ID
-    MAC: is the mac address of the port.
-    Cost: 37 the cost of reaching the root bridge from this switch's perspective.
-    Port: 37 (Eth0/5) specifies the cost again and the port used to reach the Root Switch.
-    Bridge ID Priority: 35687 (priority 35686 sys-id-ext 40) where first numeral is the actual priority used and obtained by adding the vlan number 40 to the configured priority 35686 (35687=35686+40).
+    |  Bandwidth: |  Cost:  |
+    |  10 Mbit    |  100  |
+    |  100 Mbit   |  19   |
+    |  1000 Mbit  |  4    |
 
-  show spanning-tree vlan 31
-  debug spanning-tree events
-
-  show mac address-table
-  show mac address-table dynamic #shows table of learned MACs
-  show mac address-table interface aging-time #shows how long learned MAC is stored in the table!
-  show mac address-table interface Eth1/6
-
+    ```
+    show spanning-tree
+      Priority: as explaind in Bridge ID
+      MAC: is the mac address of the port.
+      Cost: 37 the cost of reaching the root bridge from this switch's perspective.
+      Port: 37 (Eth0/5) specifies the cost again and the port used to reach the Root Switch.
+      Bridge ID Priority: 35687 (priority 35686 sys-id-ext 40) where first numeral is the actual priority used and obtained by adding the vlan number 40 to the configured priority 35686 (35687=35686+40).
+  
+    show spanning-tree vlan 31
+    debug spanning-tree events
+  
+    show mac address-table
+    show mac address-table dynamic #shows table of learned MACs
+    show mac address-table interface aging-time #shows how long learned MAC is stored in the table!
+    show mac address-table interface Eth1/6
+    ```
 ### Port Fast:
   * Cisco proprietary solution to deal with **spanning-tree topology changes**.
   * **Portfast** does two things for us:
