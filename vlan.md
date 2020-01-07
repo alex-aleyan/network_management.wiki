@@ -308,7 +308,7 @@ Spanning Tree Types:
         * ''spanning tree mst 0 priority 4096''
         * ''spanning tree mode mst''
 
-
+```
   show spanning-tree summary #check the mode field!
   show spanning-tree mst
   show spanning-tree mst configuration
@@ -345,6 +345,8 @@ Spanning Tree Types:
   show spanning-tree mst 1
   show spanning-tree mst 2
   show spanning-tree mst configuration
+```
+
 ### Spanning-Tree BPDUGuard:
   * Helps you protect your spanning-tree topology from **hostile root** (this **hostile root** sends **PBDU**s to become a **root**) by blocking this hostile **BPDU**s.
   * **BPDUguard**: puts the interface into **err-disable mode** if **BPDU**s are received on the interface with the **__BPDUguard configured__**.
