@@ -29,46 +29,49 @@
                   no vlan 
 
 1. Configuring VLAN:
-  switch# configure terminal
-  switch(config)# vlan <vlan_number>
-                  vlan 4
-  switch(config-vlan)# name <name>
-  switch(config-vlan)# state active|suspended
-                       state active
 
+    ```
+    switch# configure terminal
+    switch(config)# vlan <vlan_number>
+                    vlan 4
+    switch(config-vlan)# name <name>
+    switch(config-vlan)# state active|suspended
+                       state active
+    ```
     1. Adding an **access port** (Single VLAN on a port) to a created VLAN:
 
-  switch(config-if)# show interface Eth1/49 switchport
-  
-  switch# configure terminal 
-  switch(config)# interface ethernet Eth1/49
-  switch(config-if)# switchport mode access #configure the interface as access port
-  switch(config-if)# switchport access vlan 50
-  
-  switch(config-if)# show interface Eth1/49
-  switch(config-if)# show interface Eth1/49 switchport
-
-
+        ```
+        switch(config-if)# show interface Eth1/49 switchport
+        
+        switch# configure terminal 
+        switch(config)# interface ethernet Eth1/49
+        switch(config-if)# switchport mode access #configure the interface as access port
+        switch(config-if)# switchport access vlan 50
+        
+        switch(config-if)# show interface Eth1/49
+        switch(config-if)# show interface Eth1/49 switchport
+        ```
     1. Adding **trunk port** (Multiple VLANs on a single port) there are 2 trunking protocols: **802.1Q** and CISCO's **ISL**):  
 
-  switch(config)#show interfaces eth1/49 switchport
-  
-  switch(config)# interface ethernet eth1/49
-  switch(config-if)# switchport trunk encapsulation dot1q
-  switch(config-if)# switchport mode trunk #configure the interface as trunk port
-  switch(config-if)# switchport trunk native vlan 50
-  switch(config-if)# switchport trunk allowed vlan 60
-  
-  Optionally configure to tag native VLANs: 
-  switch(config)# vlan dot1q tag native 
-  
-  Optionally disable Negotiation of Trunking: 
-  switch(config-if)#switchport nonegotiate
-  
-  switch(config-if)# show interface Eth1/49
-  switch(config)#show interfaces eth1/49 switchport
-  switch(config)#show interface eth1/49 trunk # shows interfaces in trunk mode
-
+        ```
+        switch(config)#show interfaces eth1/49 switchport
+        
+        switch(config)# interface ethernet eth1/49
+        switch(config-if)# switchport trunk encapsulation dot1q
+        switch(config-if)# switchport mode trunk #configure the interface as trunk port
+        switch(config-if)# switchport trunk native vlan 50
+        switch(config-if)# switchport trunk allowed vlan 60
+        
+        Optionally configure to tag native VLANs: 
+        switch(config)# vlan dot1q tag native 
+        
+        Optionally disable Negotiation of Trunking: 
+        switch(config-if)#switchport nonegotiate
+        
+        switch(config-if)# show interface Eth1/49
+        switch(config)#show interfaces eth1/49 switchport
+        switch(config)#show interface eth1/49 trunk # shows interfaces in trunk mode
+        ```
 1. Removing port from a VLAN:
   switch# configure terminal 
   switch(config)# interface ethernet <slot/port>
