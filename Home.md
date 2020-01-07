@@ -1,1 +1,1 @@
-Welcome to the network_management wiki!
+Cheat sheets on stuff I found online and and www.networklessons.com
