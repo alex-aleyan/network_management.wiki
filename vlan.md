@@ -9,12 +9,14 @@
 ### VLANs:
 1. VLAN info saved in **flash:vlan.dat** and this file can be deleted using **delete flash:vlan.dat** command.
 1. Show detail vlan info:
-  
+
+```
   show vlan   #shows interfaces in access mode
   show vlan id 30
   show interface Eth1/49 switchport
   show interface trunk vlan 30
   show interface Eth1/49 trunk
+```
 
 1. Creating a VLAN:
   switch# configure terminal
