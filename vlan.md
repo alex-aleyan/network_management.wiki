@@ -136,8 +136,6 @@ Spanning Tree Types:
 
   * When you bring a port up, the port goes thru the next state (during which Spanning Tree protocol determines the state of the port):
 
-|  Port States |  |  |  |
-
 |  State: | Forward Frames: | Learn MAC Addresses | Duration |
 | --- | --- | --- | --- |
 |  Blocking  |  No  |  No  |  20 sec (max age?)  |
