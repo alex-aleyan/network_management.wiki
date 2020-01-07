@@ -86,7 +86,6 @@
                        no switchport access vlan 4
     ```
 1.
-
     ```
     switch# show spanning-tree vlan 40
     ```
