@@ -85,7 +85,7 @@
     switch(config-if)# no switchport access vlan <vlan_number>
                        no switchport access vlan 4
     ```
-1.
+1. Pring spanning tree config:
     ```
     switch# show spanning-tree vlan 40
     ```
@@ -93,25 +93,25 @@
 ### Spanning Tree:
 
 Spanning Tree Types:
-  *Spanning Tree protocol runs on our switches to solve network topology loops.
-  *Spanning Tree protocol resolves loop by blocking redundant interfaces.
-  ***CST** (Common Spanning-Tree; old): Calculate a single spanning tree for all VLANs.
-  ***PVST** (Per VLAN Spanning-Tree; Cisco default) is the default Spanning Tree Protocol version on CISCO switches.
+  * Spanning Tree protocol runs on our switches to solve network topology loops.
+  * Spanning Tree protocol resolves loop by blocking redundant interfaces.
+  * **CST** (Common Spanning-Tree; old): Calculate a single spanning tree for all VLANs.
+  * **PVST** (Per VLAN Spanning-Tree; Cisco default) is the default Spanning Tree Protocol version on CISCO switches.
 
 ### Spanning Tree Protocolas:
-  ***BPDU** (Bridge Protocol Data Unit) : special frame originated from the **root switch** containing **MAC** and **Priority** which switches forward down to achieve a Spanning Tree network configuration.
+  * **BPDU** (Bridge Protocol Data Unit) : special frame originated from the **root switch** containing **MAC** and **Priority** which switches forward down to achieve a Spanning Tree network configuration.
     * **TCN** (Topology Change Notificatio; to root): 
       * special message switch advertises upstream towards the root to notify about topology change. 
       * Without this message, switches unaware of topology change will continue forwarding packets to the path that was broken.
       * With this message received, each switch reduces its **Aging Time** from 300 sec to 15 sec for the **MAC Address Table** ''show mac address-table interface aging-time''. If a switch has another port on the same VLAN in ALT mode, it will switch it to FWD mode!
       * ''debug spanning-tree events''
-    ***TCA** (topology change Acknowledgement): sent from the root to the non-root switch which originated the TCN.
+    * **TCA** (topology change Acknowledgement): sent from the root to the non-root switch which originated the TCN.
     * **TC** (topology change): 
       * sent from the root to all non-roots via both **forwarding** and **blocked** ports!
       * notifies about topology change. 
       * The rest of the switches on the network that receive **TC** will reduce **Aging Time** of the **MAC Address Table** from __300 sec to 15 secs__, and will flush their **MAC Address Tables**.
-  ***Bridge ID**: The **MAC Address** and **Priority** make up the **Bridge ID**. Bridge ID determines which switch will be the **ROOT** and which switch will be **NON-ROOT**.
-    ***Bridge ID=MAC + Bridge Priority** where __**LOWER** is wins the **root battle**__. First the Bridge Priorities of 2 switches are compared, if equal, the MACs are compared.
+  * **Bridge ID**: The **MAC Address** and **Priority** make up the **Bridge ID**. Bridge ID determines which switch will be the **ROOT** and which switch will be **NON-ROOT**.
+    * **Bridge ID=MAC + Bridge Priority** where __**LOWER** is wins the **root battle**__. First the Bridge Priorities of 2 switches are compared, if equal, the MACs are compared.
 
 ^  PBDU Packet:  ^^^^^^^^^^^^
 ^  Prot ID  ^  Prot Ver ID  ^  PBDU Type  ^  Flags  ^  Root ID  ^  Root Path Cost  ^  Bridge ID  ^  Port ID  ^  Message Age  ^  Max Age  ^  Hello Time  ^  Fwd Delay  ^
