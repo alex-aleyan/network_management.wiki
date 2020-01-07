@@ -113,11 +113,9 @@ Spanning Tree Types:
   * **Bridge ID**: The **MAC Address** and **Priority** make up the **Bridge ID**. Bridge ID determines which switch will be the **ROOT** and which switch will be **NON-ROOT**.
     * **Bridge ID=MAC + Bridge Priority** where __**LOWER** is wins the **root battle**__. First the Bridge Priorities of 2 switches are compared, if equal, the MACs are compared.
 
-
-|  PBDU Packet: |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Prot ID | Prot Ver ID  |  PBDU Type  |  Flags  |  Root ID  |  Root Path Cost  |  Bridge ID  |  Port ID  |  Message Age  |  Max Age  |  Hello Time  |  Fwd Delay  |
-
+        |  PBDU Packet: |  |  |  |  |  |  |  |  |  |  |  |
+        | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+        | Prot ID | Prot Ver ID  |  PBDU Type  |  Flags  |  Root ID  |  Root Path Cost  |  Bridge ID  |  Port ID  |  Message Age  |  Max Age  |  Hello Time  |  Fwd Delay  |
 
 ### Spanning Tree Interface States:
   * **Blocking State**: interface does not forward Ethernet Frames, nor it tries to Learn MAC Addresses.
