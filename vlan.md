@@ -1,13 +1,13 @@
 ### Ingress/Egress per port configuration:
-**Ingress**: \
+**Ingress**:
   * **Ingress Untagged** (same as **NativeVLAN **: incoming untagged packets on this port routed to the specified VLAN): For selected port, **Ingress Untagged** specifies the **VLAN** to which to forward **__Incoming Untagged Packets__**. Tells the switch to which VLAN an incoming untagged packet belongs.
-  * **Ingress Tagged** (incoming tagged packets routed to this VLAN; this configuration does not exist): if it comes tagged and the port configured to the tagged vlan, it will forward the tagged packet to the specified vlan. Otherwise, it drops the packet. \
-**Egress**: \
+  * **Ingress Tagged** (incoming tagged packets routed to this VLAN; this configuration does not exist): if it comes tagged and the port configured to the tagged vlan, it will forward the tagged packet to the specified vlan. Otherwise, it drops the packet.
+**Egress**:
   * **Egress Untagged** (outgoing packets from this VLAN will be untagged): for each port you can select one VLAN whose outgoing packets on the port are not tagged (e.g. because the host doesn't support it, or only one VLAN is required for example for a PC, printer, etc.) ;
-  * **Egress Tagged**(outgoing tagged packets on this port from the specified VLANs will be tagged): You have to tell the switch which VLANs to make available on the port and if more than one, all but one (Native) have to be tagged anyway. \
+  * **Egress Tagged**(outgoing tagged packets on this port from the specified VLANs will be tagged): You have to tell the switch which VLANs to make available on the port and if more than one, all but one (Native) have to be tagged anyway.
 
 ### VLANs:
-1. VLAN info saved in **flash:vlan.dat** and this file can be deleted using **delete flash:vlan.dat** command. \
+1. VLAN info saved in **flash:vlan.dat** and this file can be deleted using **delete flash:vlan.dat** command.
 1. Show detail vlan info:
   
   show vlan   #shows interfaces in access mode
