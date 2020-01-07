@@ -135,6 +135,7 @@ Spanning Tree Types:
   * **Forward Delay 15 sec** means the **Listening State** and the **Learning State** lasts for 15 seconds by default.
 
   * When you bring a port up, the port goes thru the next state (during which Spanning Tree protocol determines the state of the port):
+
 | Port States |  |  |  |
 | State: | Forward Frames: | Learn MAC Addresses | Duration |
 | --- | --- | --- | --- |
