@@ -157,6 +157,7 @@ Spanning Tree Types:
   * Cost Calculation:
 
     |  Bandwidth: |  Cost:  |
+    | --- | --- |
     |  10 Mbit    |  100  |
     |  100 Mbit   |  19   |
     |  1000 Mbit  |  4    |
