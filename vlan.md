@@ -115,8 +115,8 @@ Spanning Tree Types:
 
 |  PBDU Packet: |
 
-|  PBDU Packet: | | | | | | | | | | | |
-| ------------- | | | | | | | | | | | |
+|  PBDU Packet: |  |  |  |  |  |  |  |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Prot ID | Prot Ver ID  |  PBDU Type  |  Flags  |  Root ID  |  Root Path Cost  |  Bridge ID  |  Port ID  |  Message Age  |  Max Age  |  Hello Time  |  Fwd Delay  |
 
 
