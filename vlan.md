@@ -1,13 +1,13 @@
-====Ingress/Egress per port configuration:====
-**Ingress**: \\
+### Ingress/Egress per port configuration:
+**Ingress**: \
   * **Ingress Untagged** (same as **NativeVLAN **: incoming untagged packets on this port routed to the specified VLAN): For selected port, **Ingress Untagged** specifies the **VLAN** to which to forward **__Incoming Untagged Packets__**. Tells the switch to which VLAN an incoming untagged packet belongs.
-  * **Ingress Tagged** (incoming tagged packets routed to this VLAN; this configuration does not exist): if it comes tagged and the port configured to the tagged vlan, it will forward the tagged packet to the specified vlan. Otherwise, it drops the packet. \\
-**Egress**: \\
+  * **Ingress Tagged** (incoming tagged packets routed to this VLAN; this configuration does not exist): if it comes tagged and the port configured to the tagged vlan, it will forward the tagged packet to the specified vlan. Otherwise, it drops the packet. \
+**Egress**: \
   * **Egress Untagged** (outgoing packets from this VLAN will be untagged): for each port you can select one VLAN whose outgoing packets on the port are not tagged (e.g. because the host doesn't support it, or only one VLAN is required for example for a PC, printer, etc.) ;
-  * **Egress Tagged**(outgoing tagged packets on this port from the specified VLANs will be tagged): You have to tell the switch which VLANs to make available on the port and if more than one, all but one (Native) have to be tagged anyway. \\
+  * **Egress Tagged**(outgoing tagged packets on this port from the specified VLANs will be tagged): You have to tell the switch which VLANs to make available on the port and if more than one, all but one (Native) have to be tagged anyway. \
 
-====VLANs:====
-1. VLAN info saved in **flash:vlan.dat** and this file can be deleted using **delete flash:vlan.dat** command. \\
+### VLANs:
+1. VLAN info saved in **flash:vlan.dat** and this file can be deleted using **delete flash:vlan.dat** command. \
 1. Show detail vlan info:
   
   show vlan   #shows interfaces in access mode
@@ -76,14 +76,14 @@
                      
 6.
   switch# show spanning-tree vlan 40
-====Spanning Tree:====
+### Spanning Tree:
 Spanning Tree Types:
   *Spanning Tree protocol runs on our switches to solve network topology loops.
   *Spanning Tree protocol resolves loop by blocking redundant interfaces.
   ***CST** (Common Spanning-Tree; old): Calculate a single spanning tree for all VLANs.
   ***PVST** (Per VLAN Spanning-Tree; Cisco default) is the default Spanning Tree Protocol version on CISCO switches.
 
-====Spanning Tree Protocolas:====
+### Spanning Tree Protocolas:
   ***BPDU** (Bridge Protocol Data Unit) : special frame originated from the **root switch** containing **MAC** and **Priority** which switches forward down to achieve a Spanning Tree network configuration.
     * **TCN** (Topology Change Notificatio; to root): 
       * special message switch advertises upstream towards the root to notify about topology change. 
@@ -103,7 +103,7 @@ Spanning Tree Types:
 
 
 
-====Spanning Tree Interface States====
+### Spanning Tree Interface States
   * **Blocking State**: interface does not forward Ethernet Frames, nor it tries to Learn MAC Addresses.
   * **Listening State (15 sec)**: 
     * Only **ROOT** or **Designated Port** will move to the listening state. 
@@ -126,7 +126,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
 |  Learning  |  No  |  Yes  |  15 sec (Forward Delay)  |
 |  Forwarding  |  Yes  |  Yes  |  -  |
 
-====Spanning Tree Port Role:====
+### Spanning Tree Port Role:
   * **Designated Port (D)** is the **Forwarding Port**
   * **Root Port (R)** is the port facing the **Root Switch** 
   * **Alternate Port (A)** is the port blocked by spanning tree protocol.
@@ -158,7 +158,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   show mac address-table interface aging-time #shows how long learned MAC is stored in the table!
   show mac address-table interface Eth1/6
 
-====Port Fast:====
+### Port Fast:
   * Cisco proprietary solution to deal with **spanning-tree topology changes**.
   * **Portfast** does two things for us:
     * Interfaces with **portfast** enabled that come up will __go to forwarding mode immediately__, the interface will __skip the **listening** and **learning states**__.
@@ -175,7 +175,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   sw1# show spanning-tree detail
   
 
-====Rapid Spanning Tree Protocol (RSTP):====
+### Rapid Spanning Tree Protocol (RSTP):
   * is an evolution of the original (classic) spanning tree protocol.
   * Only has __3 port states__:
     * **Discarding**: combined the blocking and listening port states as the one state.
@@ -250,7 +250,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
         * Thus, instead of sending **topology change BPDU** back to the root, it's flooded throughout the network.
         * Compatibility, when **Rapid Spanning Tree** switch talks to **Classic Spanning Tree** switch, it all default to slower **Classing** one and all the **Rapid** features are gone. 
 
-====Multiple Spanning Tree (MST):====
+### Multiple Spanning Tree (MST):
   * Default Spanning Tree is either of these 2:
     * **PVST+** 
     * **RapidPVST+**
@@ -325,7 +325,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   show spanning-tree mst 1
   show spanning-tree mst 2
   show spanning-tree mst configuration
-====Spanning-Tree BPDUGuard:====
+### Spanning-Tree BPDUGuard:
   * Helps you protect your spanning-tree topology from **hostile root** (this **hostile root** sends **PBDU**s to become a **root**) by blocking this hostile **BPDU**s.
   * **BPDUguard**: puts the interface into **err-disable mode** if **BPDU**s are received on the interface with the **__BPDUguard configured__**.
   * __Never__ configure **BPDUguard** on an interface between **switches**; you should configure **BPDUguard** on the **interfaces** in **access mode** that connect to computers (**edge ports**).
@@ -339,7 +339,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   * Show info:
     * ''Switch()# show spanning-tree summary''
 
-====Spanning-Tree BPDUFilter:====
+### Spanning-Tree BPDUFilter:
   * The difference between **BPDUguard** and **BPDUFilter**:
     * The **BPDUguard** will put the interface that it receives the **BPDU**s on into the **err-disable mode**.
     * The **BPDUFilter** does __NOT__ put the **interface** into the **err-disable mode** but __filters off__ the **BPDU**s without any notification instead (**BPDUguard is preferred over BPDUFilter**).
@@ -354,7 +354,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   * Global Configuration (all portfast):
     * ''(config)# spanning-tree portfast bpdufilter default''
 
-====Spanning-Tree RootGuard:====
+### Spanning-Tree RootGuard:
   * RootGuard prevents a switch on a certain interface from becoming a root bridge. 
   * BPDUs are sent and processed normally but if a switch suddenly sends a BPDU with a superior bridge ID you won’t accept it as the root bridge.
   * Normally a switch with the best Bridge ID would become the root bridge, but if it's connected on an interface with the RootGuard enabled, it will now become a rood switch.
@@ -364,7 +364,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
   * Verify:
     * ''(config-if)# show spanning-tree inconsistentports''
 
-====Spanning-Tree LoopGuard and UDLD:====
+### Spanning-Tree LoopGuard and UDLD:
   * If one of the two fiber cables (transmit or receive) fails, a **unidirectional link failure** occurs which causes **__spanning tree loops__**.
   * The two protocols that can take care of the problem above:
     * **LoopGuard**
@@ -398,7 +398,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
 |  Protection against STP failures because no BPDUs are sent?  |  Yes  |  No  |
 |  Protection against miswiring?  |  No  |  Yes  |
 
-====Spanning-Tree UplinkFast:====
+### Spanning-Tree UplinkFast:
   * **Uplinkfast** was created to improve the convergence time of the **Spanning Tree**.
   * Remember that **BPDU**s are originated from the **root bridge**. If a switch received **BPDU**s on a given **interface**, it means the **switch** can reach the **root bridge** via that **interface**.
   * The interface goes thru Listening (+15 sec) and Learning (+15) state to end up in the forward state (thus it takes 30 secs to get to forwarding state).
@@ -411,7 +411,7 @@ When you bring a port up, the port goes thru the next state (during which Spanni
     * Per Interface: ''(config-if)# uplinkfast''
   * ''debug spanning-tree events''
 
-====Spanning-Tree Backbone Fast:====
+### Spanning-Tree Backbone Fast:
   * used to recover from an indirect link failure. Sw1 is root, Sw2 loses the links to Sw1 and assumes the role of the root, Sw3 has links to Sw1 and Sw2 and sees that Sw2's BPDUs are inferior to the Sw1's PBDUs. Sw3 will forward Sw1's BPDUs to Sw2.
   * Without backbone fast, spanning-tree discards the inferior BPDUs that a switch received and it will have to wait till the max age timer expires (20 seconds).
   * If we enable backbone fast, the switch will skip the max age timer so we can save 20 seconds of time and will forward ROOT's BPDUs to the Sw1 immediately.
