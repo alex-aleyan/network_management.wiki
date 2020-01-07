@@ -1,1 +1,1 @@
-Cheat sheets on stuff I found online and and www.networklessons.com
+Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly recommened!)
