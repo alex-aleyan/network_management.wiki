@@ -136,12 +136,12 @@ Spanning Tree Types:
 
   * When you bring a port up, the port goes thru the next state (during which Spanning Tree protocol determines the state of the port):
 
-|  State: | Forward Frames: | Learn MAC Addresses | Duration |
-| --- | --- | --- | --- |
-|  Blocking  |  No  |  No  |  20 sec (max age?)  |
-|  Listening  |  No  |  No  |  15 sec (Forward Delay)  |
-|  Learning  |  No  |  Yes  |  15 sec (Forward Delay)  |
-|  Forwarding  |  Yes  |  Yes  |  -  |
+    |  State: | Forward Frames: | Learn MAC Addresses | Duration |
+    | --- | --- | --- | --- |
+    |  Blocking  |  No  |  No  |  20 sec (max age?)  |
+    |  Listening  |  No  |  No  |  15 sec (Forward Delay)  |
+    |  Learning  |  No  |  Yes  |  15 sec (Forward Delay)  |
+    |  Forwarding  |  Yes  |  Yes  |  -  |
 
 ### Spanning Tree Port Role:
   * **Designated Port (D)** is the **Forwarding Port**
