@@ -77,14 +77,19 @@
         switch(config)#show interface eth1/49 trunk # shows interfaces in trunk mode
         ```
 1. Removing port from a VLAN:
-  switch# configure terminal 
-  switch(config)# interface ethernet <slot/port>
-                  interface ethernet 1/6
-  switch(config-if)# no switchport access vlan <vlan_number>
-                     no switchport access vlan 4
-                     
+
+    ```
+    switch# configure terminal 
+    switch(config)# interface ethernet <slot/port>
+                    interface ethernet 1/6
+    switch(config-if)# no switchport access vlan <vlan_number>
+                       no switchport access vlan 4
+    ```
 1.
-  switch# show spanning-tree vlan 40
+
+    ```
+    switch# show spanning-tree vlan 40
+    ```
 
 ### Spanning Tree:
 
