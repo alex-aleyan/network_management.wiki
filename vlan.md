@@ -16,18 +16,18 @@
   show interface trunk vlan 30
   show interface Eth1/49 trunk
 
-2. Creating a VLAN:
+1. Creating a VLAN:
   switch# configure terminal
   switch(config)# vlan <vlan_number>
                   vlan 4
   switch(config-vlan)# name EngineeringPCs
 
-2. Deleting a VLAN:
+1. Deleting a VLAN:
   switch# configure terminal  
   switch(config)# no vlan <vlan_number>
                   no vlan 
 
-3. Configuring VLAN:
+1. Configuring VLAN:
   switch# configure terminal
   switch(config)# vlan <vlan_number>
                   vlan 4
@@ -35,7 +35,7 @@
   switch(config-vlan)# state active|suspended
                        state active
 
-4.1 Adding an **access port** (Single VLAN on a port) to a created VLAN:
+    1. Adding an **access port** (Single VLAN on a port) to a created VLAN:
 
   switch(config-if)# show interface Eth1/49 switchport
   
@@ -48,7 +48,8 @@
   switch(config-if)# show interface Eth1/49 switchport
 
 
-4.2 Adding **trunk port** (Multiple VLANs on a single port) there are 2 trunking protocols: **802.1Q** and CISCO's **ISL**):  
+    1. Adding **trunk port** (Multiple VLANs on a single port) there are 2 trunking protocols: **802.1Q** and CISCO's **ISL**):  
+
   switch(config)#show interfaces eth1/49 switchport
   
   switch(config)# interface ethernet eth1/49
@@ -67,16 +68,18 @@
   switch(config)#show interfaces eth1/49 switchport
   switch(config)#show interface eth1/49 trunk # shows interfaces in trunk mode
 
-5. Removing port from a VLAN:
+1. Removing port from a VLAN:
   switch# configure terminal 
   switch(config)# interface ethernet <slot/port>
                   interface ethernet 1/6
   switch(config-if)# no switchport access vlan <vlan_number>
                      no switchport access vlan 4
                      
-6.
+1.
   switch# show spanning-tree vlan 40
+
 ### Spanning Tree:
+
 Spanning Tree Types:
   *Spanning Tree protocol runs on our switches to solve network topology loops.
   *Spanning Tree protocol resolves loop by blocking redundant interfaces.
@@ -103,7 +106,7 @@ Spanning Tree Types:
 
 
 
-### Spanning Tree Interface States
+### Spanning Tree Interface States:
   * **Blocking State**: interface does not forward Ethernet Frames, nor it tries to Learn MAC Addresses.
   * **Listening State (15 sec)**: 
     * Only **ROOT** or **Designated Port** will move to the listening state. 
