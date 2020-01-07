@@ -412,7 +412,8 @@ Spanning Tree Types:
       * Show:
         * ''# show udld fastEthernet 0/16''
 
-^  ^  LoopGuard  ^  UDLD  ^
+|  |  LoopGuard  |  UDLD  |
+| --- | --- | --- |
 |  Configuration  |  Global/per port  |  Global for fiber/per port  |
 |  Per VLAN?  |  Yes  |  No, per port  |
 |  Autorecovery?  |  Yes  |  Yes – requires err-disable timeout.  |
