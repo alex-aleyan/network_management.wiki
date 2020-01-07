@@ -103,8 +103,8 @@ Spanning Tree Types:
     * **TCN** (Topology Change Notificatio; to root): 
       * special message switch advertises upstream towards the root to notify about topology change. 
       * Without this message, switches unaware of topology change will continue forwarding packets to the path that was broken.
-      * With this message received, each switch reduces its **Aging Time** from 300 sec to 15 sec for the **MAC Address Table** ''show mac address-table interface aging-time''. If a switch has another port on the same VLAN in ALT mode, it will switch it to FWD mode!
-      * ''debug spanning-tree events''
+      * With this message received, each switch reduces its **Aging Time** from 300 sec to 15 sec for the **MAC Address Table** ```show mac address-table interface aging-time```. If a switch has another port on the same VLAN in ALT mode, it will switch it to FWD mode!
+      * ```debug spanning-tree events```
     * **TCA** (topology change Acknowledgement): sent from the root to the non-root switch which originated the TCN.
     * **TC** (topology change): 
       * sent from the root to all non-roots via both **forwarding** and **blocked** ports!
@@ -296,17 +296,17 @@ Spanning Tree Types:
       * **MST** uses the best **Bridge ID** of __any__ switch within its **region** as its __**Virtual Bridge ID**__.
       * The **sw3** thinks of **Region A** as a __one big switch__.
     * Get commands:
-      * ''show spanning-tree mst''
-      * ''show spanning-tree mst 1''
-      * ''show spanning-tree mst configuration''
+      * ```show spanning-tree mst```
+      * ```show spanning-tree mst 1```
+      * ```show spanning-tree mst configuration```
     * Set Commands:
-      * ''spanning-tree mst configuration''
-        * ''name poop''
-        * ''revision 1''
-        * ''instance 1 vlan 10,20,30''
-      * ''configure''
-        * ''spanning tree mst 0 priority 4096''
-        * ''spanning tree mode mst''
+      * ```spanning-tree mst configuration```
+        * ```name poop```
+        * ```revision 1```
+        * ```instance 1 vlan 10,20,30```
+      * ```configure```
+        * ```spanning tree mst 0 priority 4096```
+        * ```spanning tree mode mst```
 
 ```
   show spanning-tree summary #check the mode field!
@@ -352,14 +352,14 @@ Spanning Tree Types:
   * **BPDUguard**: puts the interface into **err-disable mode** if **BPDU**s are received on the interface with the **__BPDUguard configured__**.
   * __Never__ configure **BPDUguard** on an interface between **switches**; you should configure **BPDUguard** on the **interfaces** in **access mode** that connect to computers (**edge ports**).
   * To enable BPDUguard on an interface:
-    * ''Switch(config)# interface fa0/16''
-    * ''Switch(config-if)# spanning-tree bpduguard enable''
+    * ```Switch(config)# interface fa0/16```
+    * ```Switch(config-if)# spanning-tree bpduguard enable```
   * To __globally activate BPDUguard__ on all interfaces that have portfast enabled:
-    * ''Switch(config)# spanning-tree portfast bpduguard''
+    * ```Switch(config)# spanning-tree portfast bpduguard```
   * To __globally enable port past__ on all interfaces running in **access mode**:
-    * ''Switch(config)# spanning-tree portfast default''
+    * ```Switch(config)# spanning-tree portfast default```
   * Show info:
-    * ''Switch()# show spanning-tree summary''
+    * ```Switch()# show spanning-tree summary```
 
 ### Spanning-Tree BPDUFilter:
   * The difference between **BPDUguard** and **BPDUFilter**:
@@ -370,21 +370,21 @@ Spanning Tree Types:
     * **Per Interface BPDUFilter**: If **BPDUFilter** is enabled per **Interface**, the interface will ignore incoming **PBDU**s and it will not send any **BPDU**s. Equivalent to disabling STP!
   * __Never__ configure it on Switch to Switch interfaces. Only configure it on __access mode interfaces to hosts__!
   * Per Interface Configuration (stops sending PBDUs and ignores recieved BPDUs):
-    * ''(config)#interface fa0/16''
-    * ''(config-if)#spanning-tree portfast trunk''
-    * ''(config-if)#spanning-tree bpdufilter enable''
+    * ```(config)#interface fa0/16```
+    * ```(config-if)#spanning-tree portfast trunk```
+    * ```(config-if)#spanning-tree bpdufilter enable```
   * Global Configuration (all portfast):
-    * ''(config)# spanning-tree portfast bpdufilter default''
+    * ```(config)# spanning-tree portfast bpdufilter default```
 
 ### Spanning-Tree RootGuard:
   * RootGuard prevents a switch on a certain interface from becoming a root bridge. 
   * BPDUs are sent and processed normally but if a switch suddenly sends a BPDU with a superior bridge ID you won’t accept it as the root bridge.
   * Normally a switch with the best Bridge ID would become the root bridge, but if it's connected on an interface with the RootGuard enabled, it will now become a rood switch.
   * Configuration:
-    * ''(config)# interface fa0/16''
-    * ''(config-if)# spanning-tree guard root''
+    * ```(config)# interface fa0/16```
+    * ```(config-if)# spanning-tree guard root```
   * Verify:
-    * ''(config-if)# show spanning-tree inconsistentports''
+    * ```(config-if)# show spanning-tree inconsistentports```
 
 ### Spanning-Tree LoopGuard and UDLD:
   * If one of the two fiber cables (transmit or receive) fails, a **unidirectional link failure** occurs which causes **__spanning tree loops__**.
@@ -395,7 +395,7 @@ Spanning Tree Types:
     * Operates on the **PBDU level**.
     * When a switch is sending but not receiving **BPDU**s on the **interface**(normally interface sends and receives BPDUs), **LoopGuard** will place the interface in the **loop-inconsistent state** and block all traffic.
     * To configure loopguard globally:
-      * ''(config)# spanning-tree loopguard default''
+      * ```(config)# spanning-tree loopguard default```
   * The UDLD:
     * Operates as Layer 2 protocol like a keepalive mechanism by using the proprietary MAC Address **01:00:0C:CC:CC:CC**. 
       * As long as you sends **Hello Messages** and receive them, life is good.
@@ -405,12 +405,12 @@ Spanning Tree Types:
       * **Normal** (default; informs you, but does not prevent loops): when something goes wrong, the port is marked as undetermined, but interface is not shut down.
       * **Aggressive** (__better than normal__): when something goes wrong, the interface will send **UDLD** frame 8 times in a second. If the neighbor does not respond, the interface is put into **err-disable mode**.
       * Configure UDLD:
-        * ''(config)# interface fa0/16''
-        * ''(config-if)# udld port aggressive''
+        * ```(config)# interface fa0/16```
+        * ```(config-if)# udld port aggressive```
       * Debug:
-        * ''# debug udld events''
+        * ```# debug udld events```
       * Show:
-        * ''# show udld fastEthernet 0/16''
+        * ```# show udld fastEthernet 0/16```
 
 |  |  LoopGuard  |  UDLD  |
 | --- | --- | --- |
@@ -426,13 +426,13 @@ Spanning Tree Types:
   * Remember that **BPDU**s are originated from the **root bridge**. If a switch received **BPDU**s on a given **interface**, it means the **switch** can reach the **root bridge** via that **interface**.
   * The interface goes thru Listening (+15 sec) and Learning (+15) state to end up in the forward state (thus it takes 30 secs to get to forwarding state).
   * When **uplinkfast** is enabled, a non-designated (blocked/redundant) port will go to forwarding state immediately if the root port fails. Instead of 30 seconds downtime connectivity is restored immediately.
-  * UplinkFast is useful but it will cause a problem with our MAC address tables: ''show mac address-table dynamic''
+  * UplinkFast is useful but it will cause a problem with our MAC address tables: ```show mac address-table dynamic```
   * Once a switch fails over to use its non-designated port it will create a dummy multicast frame. The source MAC address of this Ethernet Frame will be all the MAC addresses that it has in its MAC address table. The destination multicast address is a proprietary Cisco MAC address. This multicast frame will be flooded to all other switches so they can update their MAC address tables right away. The day is saved!
   * 
   * To enable UplinkFast:
-    * Globally:''(config)# spanning-tree uplinkfast''
-    * Per Interface: ''(config-if)# uplinkfast''
-  * ''debug spanning-tree events''
+    * Globally:```(config)# spanning-tree uplinkfast```
+    * Per Interface: ```(config-if)# uplinkfast```
+  * ```debug spanning-tree events```
 
 ### Spanning-Tree Backbone Fast:
   * used to recover from an indirect link failure. Sw1 is root, Sw2 loses the links to Sw1 and assumes the role of the root, Sw3 has links to Sw1 and Sw2 and sees that Sw2's BPDUs are inferior to the Sw1's PBDUs. Sw3 will forward Sw1's BPDUs to Sw2.
@@ -440,5 +440,5 @@ Spanning Tree Types:
   * If we enable backbone fast, the switch will skip the max age timer so we can save 20 seconds of time and will forward ROOT's BPDUs to the Sw1 immediately.
   * Once Sw3 receives inferior BPDUs, the Sw3 will send RLQ (Root Link Query) to the Sw1 (Root Switch) to see if the root switch is still available.
   * Once Sw1 responds to RLQ, Sw3 know that Sw1 is still the root. Sw3 will skip max age timer on the interface to Sw2 and will go straight to Listening and Learning state right away!
-  * To enable BackboneFast: ''switch# spanning-tree backbonefast''
-  * ''switch# debug spanning-tree backbonefast detail''
+  * To enable BackboneFast: ```switch# spanning-tree backbonefast```
+  * ```switch# debug spanning-tree backbonefast detail```
