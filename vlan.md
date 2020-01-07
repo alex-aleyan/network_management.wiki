@@ -201,13 +201,13 @@ Spanning Tree Types:
     * **Learning**
     * **Forwarding**
 
-|  Port States |  |  |  |
-| --- | --- | --- | --- |
-|  Classic State:  |  Rapid State:   |  Port Active in Topology:  |  Learn MAC Addresses  |
-|  Blocking  |  Discarding  |  No  |  No  |
-|  Listening  |  Discarding  |  Yes for Classic, No for Rapid  |  No  |
-|  Learning  |  Learning  |  Yes  |  Yes  |
-|  Forwarding  |  Forwarding  |  Yes  |  Yes  |
+        |  Port States |  |  |  |
+        | --- | --- | --- | --- |
+        |  Classic State:  |  Rapid State:   |  Port Active in Topology:  |  Learn MAC Addresses  |
+        |  Blocking  |  Discarding  |  No  |  No  |
+        |  Listening  |  Discarding  |  Yes for Classic, No for Rapid  |  No  |
+        |  Learning  |  Learning  |  Yes  |  Yes  |
+        |  Forwarding  |  Forwarding  |  Yes  |  Yes  |
 
   * Spanning Tree **Port Role** (one new **role** called "**BACK UP**"):
     * **Designated Port (D)** is the **Forwarding Port**
