@@ -113,14 +113,11 @@ Spanning Tree Types:
   * **Bridge ID**: The **MAC Address** and **Priority** make up the **Bridge ID**. Bridge ID determines which switch will be the **ROOT** and which switch will be **NON-ROOT**.
     * **Bridge ID=MAC + Bridge Priority** where __**LOWER** is wins the **root battle**__. First the Bridge Priorities of 2 switches are compared, if equal, the MACs are compared.
 
-|  PBDU Packet: |
 
 |  PBDU Packet: |  |  |  |  |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Prot ID | Prot Ver ID  |  PBDU Type  |  Flags  |  Root ID  |  Root Path Cost  |  Bridge ID  |  Port ID  |  Message Age  |  Max Age  |  Hello Time  |  Fwd Delay  |
 
-
-|  PBDU Packet: ||||||||||||
 
 ### Spanning Tree Interface States:
   * **Blocking State**: interface does not forward Ethernet Frames, nor it tries to Learn MAC Addresses.
@@ -133,13 +130,14 @@ Spanning Tree Types:
   * **Forwarding State**: The Ethernet Frames are forwarded and data transmission established
 
 
-  ***Hello Time 2 sec**: means **BPDU** is sent every 2 seconds.
-  ***Max Age 20 sec** means if **BPDU** is not received for 20 seconds, something must've changes in the network and the network topology needs to be checked.
-  ***Forward Delay 15 sec** means the **Listening State** and the **Learning State** lasts for 15 seconds by default.
+  * **Hello Time 2 sec**: means **BPDU** is sent every 2 seconds.
+  * **Max Age 20 sec** means if **BPDU** is not received for 20 seconds, something must've changes in the network and the network topology needs to be checked.
+  * **Forward Delay 15 sec** means the **Listening State** and the **Learning State** lasts for 15 seconds by default.
 
-When you bring a port up, the port goes thru the next state (during which Spanning Tree protocol determines the state of the port):
-^    Port States    ^^^^
-^  State:  ^  Forward Frames:  ^  Learn MAC Addresses  ^  Duration  ^
+  * When you bring a port up, the port goes thru the next state (during which Spanning Tree protocol determines the state of the port):
+| Port States |  |  |  |
+| State: | Forward Frames: | Learn MAC Addresses | Duration |
+| --- | --- | --- | --- |
 |  Blocking  |  No  |  No  |  20 sec (max age?)  |
 |  Listening  |  No  |  No  |  15 sec (Forward Delay)  |
 |  Learning  |  No  |  Yes  |  15 sec (Forward Delay)  |
