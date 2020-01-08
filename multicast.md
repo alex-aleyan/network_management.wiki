@@ -62,7 +62,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
           R1# show ip igmp interface eth0/1
           ```
     * **Version 2**: same as **Version 1** plus this features:
-      * **Leave group messages**: **host** sends **report** to the **router** when host wants to stop listening to a **multicast group address**. The **Router** responses with the membership query. If no one replies, the group is emptied (On the router, use ''show ip igmp groups 239.1.1.1'' to see who's left in multicast group).
+      * **Leave group messages**: **host** sends **report** to the **router** when host wants to stop listening to a **multicast group address**. The **Router** responses with the membership query. If no one replies, the group is emptied (On the router, use ```show ip igmp groups 239.1.1.1``` to see who's left in multicast group).
       * **Group specific membership query**: **router** sends a **membership query** for a specific **group address**.
       * **MRT (Maximum Response Time) field**: Router specifies the **MRT** within the **Query Message**. Using **Version 2 Report Message**, the **host** then decides within what time the **host** have to respond to the **Query Message**. Example: if Query MRT is 10 sec, the host1 receives a query specifying MRT of 10 sec and sets its **Report Delay Time** to 5 sec, and host2 also receives the same query specifying MRT of 10 sec and sets its **Report Delay Time** to 2 sec. H2 replies after its time counts to 2 seconds. H1 sees the reply sent by H2 before H1's timer counts to 5 sec and resets its timer to 0 and starts counting to 5 sec again. If Router does not receive a report, non of the hosts are interested in listening to the multicast transmission and the group is disabled.
       * **Querier election process**: if more than one routers are present, only the router with the lowest IP Address should be sending the queries.
@@ -186,7 +186,7 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
     * **Unicast Source Address (USA)**: the **MAC Address of the Host (Router)**
 
 ### Multicast Routing:
-  * Routing packets consists of receiving an IP packet, looking up packet's destination address, checking the **Routing Tables** (''show ip route'' to show **__unicast__ routing table**; Routing Table is used for **unicast** traffic only) and forwarding it appropriately.
+  * Routing packets consists of receiving an IP packet, looking up packet's destination address, checking the **Routing Tables** (```show ip route``` to show **__unicast__ routing table**; Routing Table is used for **unicast** traffic only) and forwarding it appropriately.
   * **Multicast Routing Protocol** two types:
     * **PIM Dense Mode**: when the multicast traffic is received, the router floods it on every interface except the one it received the traffic from or until a routes asks to stop the flooding.
       * Used in networks where most subnets receive the multicast traffic.
@@ -217,7 +217,7 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
         * Multicast uses the **239.0.0.0 – 239.255.255.255** range as private addresses
         * To really restrict multicast traffic on your network then you can filter it using access-lists (show access-lists).
 
-==PIM Dense VS PIM Sparse:==
+## PIM Dense VS PIM Sparse:
   * The **PIM __dense__ mode** doesn’t use **RP**s. Thus, no reason for **routers** to listen to the **224.0.1.40 group address**. **Enabling PIM** enables **autoRP** and the router starts listening to this group address. You can ignore this entry completely when you are working with **PIM dense mode**.
   * The **PIM __sparse__ mode** uses an **RP (Rendezvous Point)**, and Cisco routers support a protocol called **“Auto RP Discovery”** to automatically find the **RP** in the network. **Auto RP** uses this **multicast group address __224.0.1.40__**.
 
@@ -276,7 +276,7 @@ Outgoing interface flags: H - Hardware switched, A - Assert winner, p - PIM Join
     GigabitEthernet0/1, Forward/Dense, 00:01:16/stopped
     GigabitEthernet0/2, Prune/Dense, 00:01:15/00:01:43
 </code>
-      * R1 receives multicast traffic with the the **Group Address G=239.1.1.1** from **Source Address S=192.168.1.1** on the **Gi0/3 interface**. The R1 adds this **[S,G] entry** in its **multicast routing table** which can be view using ''show ip mroute 239.1.1.1'' command.
+      * R1 receives multicast traffic with the the **Group Address G=239.1.1.1** from **Source Address S=192.168.1.1** on the **Gi0/3 interface**. The R1 adds this **[S,G] entry** in its **multicast routing table** which can be view using ```show ip mroute 239.1.1.1``` command.
       * If the traffic stops being forwarded to R1 for longer than __3 minutes__, the **[S,G] entry** is removed from the **multicast routing table**.
       * If the RPF nbg value is set to 0.0.0.0, then the Gi0/3 interface is directly connected to the source of the multicast traffic.
       * R1 is forwarding traffic to Gi0/1 interface.
@@ -336,45 +336,45 @@ R2(config-if)# ip pim dense-mode
         * **RPT** may produce a non-optimal path:
           * Once **R2** learns the **Source** of the traffic from the multicast traffic directed through **RP**, it's possible to switch to the **SPT (Source Path Tree)** to obtained a shorter path. Once **R2** switches to the **SPT**, it will send **PIM Prune Messages** towards **RP** informing **RP** and routers in between to stop forwarding multicast traffic thus preventing duplicate traffic arriving from the **RPT**.
   * Configuring **PIM Sparse Mode**
-    * Enable Multicast Routing (disabled by default): ''ip multicast-routing''
+    * Enable Multicast Routing (disabled by default): ```ip multicast-routing```
       * Configure PIM Sparse-Mode (Once enabled, the interface starts sending **PIM Hello Packets** containing the **Hold Time**=105 sec by default; when PIM Hello Packet is received on a given interface, the **expiry time** aka **hold-down timer** is reset to the **Hold-down Time** contained in the packet and count down restarts.): 
-        * ''configure terminal''
-        * ''interface Gi0/1''
-        * ''ip pim sparse-mode''
-      * If 2 adjacent Router receive each other's **PIM Hello Packets**, they see each other as **PIM Neighbors**: ''show ip pim neighbor''
+        * ```configure terminal```
+        * ```interface Gi0/1```
+        * ```ip pim sparse-mode```
+      * If 2 adjacent Router receive each other's **PIM Hello Packets**, they see each other as **PIM Neighbors**: ```show ip pim neighbor```
       * Routers must have PIM enabled on all interfaces that send/receive multicast traffic including directly connected Sources and Receivers!
-      * When using ''show ip mroute'' to see the **Multicast Routing Table**, you will see **(*, 244.0.1.40) entry** which corresponds to **Auto RP Discovery Protocol**. You can disable it using: ''no ip pim autorp''
+      * When using ```show ip mroute``` to see the **Multicast Routing Table**, you will see **(*, 244.0.1.40) entry** which corresponds to **Auto RP Discovery Protocol**. You can disable it using: ```no ip pim autorp```
     * Configuring **RP (Rednezvous Point)** manually:
       * To configure a Router as a Rendezvous Point:
         * Use its loopback interface for reliability since a physical interface can go down!
-          * ''configure terminal''
-          * ''interface Loopback 0''
-            * ''ip address 2.2.2.2 255.255.255.255''
-          * ''router ospf 1''
-            * ''network 2.2.2.2 0.0.0.0 area 0''
-          * ''ip pim rp-address 2.2.2.2''
+          * ```configure terminal```
+          * ```interface Loopback 0```
+            * ```ip address 2.2.2.2 255.255.255.255```
+          * ```router ospf 1```
+            * ```network 2.2.2.2 0.0.0.0 area 0```
+          * ```ip pim rp-address 2.2.2.2```
       * To configure the rest of routers **__statically__** so they know about the RP Router:
-        * ''configure terminal''
-        * ''ip pim rp-address 2.2.2.2''
+        * ```configure terminal```
+        * ```ip pim rp-address 2.2.2.2```
       * Static RP Address is quick and simple but has these disadvantages:
         * Lack of redundancy. 
         * If RP Router fails, we have to manually configure another RP Address on each Router.
-      * Once configured, take a look at the tunnel interfaces using ''show ip pim tunnel'' command where:
+      * Once configured, take a look at the tunnel interfaces using ```show ip pim tunnel``` command where:
         * The routers with the **PIM Encap** type interface are regular routers.
         * The router with the both **PIM Encap** and **PIM Decap** interfaces is the **Rendezvous Pointer Router**.
   * **PIM Register Packet** sent by the multicast traffic source (use ping on the source to generate the traffic):
-    * To enable **Debug Mode** use ''debug ip pim''
-    * To generate traffic, use ''ping 239.1.1.1 repeat 1000''
+    * To enable **Debug Mode** use ```debug ip pim```
+    * To generate traffic, use ```ping 239.1.1.1 repeat 1000```
     * Here is the typical PIM Register Flow:
       * when a given **host** starts sending multicast traffic to an **R1 Router**, the **R1 Router** reacts by encapsulating the first multicast packet into a **PIM Register message** and forwards it towards **RP**.
       * The RP then sends 1 of 2 types of responds:
         * If no receiver is interested in the traffic, the RP replies to the Multicast Source with the PIM Register-Stop message. The R1 starts countind down the suppression timer and once it expires, R1 sends PIM Null-Register Packet to see if RP is now interested in the traffic.
       * **Joining RPT** (**Root Path Tree**):
         * To join the group (you will see the Router building (*,G) Join / (S,G,RP-bit) Prune Message):
-          * ''configure terminal''
-          * ''interface Gi1/1''
-          * ''ip igmp join-group 239.3.3.3''
-          * ''show ip mroute 239.3.3.3'' to see the Multicast Routing Tables.
+          * ```configure terminal```
+          * ```interface Gi1/1```
+          * ```ip igmp join-group 239.3.3.3```
+          * ```show ip mroute 239.3.3.3``` to see the Multicast Routing Tables.
         * Next Flags are used:
           * S: sparse mode. Once the Router joins the SPT, it will no longer require the PIM Register Packets and RPT is not used for the multicast group.
           * J: the SPT-bit meaning the Router will try to joing the SPT for this multicast group.
@@ -383,8 +383,8 @@ R2(config-if)# ip pim dense-mode
           * T: means the router has joined the SPT.
         * **SPT** requires more memory that **RPT**, but yields shortest path to the source.ource.
           * The **SPT switchover** occurs whenever traffic exceeds SPT-Threshold which is set to 0 kbps (immediate switchover). To disable **SPT switchover**, set this value to infinity:
-            * ''configure terminal''
-            * ''ip pim spt-threshold infinity''
+            * ```configure terminal```
+            * ```ip pim spt-threshold infinity```
 ### PIM Auto RP
   * Using **Manual PIM Configuration** is time consuming, prone to errors, and no automatic recovery is possible.
   * Two discovery protocols are available to auto find **RP** on a network:
@@ -404,33 +404,33 @@ R2(config-if)# ip pim dense-mode
           * **PIM Auto-RP Listener**: when enabled, the router uses Dense Mode only for the 224.0.1.39 and 224.0.1.40 addresses.
   * Configuration:
     * Multicast Routing has to be enabled: 
-      * ''ip multicast-routing''
+      * ```ip multicast-routing```
     * PIM Sparse Mode must be enabled on all interfaced:
-      * ''configure terminal''
-      * ''interface Gi1/1''
-      * ''ip pim sparse-mode''
-      * ''show ip mroute | begin 224''
+      * ```configure terminal```
+      * ```interface Gi1/1```
+      * ```ip pim sparse-mode```
+      * ```show ip mroute | begin 224```
     * configure a Router to announce itself as RP by flooding its interfaces using its Loopback interface:
       * Configure the PIM Sparse Mode:
-        * ''interface loopback 0''
-        * ''ip address 1.1.1.1 255.255.255.0''
-        * ''ip pim sparse-mode''
+        * ```interface loopback 0```
+        * ```ip address 1.1.1.1 255.255.255.0```
+        * ```ip pim sparse-mode```
       * Configure OSPF:
-        * ''router ospf 1''
-        * ''network 1.1.1.1 0.0.0.0 area 0''
+        * ```router ospf 1```
+        * ```network 1.1.1.1 0.0.0.0 area 0```
       * Configure the RP Announcing:
-        * ''ip pim send-rp-announce loopback 0 scope 10''
+        * ```ip pim send-rp-announce loopback 0 scope 10```
       * Optional: to limit RP announcement to certain multicast groups, add an access-list:
       * On non-mapping agent Routers, configure PIM Auto-RP Listener to make sure that the routers directly connected to the mapping agent flood their interfaces with 224.0.1.39 and 224.0.1.40 traffic thus forwarding the RP Announcement Packets and RP Mapping Packets respectfully. 
       * Add a mapping agent which will store the info from RP and will advertise this info to the 224.0.1.40 address:
-        * ''interface loopback 0''
-        * ''ip address 2.2.2.2 255.255.255.255''
-        * ''ip pim sparse-mode''
-        * ''router ospf 1''
-        * ''network 2.2.2.2 0.0.0.0 area0''
-        * ''ip pim send-rp-discovery loopback 0 sc0pe 10''
-        * ''show ip pim rp mapping'' # do it on RP candidates to see who has become the RP.
-        * ''show ip mroute'' to see multicast routing table for the list of learned RP Addresses.
+        * ```interface loopback 0```
+        * ```ip address 2.2.2.2 255.255.255.255```
+        * ```ip pim sparse-mode```
+        * ```router ospf 1```
+        * ```network 2.2.2.2 0.0.0.0 area0```
+        * ```ip pim send-rp-discovery loopback 0 sc0pe 10```
+        * ```show ip pim rp mapping``` # do it on RP candidates to see who has become the RP.
+        * ```show ip mroute``` to see multicast routing table for the list of learned RP Addresses.
 ### PIM BSR (Bootstrap Router):
   * **BSR** just like **AutoRP** is used to find **RP** in a multicast network.
   * **BSR** is a standard Protocol included in **PIMv2**.
@@ -467,47 +467,47 @@ R2(config-if)# ip pim dense-mode
       * C: the **IP Address** of the **RP**.
   * **Configuration:**
     * First, enable **multicast routing** on all routers:
-      * ''config term''
-      * ''ip multicast-routing''
+      * ```config term```
+      * ```ip multicast-routing```
     * Enable **PIM Sparse Mode** on all interfaces:
-      * ''config term'' 
-      * ''ip pim sparse-mode''
+      * ```config term``` 
+      * ```ip pim sparse-mode```
     * Configure **RP** (so **Candidate RP** tries to register by sending **Candidate-RP-Advertisement** messages) by enabling **PIM Sparse** on a **loopback** and make sure it's advertised in **OSPF**:
       * Configure Sparse Mode:
-        * ''R1# config term''
-        * ''R1# interface loopback 0''
-        * ''R1# ip address 1.1.1.1 255.255.255.255''
-        * ''R1# ip pim sparse-mode''
+        * ```R1# config term```
+        * ```R1# interface loopback 0```
+        * ```R1# ip address 1.1.1.1 255.255.255.255```
+        * ```R1# ip pim sparse-mode```
       * Configure OSPF
-        * ''R1# config term''
-        * ''R1# router ospf 1''
-        * ''R1# network 1.1.1.1 0.0.0.0 area 0''
+        * ```R1# config term```
+        * ```R1# router ospf 1```
+        * ```R1# network 1.1.1.1 0.0.0.0 area 0```
       * Enable RP:
-        * ''R1# ip pim rp-candidate loopback 0''
+        * ```R1# ip pim rp-candidate loopback 0```
     * Configure **BSR** (so the **BSR Candidate** starts sending **BSR messages**; RP will reply to this messages with **register messages**):
       * Configure **Sparse Mode**:
-        * ''R2# config term''
-        * ''R2# interface loopback 0''
-        * ''R2# ip address 2.2.2.2 255.255.255.255''
-        * ''R2# ip pim sparse-mode''
+        * ```R2# config term```
+        * ```R2# interface loopback 0```
+        * ```R2# ip address 2.2.2.2 255.255.255.255```
+        * ```R2# ip pim sparse-mode```
       * Configure **OSPF**
-        * ''R2# config term''
-        * ''R2# router ospf 1''
-        * ''R2# network 1.1.1.1 0.0.0.0 area 0''
+        * ```R2# config term```
+        * ```R2# router ospf 1```
+        * ```R2# network 1.1.1.1 0.0.0.0 area 0```
       * Configure **BSR**
-        * ''R2# ip pim bsr-candidate loopback 0 0 0       # ? ? ? hash-mask-length, priority, accept-rp-candidate''
+        * ```R2# ip pim bsr-candidate loopback 0 0 0       # ? ? ? hash-mask-length, priority, accept-rp-candidate```
     * Verify the configured system:
-      * ''show ip pim bsr-router'' # on BSR and RP Candidates
-      * ''show ip pim rp mapping'' # on BSR and RP Candidates
+      * ```show ip pim bsr-router``` # on BSR and RP Candidates
+      * ```show ip pim rp mapping``` # on BSR and RP Candidates
     * Show **hash value**:
-      * ''show ip pim rp-hash 239.1.1.1''
+      * ```show ip pim rp-hash 239.1.1.1```
       * Adjust **hash mask** to **31 bits** on the **BSR** so more than 1 **RP** is used:
         * ip pim bsr-candidate loopback 0 31
       * Check the resultant **mapping**:
-        * ''show ip pim rp-hash 239.1.1.0'' # should be served by RP1
-        * ''show ip pim rp-hash 239.1.1.1'' # should be served by RP1
-        * ''show ip pim rp-hash 239.1.1.2'' # should be served by RP2
-        * ''show ip pim rp-hash 239.1.1.3'' # should be served by RP2
+        * ```show ip pim rp-hash 239.1.1.0``` # should be served by RP1
+        * ```show ip pim rp-hash 239.1.1.1``` # should be served by RP1
+        * ```show ip pim rp-hash 239.1.1.2``` # should be served by RP2
+        * ```show ip pim rp-hash 239.1.1.3``` # should be served by RP2
 ### Multicast RPF (Reverse Path Forwarding):
   * Recall that for **Unicast Routing** we only care about where the **destination** is and how to get there.
   * For **Multicast Routing** we care about where the source is located.
@@ -533,14 +533,14 @@ R2(config-if)# ip pim dense-mode
     * The elected PIM forwarder then forwards traffic to the receiver (while the loser prunes its interface).
   * Configuration: No special configuration is required. 
     * Configure typical PIM Dense mode:
-      * ''ip multicast -routing''
-      * ''interface fastEtjermet 0/0''
-      * '' ip pim dense-mode''
+      * ```ip multicast -routing```
+      * ```interface fastEtjermet 0/0```
+      * ``` ip pim dense-mode```
     * Make sure to apply OSPF to all routers:
-      * ''router ospf 1''
-      * '' network 0.0.0.0 255.255.255.255 area 0''
+      * ```router ospf 1```
+      * ``` network 0.0.0.0 255.255.255.255 area 0```
     * Monitor the redundant path switches using:
-      * ''show ip mroute 1.1.1.1 239.1.1.1'' or whatever your multicast address is.
+      * ```show ip mroute 1.1.1.1 239.1.1.1``` or whatever your multicast address is.
 ### PIM Prune Override:
   * Works differently on **Point to Point** links compared to **Multi-Access Links**:
     * On point to point links: only one other router on the other end so it’s safe to stop forwarding the traffic when we receive a prune message. 
@@ -550,8 +550,8 @@ R2(config-if)# ip pim dense-mode
       * Configure **OSPF** for **unicast protocol**.
       * Enable **PIM Dense** or **PIM Sparse** mode.
     * Debug:
-      * ''R1,R2,R3# debug ip pim''
-      * ''R2# show ip mroute 239.1.1.1 192.168.1.1''
+      * ```R1,R2,R3# debug ip pim```
+      * ```R2# show ip mroute 239.1.1.1 192.168.1.1```
 
 ### PIM Register Message:
   * **PIM Sparse** mode uses a __**unidirectional shared tree**__ where multicast traffic can only flow down this tree.
@@ -574,35 +574,35 @@ R2(config-if)# ip pim dense-mode
   * **MSDP (Multicast Source Discovery protocol)** is used here to make sure that all **RP**s know about all the different **sources**. Normally, **MSDP** is used to allow **Multicast Routing** between different **autonomous systems**. In other words, if 2 hosts have 2 RPs seperating them, for RPs to act as a single RP by sharing their information with each other (RP to RP), we use MSDP
   * Configuration of **H1p0 <-> p0R2p1 <-> p0R3p1 <-> p0H4**:
     * **H1,R2,R3,H2**:
-      * ''router ospf1''
-        * ''network 0.0.0.0 255.255.255.255 area 0''
+      * ```router ospf1```
+        * ```network 0.0.0.0 255.255.255.255 area 0```
     * On both Routers **R2,R3**:
-      * ''ip multicast-routing''
-      * ''interface fastEthernet 0/0''
-        * ''ip pim sparse-mode''
-        * ''exit''
-      * ''interface fastEthernet 0/1''
-        * ''ip pim sparse-mode''
-        * ''exit''
-      * ''interface loopback 0''
-        * ''ip address 23.23.23.23 255.255.255.255''
-      * ''pim rp-address 23.23.23.23''
+      * ```ip multicast-routing```
+      * ```interface fastEthernet 0/0```
+        * ```ip pim sparse-mode```
+        * ```exit```
+      * ```interface fastEthernet 0/1```
+        * ```ip pim sparse-mode```
+        * ```exit```
+      * ```interface loopback 0```
+        * ```ip address 23.23.23.23 255.255.255.255```
+      * ```pim rp-address 23.23.23.23```
     * On R2:
-      * ''interface loopback1''
-        * ''ip address 2.2.2.2 255.255.255.255''
-        * ''exit''
-      * ''ip msdp originator-id Loopback 1''
-      * ''ip msdp peer 3.3.3.3 connect-source Loopback 1''
+      * ```interface loopback1```
+        * ```ip address 2.2.2.2 255.255.255.255```
+        * ```exit```
+      * ```ip msdp originator-id Loopback 1```
+      * ```ip msdp peer 3.3.3.3 connect-source Loopback 1```
     * On R3:
-      * ''interface loopback1''
-        * ''ip address 3.3.3.3 255.255.255.255''
-        * ''exit''
-      * ''ip msdp originator-id Loopback 1''
-      * ''ip msdp peer 2.2.2.2 connect-source Loopback 1''
+      * ```interface loopback1```
+        * ```ip address 3.3.3.3 255.255.255.255```
+        * ```exit```
+      * ```ip msdp originator-id Loopback 1```
+      * ```ip msdp peer 2.2.2.2 connect-source Loopback 1```
   * Confirm on R2 and R3: 
-    * ''show ip msdp peer''
-    * ''show ip msdp sa-cache''
-    * ''show ip mroute 239.1.1.1''
+    * ```show ip msdp peer```
+    * ```show ip msdp sa-cache```
+    * ```show ip mroute 239.1.1.1```
 ### BiDirectional PIM:
   * **Bidirectional PIM** differs from **Sparse, Dense** or **Sparse_Dense** modes (which target networks with many receivers and many few sources).
   * **Bidirectional PIM** implemented for networks with many **sources** and many **receivers** (example a video conference).
@@ -626,29 +626,29 @@ R2(config-if)# ip pim dense-mode
       * If the metric is equal, the router with the **highest IP address** will become the **DF**.
   * To Configure pim on **R4p0<->p0R2p1<->p0R1p1<->p0R3p1<->p0R5**:
     * enable unicast and multicast routing on all routers (R1.R2,R3,R4,R5):
-      * ''router ospf 1''
-      * ''network 0.0.0.0 255.255.255.255 area 0''
-      * ''ip multicast-routing''
+      * ```router ospf 1```
+      * ```network 0.0.0.0 255.255.255.255 area 0```
+      * ```ip multicast-routing```
     * enable PIM Bidirectional on all PIM-enabled routers (R1.R2,R3):
-      * ''ip pim bidir-enable''
+      * ```ip pim bidir-enable```
     * enable PIM Sparse mode on all interfaces of R1,R2 and R3:
-      * ''interface fastEthernet 0/0''
-      * ''ip pim sparse-mode''
+      * ```interface fastEthernet 0/0```
+      * ```ip pim sparse-mode```
     * configure R1 as **RP**:
       * by performing this command on R1,R2 and R3:
-        * ''ip pim rp-address 1.1.1.1 bidir''
+        * ```ip pim rp-address 1.1.1.1 bidir```
       * and this command on R1:
-        * ''interface loopback0''
-        * ''ip pim sparse-mode''
+        * ```interface loopback0```
+        * ```ip pim sparse-mode```
       * and this command on R1,R2 and R3:
-        * ''ip pim rp-address 1.1.1.1 bidir'' bidir allows R1 to be RP for PIM Bidirectional; here we configure RP statically but AutoRP or BSR (bootstrap) can be used (bidir keywords still has to be used when configuring dynamic RPs!)
+        * ```ip pim rp-address 1.1.1.1 bidir``` bidir allows R1 to be RP for PIM Bidirectional; here we configure RP statically but AutoRP or BSR (bootstrap) can be used (bidir keywords still has to be used when configuring dynamic RPs!)
   * To check:
-    * ''R3# show ip pim rp mapping''
-    * ''R2# show ip pim interface df''
-    * ''R1,R3# show ip mroute 239.1.1.1''
-    * ''R4(config)# interface fastEthernet 0/0''
-    * ''R4(config-if)# ip igmp join-group 239.1.1.1''
-    * ''R4# ping 239.1.1.1 repeat 9999''
+    * ```R3# show ip pim rp mapping```
+    * ```R2# show ip pim interface df```
+    * ```R1,R3# show ip mroute 239.1.1.1```
+    * ```R4(config)# interface fastEthernet 0/0```
+    * ```R4(config-if)# ip igmp join-group 239.1.1.1```
+    * ```R4# ping 239.1.1.1 repeat 9999```
 
 ### Multicast Stub Routing and IGMP Helper:
   * **Multicast Stub Routing** used for remote sites that are connected to the main site using low bandwidth links:
@@ -657,34 +657,34 @@ R2(config-if)# ip pim dense-mode
   * The **Multicast Stub Router** does **__NOT__** process any **PIM** or **IGMP messages**, but forwards all these messages to the **router** on the main site.
   * Configuration R1(Receiver)p0<->p0R2(Stub)s2<->s0R3p0<->p0R4(Source):
     * enable multicast routing on all routers:
-    * ''R1,R2,R3,R4# router ospf 1''
-      * ''R1,R2,R3,R4# network 0.0.0.0 255.255.255.255 area 0''
+    * ```R1,R2,R3,R4# router ospf 1```
+      * ```R1,R2,R3,R4# network 0.0.0.0 255.255.255.255 area 0```
     * enable multicast routing on all routers:
-      * ''R1,R2,R3,R4# ip multicast-routing''
+      * ```R1,R2,R3,R4# ip multicast-routing```
     * configure R3 router on the main site:
-      * ''R3(config)#ip pim rp-address 192.168.23.3''
-      * ''R3(config)#interface serial 0/0''
-      * ''R3(config-if)#ip pim sparse-mode''
-      * ''R3(config-if)#ip pim neighbor-filter 1''
-      * ''R3(config-if)#interface fastethernet0/0''
-      * ''R3(config-if)#ip pim sparse-mode''
-      * ''R3(config)#access-list 1 deny host 192.168.23.2''
-      * ''R3(config)#access 1 permit any''
+      * ```R3(config)#ip pim rp-address 192.168.23.3```
+      * ```R3(config)#interface serial 0/0```
+      * ```R3(config-if)#ip pim sparse-mode```
+      * ```R3(config-if)#ip pim neighbor-filter 1```
+      * ```R3(config-if)#interface fastethernet0/0```
+      * ```R3(config-if)#ip pim sparse-mode```
+      * ```R3(config)#access-list 1 deny host 192.168.23.2```
+      * ```R3(config)#access 1 permit any```
     * Configure R3 as RP (The IGMP helper-address command is used to forward all IGMP traffic towards R3 instead of dealing with it ourselves. We will use PIM dense mode because it allows the router to flood ANY multicast traffic that we receive from R2 towards our clients):
-      * ''R2(config)#interface fastEthernet 0/0''
-      * ''R2(config-if)#ip igmp helper-address 192.168.23.3''
-      * ''R2(config-if)#ip pim dense-mode''
-      * ''R2(config-if)#exit''
-      * ''R2(config)#interface serial0/0''
-      * ''R2(config-if)#ip pim dense-mode''
+      * ```R2(config)#interface fastEthernet 0/0```
+      * ```R2(config-if)#ip igmp helper-address 192.168.23.3```
+      * ```R2(config-if)#ip pim dense-mode```
+      * ```R2(config-if)#exit```
+      * ```R2(config)#interface serial0/0```
+      * ```R2(config-if)#ip pim dense-mode```
     * Configure R1 as the receiver:
-      * ''R1(config)#interface fastEthernet 0/0''
-      * ''R1(config-if)#ip igmp join-group 239.1.1.1''
+      * ```R1(config)#interface fastEthernet 0/0```
+      * ```R1(config-if)#ip igmp join-group 239.1.1.1```
   * To verify:
-    * ''R3#show ip igmp groups 239.1.1.1''
-    * ''R4#ping 239.1.1.1 repeat 9999''
-    * ''R3#show ip mroute 239.1.1.1'' As you can see R3 is forwarding it towards R2 using PIM sparse mode.
-    * ''R2#show ip mroute 239.1.1.1'' As you can see R3 is forwarding it towards R2 using PIM sparse mode.
+    * ```R3#show ip igmp groups 239.1.1.1```
+    * ```R4#ping 239.1.1.1 repeat 9999```
+    * ```R3#show ip mroute 239.1.1.1``` As you can see R3 is forwarding it towards R2 using PIM sparse mode.
+    * ```R2#show ip mroute 239.1.1.1``` As you can see R3 is forwarding it towards R2 using PIM sparse mode.
 
 ### Multicast Source Specific Multicast:
   * **PIM Sparse** (receivers require RP to discover new sources) and **PIM Dense** modes using **IGMPv2** are also known as **ASM (Any Source Multicast)**; all sources are accepted.
@@ -698,26 +698,26 @@ R2(config-if)# ip pim dense-mode
     * Attempt to perform a (*,G) join for any group in SSM range will be dropped!
   * Configuration **R1p0<->p0R2p1<->p0R3**:
     * Enable OSPF and Multicast Routing on all 3 routers:
-      * ''ip multicast-routing''
-      * ''router ospf 1''
-      * ''network 0.0.0.0 255.255.255.255 area 0''
+      * ```ip multicast-routing```
+      * ```router ospf 1```
+      * ```network 0.0.0.0 255.255.255.255 area 0```
     * enable **PIM sparse-mode** on all 6 interfaces:
-      * ''R1,R2,R3# interface fastEthernet 0/<Port NUM>''
-      * ''R1,R2,R3# ip pim sparse-mode''
+      * ```R1,R2,R3# interface fastEthernet 0/<Port NUM>```
+      * ```R1,R2,R3# ip pim sparse-mode```
     * Configure SSM on all routers:
-      * ''R1,R2,R3# ip pim ssm default''
+      * ```R1,R2,R3# ip pim ssm default```
     * Enable IGMPv3 on all receivers
-      * ''R1,R2# interface fastEthernet 0/0''
-      * ''R1,R2# ip igmp version 3''
+      * ```R1,R2# interface fastEthernet 0/0```
+      * ```R1,R2# ip igmp version 3```
 
   * To check:
     * Configure R3 to join a multicast group address in the 232.0.0.0/8 range and we’ll specify R1 as the source:
-      * ''R3(config)# interface fastEthernet 0/0''
-      * ''R3(config-if)# ip igmp join-group 232.1.1.1 source 192.168.12.1''
+      * ```R3(config)# interface fastEthernet 0/0```
+      * ```R3(config-if)# ip igmp join-group 232.1.1.1 source 192.168.12.1```
     * Look at multicast routing table of R2:
-      * ''R2# show ip mroute 232.1.1.1''
+      * ```R2# show ip mroute 232.1.1.1```
     * Check IGMP groups overview:
-      * ''R3# show ip igmp groups 232.1.1.1 detail'' you should see source address and the “SSM” flag that has been set and it works without RPs, Auto-RP and Bootstrap.
+      * ```R3# show ip igmp groups 232.1.1.1 detail``` you should see source address and the “SSM” flag that has been set and it works without RPs, Auto-RP and Bootstrap.
 
 ### PIM Accept RP (CISCO's Security Feature):
   * **PIM Accept RP** (security feature) prevents unwanted **RP** or **multicast groups** to become **activate** in the **PIM sparse mode** domain.  
@@ -727,23 +727,23 @@ R2(config-if)# ip pim dense-mode
     * R1 is the RP.
     * On R1: 
       * configure it as RP:
-        * ''R1# ip multicast-routing''
-        * ''R1# ip pim rp-address 192.168.12.1'' where 192.168.12.1 is the ip of R1!!!
+        * ```R1# ip multicast-routing```
+        * ```R1# ip pim rp-address 192.168.12.1``` where 192.168.12.1 is the ip of R1!!!
       * enables PIM Sparce mode:
-        * ''R1# interface fastEthernet 0/0''
-        * ''  R1# ip pim sparse-mode''
+        * ```R1# interface fastEthernet 0/0```
+        * ```  R1# ip pim sparse-mode```
     * On R2:
       * configure R1 as RP (What's the difference??????):
-        * ''R2# ip multicast-routing''
-        * ''R2# ip pim rp-address 192.168.12.1''
+        * ```R2# ip multicast-routing```
+        * ```R2# ip pim rp-address 192.168.12.1```
       * enables PIM Sparce mode:
-        * ''R2# interface fastEthernet 0/0''
-        * ''  R2# ip pim sparse-mode''
+        * ```R2# interface fastEthernet 0/0```
+        * ```  R2# ip pim sparse-mode```
     * On R1:
       * configure RP to accept multicast group 239.1.1.1 only:
-        * ''R1(config)# ip pim accept-rp 192.168.12.1 GROUPS''
-        * ''R1(config)# ip access-list standard GROUPS''
-        * ''R1(config-std-nacl)# permit 239.1.1.1''
+        * ```R1(config)# ip pim accept-rp 192.168.12.1 GROUPS```
+        * ```R1(config)# ip access-list standard GROUPS```
+        * ```R1(config-std-nacl)# permit 239.1.1.1```
 
 ### PIM Accept Register (CISCO's Security Feature):
   * PIM Accept Register prevents building an SPT (shotest path tree) towards unwanted source by configuring RP to filter cetrain sources. RP sends PIM Register-stop message to the PIM DR thus SPT is not built towards the source!
@@ -752,23 +752,23 @@ R2(config-if)# ip pim dense-mode
     * R1 is the RP and R2 is the source
     * On R1: 
       * configure it as RP:
-        * ''R1# ip multicast-routing''
-        * ''R1# ip pim rp-address 192.168.12.1'' where 192.168.12.1 is the ip of R1!!!
+        * ```R1# ip multicast-routing```
+        * ```R1# ip pim rp-address 192.168.12.1``` where 192.168.12.1 is the ip of R1!!!
       * enables PIM Sparce mode:
-        * ''R1# interface fastEthernet 0/0''
-        * ''  R1# ip pim sparse-mode''
+        * ```R1# interface fastEthernet 0/0```
+        * ```  R1# ip pim sparse-mode```
     * On R2: 
       * configure R1 as RP:
-        * ''R2# ip multicast-routing''
-        * ''R2# ip pim rp-address 192.168.12.1'' where 192.168.12.1 is the ip of R1!!!
+        * ```R2# ip multicast-routing```
+        * ```R2# ip pim rp-address 192.168.12.1``` where 192.168.12.1 is the ip of R1!!!
       * enables PIM Sparce mode:
-        * ''R2# interface fastEthernet 0/0''
-        * ''  R2# ip pim sparse-mode''
+        * ```R2# interface fastEthernet 0/0```
+        * ```  R2# ip pim sparse-mode```
     * On R1, configure to reject 192.168.12.2 as a source for 239.1.1.1 only (any other destination multicast address will be fine):
-      * ''R1(config)#ip pim accept-register list SOURCES''
-      * ''R1(config)#ip access-list extended SOURCES''
-      * ''R1(config-ext-nacl)#deny ip host 192.168.12.2 host 239.1.1.1''
-      * ''R1(config-ext-nacl)#permit ip host 192.168.12.2 any''
+      * ```R1(config)#ip pim accept-register list SOURCES```
+      * ```R1(config)#ip access-list extended SOURCES```
+      * ```R1(config-ext-nacl)#deny ip host 192.168.12.2 host 239.1.1.1```
+      * ```R1(config-ext-nacl)#permit ip host 192.168.12.2 any```
 
 ### Multicast Auto-RP Mapping Agent behind Spoke:
   * Multicast get tricky when ran over a network like frame-relay.
@@ -778,59 +778,59 @@ R2(config-if)# ip pim dense-mode
     * Configuration:
       * R1:
         * enable multicast routing:
-          * ''ip multicast-routing''
+          * ```ip multicast-routing```
         * enable sparse-dense mode:
-          * ''interface serial 0/0''
-          * ''  ip pim sparse-dense-mode''
+          * ```interface serial 0/0```
+          * ```  ip pim sparse-dense-mode```
         * Configure R1 as an RP:
-          * ''interface loopback 0''
-          * ''  ip pim sparse-dense-mode''
-          * ''ip pim send-rp-announce loopback 0 scope 10''
+          * ```interface loopback 0```
+          * ```  ip pim sparse-dense-mode```
+          * ```ip pim send-rp-announce loopback 0 scope 10```
       * R2:
         * enable multicast routing:
-          * ''ip multicast-routing''
+          * ```ip multicast-routing```
         * enable sparse-dense mode:
-          * ''interface serial 0/0''
-          * ''  ip pim sparse-dense-mode''
+          * ```interface serial 0/0```
+          * ```  ip pim sparse-dense-mode```
         * Configure the mapping agent on R2:
-          * ''interface loopback 0''
-          * ''  ip pim sparse-dense-mode''
-          * ''ip pim send-rp-discovery loopback 0 scope 10''
+          * ```interface loopback 0```
+          * ```  ip pim sparse-dense-mode```
+          * ```ip pim send-rp-discovery loopback 0 scope 10```
       * R3:
         * enable multicast routing:
-          * ''ip multicast-routing''
+          * ```ip multicast-routing```
         * enable sparse-dense mode:
-          * ''interface serial 0/0''
-          * ''  ip pim sparse-dense-mode''
-    * The configuration above will produce the problem described which can BE seen using ''show ip pim rp mapping'' on R3 (R3 does not learn any RP). 
+          * ```interface serial 0/0```
+          * ```  ip pim sparse-dense-mode```
+    * The configuration above will produce the problem described which can BE seen using ```show ip pim rp mapping``` on R3 (R3 does not learn any RP). 
       * The RP receives information from the mapping agent but it’s not forwarding 224.0.1.40 out of its interfaces. Since R1 is the hub router it will not forward traffic out of the same interface to other spoke routers(split horizon rule).
-      * Running ''R1# show ip pim neighbor'' shows that R1 learned about R2 and R3 PIM Neighbors
-      * Running ''R1# show ip pim neighbor'' confirms that R1 is the Auto-RP.
-      * Running ''R2# show ip pim rp mapping'' confirms that R2 is an RP-Mapping Agent and R1 is discovered by R2 to be an RP.
-      * Running 'R2# show ip mroute 224.0.1.39'' confirms that R2received information from RP since the 1.1.1.1 IP of the RP's loopback interface is listed as source for (1.1.1.1, 224.0.1.39)
-      * Running 'R2# show ip mroute 224.0.1.40'' confirms that R2 Mapping Agent is advertising RP-to-Group information towards 224.0.1.40  since Incoming Interface (2.2.2.2, 224.0.1.40) is listed as the source where 2.2.2.2 is the loopback interface of R2.
-      * Running ''R1#show ip mroute 224.0.1.40'' reveals the issue where **Outgoing Interface List: Null** indicates that RP is not forwarding 224.0.1.40 out of its interfaces.
-      * Running ''R3#show ip mroute 224.0.1.40'' confirms that R3 d.n. receive RP-to-Group information from 224.0.1.40 and does not learn any RPs as a result!
+      * Running ```R1# show ip pim neighbor``` shows that R1 learned about R2 and R3 PIM Neighbors
+      * Running ```R1# show ip pim neighbor``` confirms that R1 is the Auto-RP.
+      * Running ```R2# show ip pim rp mapping``` confirms that R2 is an RP-Mapping Agent and R1 is discovered by R2 to be an RP.
+      * Running 'R2# show ip mroute 224.0.1.39``` confirms that R2received information from RP since the 1.1.1.1 IP of the RP's loopback interface is listed as source for (1.1.1.1, 224.0.1.39)
+      * Running 'R2# show ip mroute 224.0.1.40``` confirms that R2 Mapping Agent is advertising RP-to-Group information towards 224.0.1.40  since Incoming Interface (2.2.2.2, 224.0.1.40) is listed as the source where 2.2.2.2 is the loopback interface of R2.
+      * Running ```R1#show ip mroute 224.0.1.40``` reveals the issue where **Outgoing Interface List: Null** indicates that RP is not forwarding 224.0.1.40 out of its interfaces.
+      * Running ```R3#show ip mroute 224.0.1.40``` confirms that R3 d.n. receive RP-to-Group information from 224.0.1.40 and does not learn any RPs as a result!
     * Possible **Solutions**:
       * Use sub-interfaces instead of the point-to-multipoint interfaces; which allows the hub router to forward multicast to all spoke routers since we are using different interfaces to send and receive traffic.
       * Make sure Mapping Agent is not behind a spoke router by moving MA to a router above the hub router.
       * Create a tunnel between the spoke routers so that they can learn directly from each other.
     * Let's create a tunnel between R2 and R3 so R3 can learn from MA:
       * R2:
-        * ''interface tunnel 0''
-        * '' tunnel source loopback 0''
-        * '' tunnel destination 3.3.3.3''
-        * '' ip address 192.168.23.2 255.255.255.0''
-        * ''  ip pim sparse-dense-mode''
+        * ```interface tunnel 0```
+        * ``` tunnel source loopback 0```
+        * ``` tunnel destination 3.3.3.3```
+        * ``` ip address 192.168.23.2 255.255.255.0```
+        * ```  ip pim sparse-dense-mode```
       * R3:
-        * ''interface tunnel 0''
-        * '' tunnel source loopback 0''
-        * '' tunnel destination 2.2.2.2''
-        * '' ip address 192.168.23.3 255.255.255.0''
-        * ''  ip pim sparse-dense-mode''
+        * ```interface tunnel 0```
+        * ``` tunnel source loopback 0```
+        * ``` tunnel destination 2.2.2.2```
+        * ``` ip address 192.168.23.3 255.255.255.0```
+        * ```  ip pim sparse-dense-mode```
   * Note: 
-    * **route caching** may have to be disables for themulticast debug information to be shown ''no ip mroute-cache''
-    * RPF errors can be caught using ''show ip rpf 2.2.2.2
+    * **route caching** may have to be disables for themulticast debug information to be shown ```no ip mroute-cache```
+    * RPF errors can be caught using ```show ip rpf 2.2.2.2
     * 
 ### Debug IGMP Snooping:
   debug ip igmp snooping 239.1.1.1
