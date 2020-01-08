@@ -79,13 +79,15 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
         * Allows 2 **modes**:
           * **accept** (mode 5): the list of source addresses to **forward** traffic from.
           * **refuse** (mode 6): the list of source addresses to **block** traffic from.
-<code>
+
+```
   R1(config)# ip multicast-routing
   R1(config)# inteface GigabitEthernet eth0/1
   R1(config-if)# ip pim sparse-mode
   R1(config-if)# ip igmp version 3
   R1# show ip igmp groups 239.1.1.1 detail
-</code>
+```
+
 ### IGMP Snooping
   * **IGMP Snooping** helps switches to figure out where to forward multicast traffic thus constraining the multicast traffic (prevents flooding).
     * **IGMP Snooping** listens for **IGMP traffic** between a **router** and **hosts**:
