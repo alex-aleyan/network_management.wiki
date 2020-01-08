@@ -1,4 +1,6 @@
 ### short notes:
+
+```
   show ip igmp interface eth0/1
   
   show ip igmp snooping
@@ -29,7 +31,7 @@
   show ip cerf
   show ip adjacency
   show ip adjacency detail
-
+```
 ### Multicast:
 Three types of traffic:
   * **unicast**: host to host; not scalable.
@@ -40,9 +42,6 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
   * **224.0.0.0 - 224.0.0.255** reserved by IANA for network protocols; not forwardded by routers between subnets.
   * **224.0.1.0 - 224.0.1.255** also reserved by IANA but CAN be routed between subnets.
   * **239.0.0.0 - 239.255.255.255** safe to use on our own network!
-
-
-
   * **Multicast Routing Protocol**: since destination is the multicast group address, routers have to know to what receivers to forward the multicast message. 
     * **Multicast Routing Protocol**: provide routing for multicast traffic:
       * **DVMRP (Distance Vector Multicast Routing Protocol)**
@@ -55,12 +54,13 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
       * **Membership query**: packets with **destination ip 224.0.0.1** (all hosts multicast group address) sent periodically by a router/multilayer-switch to trigger the hosts to reply with the **membership reports**! Once a **membership report** is received, the router's **expiry timer** for that host is refreshed!
       * Downside: even if none of the hosts are interested in the multicast traffic, the router will keep forwarding until the router's timer expires.
 
-  R1(config)# ip multicast-routing #enable multicast routing globally so router can process IGMP traffic.
-  R1(config)# interface eth0/1
-  R1(config-if)# ip igmp version 1 #change IGMP version from version 2 (default) to version 1
-  R1(config-if)# ip pim sparse-mode #enable PIM for multicast routing between routers and so router can process IGMP traffic.
-  R1# show ip igmp interface eth0/1
-
+          ```
+          R1(config)# ip multicast-routing #enable multicast routing globally so router can process IGMP traffic.
+          R1(config)# interface eth0/1
+          R1(config-if)# ip igmp version 1 #change IGMP version from version 2 (default) to version 1
+          R1(config-if)# ip pim sparse-mode #enable PIM for multicast routing between routers and so router can process IGMP traffic.
+          R1# show ip igmp interface eth0/1
+          ```
     * **Version 2**: same as **Version 1** plus this features:
       * **Leave group messages**: **host** sends **report** to the **router** when host wants to stop listening to a **multicast group address**. The **Router** responses with the membership query. If no one replies, the group is emptied (On the router, use ''show ip igmp groups 239.1.1.1'' to see who's left in multicast group).
       * **Group specific membership query**: **router** sends a **membership query** for a specific **group address**.
