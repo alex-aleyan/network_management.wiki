@@ -105,7 +105,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
 ### IGMP Snooping Without a router:
 
 1. Solution 1: Configure one of the switches as an IGMP Snooping querier. \\
-  * On the switch to be used as a querier:
+    * On the switch to be used as a querier:
 
     ```
     SW1(config)# interface vlan 1 
@@ -117,7 +117,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
     ```
 
 1. Solution 2: PIM on SVI interface.
-  * as an alternative to PIM Querier, enable PIM on an SVI Interface (switch acts as a multicast router and sends general queries):
+    * as an alternative to PIM Querier, enable PIM on an SVI Interface (switch acts as a multicast router and sends general queries):
 
     ```
     SW1(config)# no ip igmp snooping querier
@@ -130,7 +130,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
     ```
 
 1. Solution 3: Static mrouter port: Manually indicate the querier port:  \\
-  * In this example, the configuration tells the switch to use FastEthernet 0/24 as the mrouter port (meaning any received membership reports from any port will be forwarded on this interface)
+    * In this example, the configuration tells the switch to use FastEthernet 0/24 as the mrouter port (meaning any received membership reports from any port will be forwarded on this interface)
 
     ```
     SW1(config)# interface Vlan 1
@@ -141,7 +141,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
     SW2# show ip igmp snooping mrouter
     ```
 1. Solution 4: Static multicast entry
-  * Manually configure the switch to forward multicast traffic with the specific mac address from any ports to the statically configured port:
+    * Manually configure the switch to forward multicast traffic with the specific mac address from any ports to the statically configured port:
 
     ```
     SW2(config)# no ip igmp snooping vlan 1 mrouter interface FastEthernet 0/24
