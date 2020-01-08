@@ -156,6 +156,8 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
 
 Common multicast commands:
 
+```
+
   show ip igmp snooping groups
   show ip igmp snooping
   show ip igmp snooping querier
@@ -167,14 +169,16 @@ Common multicast commands:
   IGMP is disabled in eth1/49
 
   show ip igmp policy statistics reports vlan 41
-
+```
 Configures a Layer 2 port of a VLAN as a static member of a multicast group:
+
+```
   sw1# configure terminal
-  sw1(config)# ip igmp snooping                                                <- this step is probably not needed.
-  sw1(config)# vlan 31                                                         <- this step is probably not needed.
+  sw1(config)# ip igmp snooping   <- this step is probably not needed.
+  sw1(config)# vlan 31            <- this step is probably not needed.
   sw1(config-vlan)# vlan configuration  31
   sw1(config-vlan-config)# ip igmp snooping static-group 224.20.1.3 interface Eth1/6
-
+```
 ### Cisco Group Management Protocol (CGMP):
 **Cisco Group Management Protocol (CGMP; Hardly Ever Used since IGMP Snooping took over):** \\
   * The Routers share the **MAC addresses** with the switches so the switches update the **CAM Table** entries resulting in the multicast traffic is being forward on the correct interfaces only!
@@ -244,7 +248,8 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
     * Multicast routing is __disabled by default__
 
 Typical PIM Dense Mode flow: \\
-<code>
+
+```
 R1#show ip mroute 239.1.1.1
 
 IP Multicast Routing Table
@@ -275,7 +280,7 @@ Outgoing interface flags: H - Hardware switched, A - Assert winner, p - PIM Join
   Outgoing interface list:
     GigabitEthernet0/1, Forward/Dense, 00:01:16/stopped
     GigabitEthernet0/2, Prune/Dense, 00:01:15/00:01:43
-</code>
+```
       * R1 receives multicast traffic with the the **Group Address G=239.1.1.1** from **Source Address S=192.168.1.1** on the **Gi0/3 interface**. The R1 adds this **[S,G] entry** in its **multicast routing table** which can be view using ```show ip mroute 239.1.1.1``` command.
       * If the traffic stops being forwarded to R1 for longer than __3 minutes__, the **[S,G] entry** is removed from the **multicast routing table**.
       * If the RPF nbg value is set to 0.0.0.0, then the Gi0/3 interface is directly connected to the source of the multicast traffic.
@@ -284,7 +289,7 @@ Outgoing interface flags: H - Hardware switched, A - Assert winner, p - PIM Join
 
   * **PIM Graft Message**: a unicast packet used to **unprune** a pruned interface so the forwarding does not have to wait for the timer to expire.
 
-<code>
+```
 Flags:
 D - Dense Mode
 S - Sparse Mode
@@ -308,7 +313,7 @@ R1# show ip mroute 239.1.1.1
 R2(config)# ip multicast-routing
 R2(config)# interface GigabitEthernet 0/1
 R2(config-if)# ip pim dense-mode
-</code>
+```
 
 ### Multicast PIM Sparse Mode (look up OSPF used for connectivity):
   * **PIM sparse mode** multicast traffic is not forwarded by a router unless someone requests it.
