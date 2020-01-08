@@ -1,4 +1,4 @@
-====short notes:====
+### short notes:
   show ip igmp interface eth0/1
   
   show ip igmp snooping
@@ -30,7 +30,7 @@
   show ip adjacency
   show ip adjacency detail
 
-====Multicast:====
+### Multicast:
 Three types of traffic:
   * **unicast**: host to host; not scalable.
   * **broadcast**: host to everyone.
@@ -86,7 +86,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
   R1(config-if)# ip igmp version 3
   R1# show ip igmp groups 239.1.1.1 detail
 </code>
-====IGMP Snooping====
+### IGMP Snooping
   * **IGMP Snooping** helps switches to figure out where to forward multicast traffic thus constraining the multicast traffic (prevents flooding).
     * **IGMP Snooping** listens for **IGMP traffic** between a **router** and **hosts**:
       * **switch** creates a **CAM entry** (MAC) for a **host** upon intercepting host's **membership report**.
@@ -98,7 +98,7 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
   show mac address-table # MAC per Interface per VLAN
   show access list #access list?
 
-====IGMP Snooping Without a router:====
+### IGMP Snooping Without a router:
 
 Solution 1: Configure one of the switches as an IGMP Snooping querier. \\
 On the switch to be used as a querier:
@@ -164,7 +164,7 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
   sw1(config-vlan)# vlan configuration  31
   sw1(config-vlan-config)# ip igmp snooping static-group 224.20.1.3 interface Eth1/6
 
-====Cisco Group Management Protocol (CGMP):====
+### Cisco Group Management Protocol (CGMP):
 **Cisco Group Management Protocol (CGMP; Hardly Ever Used since IGMP Snooping took over):** \\
   * The Routers share the **MAC addresses** with the switches so the switches update the **CAM Table** entries resulting in the multicast traffic is being forward on the correct interfaces only!
   * Only the **Routers** produce CGMP messages.
@@ -174,7 +174,7 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
     * **Group Destination Address (GDA)**: is the **Multicast Group MAC Address**
     * **Unicast Source Address (USA)**: the **MAC Address of the Host (Router)**
 
-====Multicast Routing:====
+### Multicast Routing:
   * Routing packets consists of receiving an IP packet, looking up packet's destination address, checking the **Routing Tables** (''show ip route'' to show **__unicast__ routing table**; Routing Table is used for **unicast** traffic only) and forwarding it appropriately.
   * **Multicast Routing Protocol** two types:
     * **PIM Dense Mode**: when the multicast traffic is received, the router floods it on every interface except the one it received the traffic from or until a routes asks to stop the flooding.
@@ -210,7 +210,7 @@ Configures a Layer 2 port of a VLAN as a static member of a multicast group:
   * The **PIM __dense__ mode** doesn’t use **RP**s. Thus, no reason for **routers** to listen to the **224.0.1.40 group address**. **Enabling PIM** enables **autoRP** and the router starts listening to this group address. You can ignore this entry completely when you are working with **PIM dense mode**.
   * The **PIM __sparse__ mode** uses an **RP (Rendezvous Point)**, and Cisco routers support a protocol called **“Auto RP Discovery”** to automatically find the **RP** in the network. **Auto RP** uses this **multicast group address __224.0.1.40__**.
 
-====Multicast PIM Dense Mode:====
+### Multicast PIM Dense Mode:
   * **PIM: Protocol Independent Multicast**
   * **PIM** depends 100% on the information in the **unicast routing table** (show ip route).
   * Each time when the router receives a **PIM hello packet**, it will reset **hold-down** timer to **00:01:45** (105 seconds; default value). If the timer expired, the entry is removed from the **__Multicast__ Routing Table**
@@ -299,7 +299,7 @@ R2(config)# interface GigabitEthernet 0/1
 R2(config-if)# ip pim dense-mode
 </code>
 
-====Multicast PIM Sparse Mode (look up OSPF used for connectivity):====
+### Multicast PIM Sparse Mode (look up OSPF used for connectivity):
   * **PIM sparse mode** multicast traffic is not forwarded by a router unless someone requests it.
   * **PIM sparse mode** uses a **RP (Rendezvous Point)** in the network. Here’s how it works:
     * Each router that receives multicast traffic from a source will forward it to the **RP**
@@ -374,7 +374,7 @@ R2(config-if)# ip pim dense-mode
           * The **SPT switchover** occurs whenever traffic exceeds SPT-Threshold which is set to 0 kbps (immediate switchover). To disable **SPT switchover**, set this value to infinity:
             * ''configure terminal''
             * ''ip pim spt-threshold infinity''
-====PIM Auto RP====
+### PIM Auto RP
   * Using **Manual PIM Configuration** is time consuming, prone to errors, and no automatic recovery is possible.
   * Two discovery protocols are available to auto find **RP** on a network:
     * **Auto-RP** (Cisco proprietary protocol covered in this lesson):
@@ -420,7 +420,7 @@ R2(config-if)# ip pim dense-mode
         * ''ip pim send-rp-discovery loopback 0 sc0pe 10''
         * ''show ip pim rp mapping'' # do it on RP candidates to see who has become the RP.
         * ''show ip mroute'' to see multicast routing table for the list of learned RP Addresses.
-====PIM BSR (Bootstrap Router):====
+### PIM BSR (Bootstrap Router):
   * **BSR** just like **AutoRP** is used to find **RP** in a multicast network.
   * **BSR** is a standard Protocol included in **PIMv2**.
   * **BSR** uses 2 roles:
@@ -497,20 +497,20 @@ R2(config-if)# ip pim dense-mode
         * ''show ip pim rp-hash 239.1.1.1'' # should be served by RP1
         * ''show ip pim rp-hash 239.1.1.2'' # should be served by RP2
         * ''show ip pim rp-hash 239.1.1.3'' # should be served by RP2
-====Multicast RPF (Reverse Path Forwarding):====
+### Multicast RPF (Reverse Path Forwarding):
   * Recall that for **Unicast Routing** we only care about where the **destination** is and how to get there.
   * For **Multicast Routing** we care about where the source is located.
   * **PIM** uses the **Unicast Routing Table** to check the which interface is used to reach the source.
   * **PIM** only accepts multicast packets on an interface used to reach the **source**. Otherwise **RPF failure** occurs meaning the __packets are dropped__. 
   * SEE THE ORIGINAL PDF FOR MORE DETAILS
-====PIM DR (Designated Router; PIM Sparse Mode):====
+### PIM DR (Designated Router; PIM Sparse Mode):
   * **DR Router** is used to forward **PIM Join Messages** and **PIM Register Messages** to **RP** from the **receiver**. When there are more than 1 paths for **PIM Join Message** to use to reach the destination. Electing a **DR Router** avoids duplicate messages arriving to a destination receiver.
   * **DR Router** used by **PIM Sparse** to forward the **PIM join message** from the receiver to the **RP**.
   * **DR Router** used as **IGMP Query Router** since **IGMPv1** does have a **query router election**.
   * **DR Router** not used **PIM Dense mode** since **PIM Dense** does not use **RP**.
   * Don’t mix up the **PIM DR** with the **PIM forwarder**! To decide which **router** will forward **multicast traffic**, the **PIM Assert mechanism** is used.
   * **Highest IP Address** determines the **PIM DR**.
-====PIM Assert Mechanism (PIM Dense Mode):====
+### PIM Assert Mechanism (PIM Dense Mode):
   * One of the most important multicast topics
   * Used to avoid duplicate traffic by electing a switch/router as a single PIM forwarder from a set of multiple switches that produce redundant paths.
   * **PIM** relies on **routing information** of other **routing protocol** that are configures to select the best **forwarding path** with the **PIM Assert Mechanism**.
@@ -530,7 +530,7 @@ R2(config-if)# ip pim dense-mode
       * '' network 0.0.0.0 255.255.255.255 area 0''
     * Monitor the redundant path switches using:
       * ''show ip mroute 1.1.1.1 239.1.1.1'' or whatever your multicast address is.
-====PIM Prune Override:====
+### PIM Prune Override:
   * Works differently on **Point to Point** links compared to **Multi-Access Links**:
     * On point to point links: only one other router on the other end so it’s safe to stop forwarding the traffic when we receive a prune message. 
     * On multi-access links: possible to have more than one downstream router interested in receiving the multicast traffic. When we receive a prune on a multi-access link, we need to make sure that nobody else still wants to receive the traffic. **Prune Override Mechanism** takes care of this situation and applies to both **PIM Dense** and ** PIM Sparse** modes.
@@ -542,7 +542,7 @@ R2(config-if)# ip pim dense-mode
       * ''R1,R2,R3# debug ip pim''
       * ''R2# show ip mroute 239.1.1.1 192.168.1.1''
 
-====PIM Register Message:====
+### PIM Register Message:
   * **PIM Sparse** mode uses a __**unidirectional shared tree**__ where multicast traffic can only flow down this tree.
   * To allow the **multicast source** to route its traffic to this **Shared Tree**, **PIM Sparse** mode allows **RP** to join the **SPT (Shortest Path Tree)** to the **source** so the **RP** can receive the multicast traffic and pass it down the **multicast shared tree**.
   * **RP** learns about an existence of a source thru the use of **PIM Register** and **PIM register-stop** messages.
@@ -557,7 +557,7 @@ R2(config-if)# ip pim dense-mode
       - When the **RP** has __no listeners__, it discards the **multicast packets** and it d.n. send a **join** towards the **source**.
       - Once **RP** has build the **SPT** towards the **source**, **RP** sends a **PIM register-stop** message to the **DR** (also done when **RP** has no active listeners). As a result, the **DR** will stops the **PIM registration** process and stops encapsulating multicast traffic in **PIM register packets**.
 
-====Multicast Anycast RP Configuration:====
+### Multicast Anycast RP Configuration:
   * A different method to creating __redundancy__ (see **AutoRP** and **Bootstrap** that configure multiple **routers** which advertise themselves as **RP** candidates).
   * In **Anycast RP**, a **single IP address** is configured on multiple **routers** and this **single IP address** is advertise in **IGP (Interior Gateway Protocol; Specific examples of IGPs include Open Shortest Path First (OSPF), Routing Information Protocol (RIP), Intermediate System to Intermediate System (IS-IS) and Enhanced Interior Gateway Routing Protocol (EIGRP))**. Having multiple RPs with the same IP Address results in sources and receivers being routed to the closes RP based on the unicast routing table (thus PIM Join messages from the receivers might be sent to one RP while PIM Designated Routers register their local sources to another R; therefore we need to make sure that all RPs know about all the different sources! see MSDP below).
   * **MSDP (Multicast Source Discovery protocol)** is used here to make sure that all **RP**s know about all the different **sources**. Normally, **MSDP** is used to allow **Multicast Routing** between different **autonomous systems**. In other words, if 2 hosts have 2 RPs seperating them, for RPs to act as a single RP by sharing their information with each other (RP to RP), we use MSDP
@@ -592,7 +592,7 @@ R2(config-if)# ip pim dense-mode
     * ''show ip msdp peer''
     * ''show ip msdp sa-cache''
     * ''show ip mroute 239.1.1.1''
-====BiDirectional PIM:====
+### BiDirectional PIM:
   * **Bidirectional PIM** differs from **Sparse, Dense** or **Sparse_Dense** modes (which target networks with many receivers and many few sources).
   * **Bidirectional PIM** implemented for networks with many **sources** and many **receivers** (example a video conference).
   * **Problem**: 
@@ -639,7 +639,7 @@ R2(config-if)# ip pim dense-mode
     * ''R4(config-if)# ip igmp join-group 239.1.1.1''
     * ''R4# ping 239.1.1.1 repeat 9999''
 
-====Multicast Stub Routing and IGMP Helper:====
+### Multicast Stub Routing and IGMP Helper:
   * **Multicast Stub Routing** used for remote sites that are connected to the main site using low bandwidth links:
     * **PIM dense** mode may cause these links to be overburdened with multicast traffic because of the flood and prune behavior of PIM dense mode. 
     * PIM sparse mode can utilize the link because of rendezvous point announcements. The remote router has to accept **RP discovery messages**, build the **RP cache** and maintain states in the **multicast routing table** for all its local **receivers**.
@@ -675,7 +675,7 @@ R2(config-if)# ip pim dense-mode
     * ''R3#show ip mroute 239.1.1.1'' As you can see R3 is forwarding it towards R2 using PIM sparse mode.
     * ''R2#show ip mroute 239.1.1.1'' As you can see R3 is forwarding it towards R2 using PIM sparse mode.
 
-====Multicast Source Specific Multicast:====
+### Multicast Source Specific Multicast:
   * **PIM Sparse** (receivers require RP to discover new sources) and **PIM Dense** modes using **IGMPv2** are also known as **ASM (Any Source Multicast)**; all sources are accepted.
   * **SSM (Source Specific Multicast)** requires **IGMPv3** and lets us join multicast groups from **specified source addresses**.
   * Besides just joining **any group**, the **receiver** is able to receive the **group** from a specified **source**.
@@ -708,7 +708,7 @@ R2(config-if)# ip pim dense-mode
     * Check IGMP groups overview:
       * ''R3# show ip igmp groups 232.1.1.1 detail'' you should see source address and the “SSM” flag that has been set and it works without RPs, Auto-RP and Bootstrap.
 
-====PIM Accept RP (CISCO's Security Feature):====
+### PIM Accept RP (CISCO's Security Feature):
   * **PIM Accept RP** (security feature) prevents unwanted **RP** or **multicast groups** to become **activate** in the **PIM sparse mode** domain.  
   * By default, an **RP** will accept all **multicast groups** in the **224.0.0.0/4 range** (the entire **class D** range) but can be configured to allow only **PIM Join/Prune messages** towards the **groups** we choose.
   * This feature is not constrained to RP routers only; thus, any PIM enabled router can be configured to reject accept PIM Joins to a particular group only! When this feature is used, it's a good idea to configure it on all PIM enables routers.
@@ -734,7 +734,7 @@ R2(config-if)# ip pim dense-mode
         * ''R1(config)# ip access-list standard GROUPS''
         * ''R1(config-std-nacl)# permit 239.1.1.1''
 
-====PIM Accept Register (CISCO's Security Feature):====
+### PIM Accept Register (CISCO's Security Feature):
   * PIM Accept Register prevents building an SPT (shotest path tree) towards unwanted source by configuring RP to filter cetrain sources. RP sends PIM Register-stop message to the PIM DR thus SPT is not built towards the source!
   * By defaults, PIM Sparse allows all sources to register at the RP. When a source starts sendins multicast traffic, the PIM DR on the segment between the RP and the source forwards a PIM Register message (contains original multicast packet, the IP of source and destination multicast group address) to the RP.
   * Configure R1p0<->p0R2:
@@ -759,7 +759,7 @@ R2(config-if)# ip pim dense-mode
       * ''R1(config-ext-nacl)#deny ip host 192.168.12.2 host 239.1.1.1''
       * ''R1(config-ext-nacl)#permit ip host 192.168.12.2 any''
 
-====Multicast Auto-RP Mapping Agent behind Spoke:====
+### Multicast Auto-RP Mapping Agent behind Spoke:
   * Multicast get tricky when ran over a network like frame-relay.
   * Problem: having a mapping agent behind one of the spokes produces a situation where only the hub router (R1) will receive the auto-rp information from the mapping agent while the other spokes (R2 and R3) do not receive this info.
   * Example: a frame-relay network with R1 hub (configured as RP). The R2 (configured as Mapping Agent) and R3 are spokes. The network is configured as frame-relay point-to-multipoint. The routers believe they have full reachability but in reality there are only two PVCs, this is a classical hub and spoke topology. Each router has a loopback0 interface which is advertised in OSPF for reachability.
@@ -821,13 +821,13 @@ R2(config-if)# ip pim dense-mode
     * **route caching** may have to be disables for themulticast debug information to be shown ''no ip mroute-cache''
     * RPF errors can be caught using ''show ip rpf 2.2.2.2
     * 
-====Debug IGMP Snooping:====
+### Debug IGMP Snooping:
   debug ip igmp snooping 239.1.1.1
   debug ip igmp snooping vlan
   debug ip igmp interface
   debug ip igmp
 
-====Static IGMP:====
+### Static IGMP:
   configure terminal
   Switch(configure)# ip igmp snooping                         <- this step is probably not needed.
   Switch(config-vlan-config)# vlan configuration <vlan id>    <- This is it, this step was nowhere to be found
