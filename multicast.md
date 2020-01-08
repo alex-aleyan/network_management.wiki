@@ -838,12 +838,16 @@ R2(config-if)# ip pim dense-mode
     * RPF errors can be caught using ```show ip rpf 2.2.2.2
     * 
 ### Debug IGMP Snooping:
+
+```
   debug ip igmp snooping 239.1.1.1
   debug ip igmp snooping vlan
   debug ip igmp interface
   debug ip igmp
-
+```
 ### Static IGMP:
+
+```
   configure terminal
   Switch(configure)# ip igmp snooping                         <- this step is probably not needed.
   Switch(config-vlan-config)# vlan configuration <vlan id>    <- This is it, this step was nowhere to be found
@@ -857,3 +861,4 @@ Solution to this problem is to configure the IGMP Snooping Version 2 instead of 
 
   show ip igmp snooping groups
   show ip igmp snooping querier
+```
