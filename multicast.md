@@ -67,13 +67,13 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
       * **MRT (Maximum Response Time) field**: Router specifies the **MRT** within the **Query Message**. Using **Version 2 Report Message**, the **host** then decides within what time the **host** have to respond to the **Query Message**. Example: if Query MRT is 10 sec, the host1 receives a query specifying MRT of 10 sec and sets its **Report Delay Time** to 5 sec, and host2 also receives the same query specifying MRT of 10 sec and sets its **Report Delay Time** to 2 sec. H2 replies after its time counts to 2 seconds. H1 sees the reply sent by H2 before H1's timer counts to 5 sec and resets its timer to 0 and starts counting to 5 sec again. If Router does not receive a report, non of the hosts are interested in listening to the multicast transmission and the group is disabled.
       * **Querier election process**: if more than one routers are present, only the router with the lowest IP Address should be sending the queries.
       * L2 switches don't care about IP address, and care only about the MAC Addresses on the receivers and multicast groups only.
-      * 
 
-  R1(config)# ip multicast-routing #enable multicast routing globally so router can process IGMP traffic.
-  R1(config)# interface eth0/1
-  R1(config-if)# ip pim sparse-mode #enable PIM for multicast routing between routers and so router can process IGMP traffic.
-  R1# show ip igmp interface eth0/1
-
+        ```
+        R1(config)# ip multicast-routing #enable multicast routing globally so router can process IGMP traffic.
+        R1(config)# interface eth0/1
+        R1(config-if)# ip pim sparse-mode #enable PIM for multicast routing between routers and so router can process IGMP traffic.
+        R1# show ip igmp interface eth0/1
+        ```
     * **Version 3**: same as **Version 2** plus **Source Filtering**.
       * **Source Filtering**: hosts can be configured to receive multicast traffic only from specified source addresses.
         * Allows 2 **modes**:
