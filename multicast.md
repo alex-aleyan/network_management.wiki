@@ -812,8 +812,8 @@ R2(config-if)# ip pim dense-mode
       * Running ```R1# show ip pim neighbor``` shows that R1 learned about R2 and R3 PIM Neighbors
       * Running ```R1# show ip pim neighbor``` confirms that R1 is the Auto-RP.
       * Running ```R2# show ip pim rp mapping``` confirms that R2 is an RP-Mapping Agent and R1 is discovered by R2 to be an RP.
-      * Running 'R2# show ip mroute 224.0.1.39``` confirms that R2received information from RP since the 1.1.1.1 IP of the RP's loopback interface is listed as source for (1.1.1.1, 224.0.1.39)
-      * Running 'R2# show ip mroute 224.0.1.40``` confirms that R2 Mapping Agent is advertising RP-to-Group information towards 224.0.1.40  since Incoming Interface (2.2.2.2, 224.0.1.40) is listed as the source where 2.2.2.2 is the loopback interface of R2.
+      * Running ```R2# show ip mroute 224.0.1.39``` confirms that R2received information from RP since the 1.1.1.1 IP of the RP's loopback interface is listed as source for (1.1.1.1, 224.0.1.39)
+      * Running ```R2# show ip mroute 224.0.1.40``` confirms that R2 Mapping Agent is advertising RP-to-Group information towards 224.0.1.40  since Incoming Interface (2.2.2.2, 224.0.1.40) is listed as the source where 2.2.2.2 is the loopback interface of R2.
       * Running ```R1#show ip mroute 224.0.1.40``` reveals the issue where **Outgoing Interface List: Null** indicates that RP is not forwarding 224.0.1.40 out of its interfaces.
       * Running ```R3#show ip mroute 224.0.1.40``` confirms that R3 d.n. receive RP-to-Group information from 224.0.1.40 and does not learn any RPs as a result!
     * Possible **Solutions**:
@@ -835,7 +835,7 @@ R2(config-if)# ip pim dense-mode
         * ```  ip pim sparse-dense-mode```
   * Note: 
     * **route caching** may have to be disables for themulticast debug information to be shown ```no ip mroute-cache```
-    * RPF errors can be caught using ```show ip rpf 2.2.2.2
+    * RPF errors can be caught using ```show ip rpf 2.2.2.2```
     * 
 ### Debug IGMP Snooping:
 
