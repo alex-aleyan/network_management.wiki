@@ -97,52 +97,61 @@ Multicast Destination IP Range **224.0.0.0 - 239.255.255.255**:
     * **Routers** use **PIM** (Protocol Independent Multicast) to determine where to forward the multicast traffic.
     * **MAC Address Table** (MAC/Interface table) look up, while works for unicast traffic, is a problem for multicast.
 
+```
   show mac address-table # MAC per Interface per VLAN
   show access list #access list?
+```
 
 ### IGMP Snooping Without a router:
 
-Solution 1: Configure one of the switches as an IGMP Snooping querier. \\
-On the switch to be used as a querier:
+1. Solution 1: Configure one of the switches as an IGMP Snooping querier. \\
+  * On the switch to be used as a querier:
 
-  SW1(config)# interface vlan 1 
-  SW1(config-if)# ip address 192.168.30.253 255.255.255.0 #give the vlan an ip address
-  SW1(config)# ip igmp snooping querier                   #set the switch as an igmp querier
-  
-  SW1# show ip igmp snooping querier
-  SW1# show ip igmp snooping groups
+    ```
+    SW1(config)# interface vlan 1 
+    SW1(config-if)# ip address 192.168.30.253 255.255.255.0 #give the vlan an ip address
+    SW1(config)# ip igmp snooping querier                   #set the switch as an igmp querier
+    
+    SW1# show ip igmp snooping querier
+    SW1# show ip igmp snooping groups
+    ```
 
-Solution 2: PIM on SVI interface.
+1. Solution 2: PIM on SVI interface.
   * as an alternative to PIM Querier, enable PIM on an SVI Interface (switch acts as a multicast router and sends general queries):
 
-  SW1(config)# no ip igmp snooping querier
-  
-  SW1(config)# interface Vlan 1
-  SW1(config-if)# ip pim sparse-mode
-  
-  SW1# show ip igmp snooping querier
-  SW1# show ip igmp snooping groups
+    ```
+    SW1(config)# no ip igmp snooping querier
+    
+    SW1(config)# interface Vlan 1
+    SW1(config-if)# ip pim sparse-mode
+    
+    SW1# show ip igmp snooping querier
+    SW1# show ip igmp snooping groups
+    ```
 
-Solution 3: Static mrouter port: Manually indicate the querier port:  \\
+1. Solution 3: Static mrouter port: Manually indicate the querier port:  \\
   * In this example, the configuration tells the switch to use FastEthernet 0/24 as the mrouter port (meaning any received membership reports from any port will be forwarded on this interface)
 
-  SW1(config)# interface Vlan 1
-  SW1(config-if)# no ip pim sparse-mode
-  
-  SW2(config)# ip igmp snooping vlan 1 mrouter interface FastEthernet 0/24
-  
-  SW2# show ip igmp snooping mrouter
-
-Solution 4: Static multicast entry
+    ```
+    SW1(config)# interface Vlan 1
+    SW1(config-if)# no ip pim sparse-mode
+    
+    SW2(config)# ip igmp snooping vlan 1 mrouter interface FastEthernet 0/24
+    
+    SW2# show ip igmp snooping mrouter
+    ```
+1. Solution 4: Static multicast entry
   * Manually configure the switch to forward multicast traffic with the specific mac address from any ports to the statically configured port:
 
-  SW2(config)# no ip igmp snooping vlan 1 mrouter interface FastEthernet 0/24
-  
-  SW1(config)# mac address-table static 0100.5e01.0101 vlan 1 interface FastEthernet 0/3 FastEthernet 0/24
-  SW2(config)# mac address-table static 0100.5e01.0101 vlan 1 interface FastEthernet 0/4
-  
-  SW1# show mac address-table multicast 
-  SW2# show mac address-table multicast 
+    ```
+    SW2(config)# no ip igmp snooping vlan 1 mrouter interface FastEthernet 0/24
+    
+    SW1(config)# mac address-table static 0100.5e01.0101 vlan 1 interface FastEthernet 0/3 FastEthernet 0/24
+    SW2(config)# mac address-table static 0100.5e01.0101 vlan 1 interface FastEthernet 0/4
+    
+    SW1# show mac address-table multicast 
+    SW2# show mac address-table multicast 
+    ```
 
 
 Common multicast commands:
