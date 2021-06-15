@@ -24,6 +24,9 @@ Reference:
 	https://www.youtube.com/watch?v=tg47MZdtcAE
 	https://www.youtube.com/watch?v=RD8hnhGCFcY
 
+	SNMP Manager:
+		www.manageengine.com
+		https://connect.manageengine.com/groups/snmp-nuts-and-bolts
 	Centos:
 		https://www.liquidweb.com/kb/how-to-install-and-configure-snmp-on-centos/
 		https://www.vpsserver.com/community/tutorials/3933/snmp-master-agent-setup-on-centos-7-4-and-ubuntu-17-04/
@@ -31,13 +34,18 @@ Reference:
 Background info
 Terminology
 
-Utilities:
-
+Utilities/Tools:
 	SNMP Managers:
-		Snmpwalk (yum install snmp snmp-mibs-downloader)
-		managementEngine MibBrowser Tool 
+		snmpwalk (yum install snmp snmp-mibs-downloader)
+		ManageEngine SNMP MIB Browser (www.manageengine.com)
+			Free and easy to use
+			TRAP viewer
+			GET/GETNEXT/GETBULK Operations
+			Set SNMP Variable Value
+			Load MIBs
+		
 
-Commands & Tricks :
+CLI Tricks :
 	snmpwalk -Os -c vpsservers -v1 185.181.8.68 SNMPv2-MIB::sysDescr.0
 	snmpwalk -Os -c vpsservers -v1 185.181.8.68 SNMPv2-MIB::sysUpTime.0
 	/var/lib/snmp/mibs/ietf/SNMPv2-MIB - specifies the attributes you may query
@@ -47,6 +55,7 @@ Background:
 SNMP - Simple Network Management Protocol
 Allows monitoring and configuration of networking devices 
 OID (Object Identifier):
+	OIDs live with MIBs structures
 	Each device that support SNMP has an OID assigned to device's parameters (OID is to a system parameter like MAC address is to ETH IF). 
 	For a given device, temperature readings will have one OID, fan speed will have another OID.
 	OID is identified by an Object Name.
@@ -85,13 +94,23 @@ OID (Object Identifier):
 	
 	
 MIB (Management Information Base; RFC-1213) - a text file that allows to translate numerical OID to word based OID (like a host table for HOSTNAME to IP translation).
+	
+	- Collection of OIDs.
+	- On managed device, the SNMP Agent maintains information database describing managed device's parameters (CPU memory, disk, temps).
+	- SNMP Agent retrieves the value of the requested information from the MIB when the SNMP manager requests.
+	- MIB defines the Managed Objects that an SNMP Manager may request from the SNMP Agent.
+	- MIB consists of Managed Objects identified by OID, and MIBs can be :
+		- Standard RFCs
+		- Custom/Private parameters povided by the device manufacturer.
 	- Example: sysuptime.0 is a word based OID which returns the uptime of a system. 
 	- OIDs and MIBs a specified in the product's manual of the device.
 	- Look in the product manual for the device to find MIB Files and OIDs
-	- Example: SYNOLOGY-SYSTEM-MIB::temperature.0 translates to  1.3.6.1.2.1.2.2.1.8; so is the SYNOLOGY-SYSTEM-MIB::temperature.0 the object name or name OID?
+	- Example: SYNOLOGY-SYSTEM-MIB::temperature.0 translates to  1.3.6.1.2.1.2.2.1.8; so is the SYNOLOGY-SYSTEM-MIB::temperature.0 the object name or the word based OID?
 	- Typical OIDs:
 		- temperature.0
 		- Sysuptime.0
+	
+	
 
 The 2 ways to use SNMP:
 	- Polling:
@@ -146,6 +165,8 @@ SNMP Versions:
 					® Disclosure
 
 SNMP AGENT: a device that has SNMP enabled and running.
+
+
 SNMP OBJECT:
 	An SNMP parameters (cpu temp, fan speed, name, uptime, interfaces, routing table) within the device which are accessible via SNMP protocol
 	Each object is assigned an OID; example:
@@ -175,5 +196,57 @@ Example:
 			Host ip: 192.168.5.5
 			Port: 161
 			Community: <your community string>
-Browse thru the MIB Tree to GET/SET 
+		Browse thru the MIB Tree to GET/SET 
+
+SNNMP  Commands:
+	GET - Retrieves one value from the managed device (sysName, sysUptime)
+	GET NEXT - retrieves the value of next OID (used by monitoring tools).
+	GET BULK - retrieves voluminous data; ex ifTable
+	SET - assign/modify a value of a parameter (ex: temp threshold on a server).
+	RESPONSE - the command used to carry back the values, or the signal of actions directed by the SNMP Manager.
+	response message from agent to manager which contains the previously request value.
+	TRAPS - initiated by the agent to the SNMP Manager on occurrence of an event (LinkUP, FanStatus)
+	INFORM - like TRAP but expects ACK from SNMP Manager.
+
+SNMP TRAPS
+	Asynchronous notification from agent to Manager about events happening withing the managed device..
+	Includes:
+		Current sysUpTime
+		An OID identifying the type of trap
+		Optional variable bindings.
+	For traps to be collected, you must specify the destination address.
+	MIB contains TRAP configuration variables.
+	TRAPs listen on UDP 162
+TRAP Versions - SNMPv1, v2c, v3
+
+
+
+
+
+
+
+
+
+
+
+MIB (Management Information Base)
+OID (Object Identifier)
+
+SNMP is part of TCP/IP suite but uses UDP as the Transport Protocol (so what role does TCP play here?).
+
+Main components:
+	
+	
+	
+	SNMP Manager
+		Collects management info from SNMP Agent on the managed devices (NMS - Network Management System, EMS - Element Management System).
+		
+	SNMP Agent
+		Collects management information about its local environment.
+		Stores/retrieves info as defined in the MIB.
+		Signals an event to the manager.
+	Managed Devices
+		Could be any device with IP address and SNMP agent (routers, switch, server)
+		
+Firewalls - open UDP port 161 (SNMP requests) and UDP port 162 (SNMP TRAPs)
 ```
