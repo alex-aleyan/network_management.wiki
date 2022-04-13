@@ -380,7 +380,7 @@ Spanning Tree Types:
 ### Spanning-Tree RootGuard:
   * RootGuard prevents a switch on a certain interface from becoming a root bridge. 
   * BPDUs are sent and processed normally but if a switch suddenly sends a BPDU with a superior bridge ID you won’t accept it as the root bridge.
-  * Normally a switch with the best Bridge ID would become the root bridge, but if it's connected on an interface with the RootGuard enabled, it will now become a rood switch.
+  * Normally a switch with the best Bridge ID would become the root bridge, but if it's connected on an interface with the RootGuard enabled, it will not become a root switch.
   * Configuration:
     * ```(config)# interface fa0/16```
     * ```(config-if)# spanning-tree guard root```
