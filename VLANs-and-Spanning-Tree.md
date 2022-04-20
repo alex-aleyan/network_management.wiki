@@ -6,14 +6,7 @@
 - [NetworkLessons: Introduction to Spanning-Tree](https://www.youtube.com/watch?v=wOsbtA4Hx04)
 - [NetworkLessons: Spanning Tree Port States](https://www.youtube.com/watch?v=b66jsBbLAxc)
 - [NetworkLessons: Voice VLAN: Configuration](https://www.youtube.com/watch?v=kC4ujdOTDfE)
-- []()
-- []()
-- []()
-- []()
-- []()
-- []()
-- []()
-- []()
+- [professormesser: VLANs](https://www.youtube.com/c/professormesser/search?query=VLAN)
 
 ### Ingress/Egress per port configuration:
 **Ingress**:
