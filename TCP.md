@@ -46,3 +46,6 @@
 1. If error encountered, retransmission takes place.
 
 ### Congestion (Network) & Flow control (Receiver):
+1. Bandwidth (bits/s) x Time (s) = size of packet (bits transmitted thru).
+    1. Low Bandwidth means packets take longer to transmit thru the network.
+1. Transmission Delay = Packet Size / Bandwidth.
