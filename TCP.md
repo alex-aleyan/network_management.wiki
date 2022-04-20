@@ -24,3 +24,16 @@
 1. UDP (unreliable, connectionless)
 1. TCP (reliable, connection-oriented, 95% of network traffic)
 1. RPC (Remote Procedure Call) used to run/control programs remotely; see distributed calls.
+
+### When using TCP, the Transport Protocol should:
+1. Support multiple application simultaneously on the host.
+1. Guarantee message delivery (no ack = retransmission).
+1. Deliver messages in order.
+1. Eliminate message duplicates (no loops; spanning-tree).
+1. Handle messages of any size (fragmentation and reassemble).
+1. Synchronization – reordering.
+1. Prevent multiple incarnations of the same connection – new client to server connection happens to have the same client port number that it just torn down.
+1. Flow Control (occurs at the edge of the network; handled via Sliding Window) – fast transmitter should not overwhelm a slow receiver (sliding window).
+    1. Sliding Window:
+        1. Provides parallelism by pipelining data (number of frames per window).
+        1. By controlling the sliding window you limit the flow.
