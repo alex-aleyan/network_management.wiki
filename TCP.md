@@ -14,6 +14,10 @@
         1. Control the timers
    1. How to maintain a connection
         1. Handle communication issues by monitoring packets’ sequence numbers and providing error recovery via retransmission.
+3. Word 3:
+    1. Acknowledgement Number (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
+        1. ACK packets are sent by receiver every time receiver get a packet from a transmitter.
+
         1. How to tear down a connection.
 1. Window Management (sliding windows) – flow and congestion control.
 1. Timer Management (needed for windows, flow and congestion control).
