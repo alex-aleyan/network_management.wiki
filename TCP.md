@@ -3,7 +3,7 @@
 - [Introduction to TCP and UDP](https://www.youtube.com/watch?v=ILKxzaKEsI0)
 - [TCP/IP Stack Tutorial](https://www.youtube.com/watch?v=R30zDT7KVM8)
 
-### 
+### TCP/IP Protocol:
 TCP Protocol overview
 1. Segment (Packets) format.
 1. Ports provide segment Multiplexing/Demultiplexing; think of NIC card as of a multiplexer (multiple sockets with different ports pump packets into a single NIC on one side of the NIC and the packets are pushed out onto a single cable on the other side of the NIC) and demultiplexer (single cable feeds the data into the NIC on the network side and the data exits the NIC onto multiple sockets with different ports on the OS side).
