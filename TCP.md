@@ -37,3 +37,4 @@
     1. Sliding Window:
         1. Provides parallelism by pipelining data (number of frames per window).
         1. By controlling the sliding window you limit the flow.
+1. Congestion control (occurs within the network; handled via Sliding Window) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
