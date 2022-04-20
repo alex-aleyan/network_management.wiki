@@ -79,3 +79,13 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     1. **Window Size** (AWD advertised window size) – receiver specifies how much data it’s willing to accept (not per packet but per transaction which may consist of multiple packets).
 1. Word 5:
     1. **Checksum** – Remember Data Link Layer uses CRC, IP Layer uses a checksum, and TCP has this checksum that calculates the checksum for this pseudo header constructed from fields found in IP and TCP headers:
+        1. Source IP Address.
+        1. Destination IP Addres.
+        1. Checksum (eight 0s).
+        1. Protocol (set to 6 for TCP).
+        1. TCP Segment Length field.
+    1. Urgent Pointer – see word 4 -> urgent flag
+1. Word 6:
+    1. Options (time stamp, window size multiplier and others).
+    1. Padding.
+1. Options – for later development.
