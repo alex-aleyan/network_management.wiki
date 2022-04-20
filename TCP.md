@@ -142,9 +142,17 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp016.png" width="600">
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp015.png" width="600">
 1. Solution: adding a timestamp in option field will cause the duplicate packet to have a lower timestamp than previous packet which can be caught by the receiving machine!
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp017.png" width="400">
 1. Timer tick should not be too slow/big enough for the sequence number to roll over and restart the sequence count producing packets with the same sequence and timer values for new data (reincornation):
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp018.png" width="400">
 1. Timer range should not be too short for the timer to roll over before the sequence number wraps around; otherwise we will have consequent packets with increasing sequence number but lower timer value (we could fix it if we took a note of initial timer value thus if new timer value is lower that latest but lower than initial than it must be a rolled over timer value – append 1 at MSb?):
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp019.png" width="400">
 1. TCP Example:
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp020.png" width="400">
     1. Effective Window Size is the amount of data transmitter believes receiver can accept based on receiver’s advertised windows size and packets in flight from transmitter to receiver:
 Ewnd = Awnd – data in flight (that has not been ack’d)
 1. What should the window size be? - Delay Bandwidth Product!
@@ -160,6 +168,9 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. Receiver never sends an ACK (even if buffers are empty now) because it has to receive a packet to respond to a Sender and therefore we have a deadlock!
     1. Solution: Smart sender should send a 1 byte segment probing the receiver every x secs!
 1. Silly Window Syndrome (SWS):
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp021.png" width="400">
+
     1. Receiver’s buffer is full.
     1. Application reads 1 byte from Receiver’s buffer freeing room for 1 byte.
     1. Window update segment sent.
@@ -167,6 +178,11 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. Receiver Buffer is full.
     1. Result is 1 byte efficiency.
     1. Solution:
+
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp022.png" width="400">
+
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp023.png" width="400">
+
 	    1. RTT = Propogation Delay + Queueing Delay + Transmission Delay (on the local Connection)
 		    1. Short RTT indicates severly underutilized network – send short packets frequently; inefficient but we don’t care since network has plenty of bandwidth.
 		    1. Long RTT indicates there is unACKed data in flight (larger network delays; see RTT equations above) forcing sender to send less frequently at greater efficiency (larger packets).
