@@ -162,3 +162,4 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 	    1. RTT = Propogation Delay + Queueing Delay + Transmission Delay (on the local Connection)
 		    1. Short RTT indicates severly underutilized network – send short packets frequently; inefficient but we don’t care since network has plenty of bandwidth.
 		    1. Long RTT indicates there is unACKed data in flight (larger network delays; see RTT equations above) forcing sender to send less frequently at greater efficiency (larger packets).
+### TCP State Transition Diagram:
