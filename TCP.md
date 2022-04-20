@@ -89,3 +89,4 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     1. Options (time stamp, window size multiplier and others).
     1. Padding.
 1. Options – for later development.
+### Typical Message Exchange Diagrams:
