@@ -188,6 +188,10 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 		    1. Long RTT indicates there is unACKed data in flight (larger network delays; see RTT equations above) forcing sender to send less frequently at greater efficiency (larger packets).
 
 ### TCP State Transition Diagram:
+
+<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp024.png" width="600">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp025.png" width="600">
+
 1. One state machine process per connection end.
 1. Retransmissions are implied!
 1. Transactions <intput event>/<output event> 
