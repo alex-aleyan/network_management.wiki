@@ -19,3 +19,8 @@
 1. Timer Management (needed for windows, flow and congestion control).
 1. Berkeley Sockets used to create application programs to transfer data.
 1. Full Duplex, reliable byte stream service
+
+### Transport Protocols
+1. UDP (unreliable, connectionless)
+1. TCP (reliable, connection-oriented, 95% of network traffic)
+1. RPC (Remote Procedure Call) used to run/control programs remotely; see distributed calls.
