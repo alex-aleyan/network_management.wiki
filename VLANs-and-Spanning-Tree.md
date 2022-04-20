@@ -1,3 +1,7 @@
+### Sources:
+- https://www.youtube.com/watch?v=wOsbtA4Hx04
+- https://www.youtube.com/watch?v=b66jsBbLAxc
+
 ### Ingress/Egress per port configuration:
 **Ingress**:
   * **Ingress Untagged** (same as **NativeVLAN**: incoming untagged packets on this port routed to the specified VLAN): For selected port, **Ingress Untagged** specifies the **VLAN** to which to forward **__Incoming Untagged Packets__**. Tells the switch to which VLAN an incoming untagged packet belongs.
