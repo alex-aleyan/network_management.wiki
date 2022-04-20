@@ -69,11 +69,11 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     1. Acknowledgement Number (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
         1. ACK packets are sent by receiver every time receiver get a packet from a transmitter.
 1. Word 4:
-    1. Header Length (4-bits)– specified header length in 32-bit words.
-    1. Reserved – unused.
-    1. Urgent Flag (URG; RFC92) – allows to bypass the queues in case the data has higher priority; used along with the URGent Pointer field (specifies where the urgent data ends). Don’t use it since confusion occurred during development about whether it specified the last by of the URG Data or the first byte of the actual data.
-    1. Push Field – Remember how Linux buffers data for 0.5 sec before packaging it into a packet and transmitting it onto the network; use this field as “send now” flag without waiting to buffer more data after (ssh is a good example where this field is always set).
-    1. Reset Flag – I don’t know what happened to the connection (weird packets received by the server like data arriving before the connection is established); reset the connection and start over.
-    1. SYN (connection request)
-    1. FIN (connection tear down)
-    1. Window Size (AWD advertised window size) – receiver specifies how much data it’s willing to accept (not per packet but per transaction which may consist of multiple packets).
+    1. **Header Length** (4-bits)– specified header length in 32-bit words.
+    1. **Reserved** – unused.
+    1. **Urgent Flag** (URG; RFC92) – allows to bypass the queues in case the data has higher priority; used along with the URGent Pointer field (specifies where the urgent data ends). Don’t use it since confusion occurred during development about whether it specified the last by of the URG Data or the first byte of the actual data.
+    1. **Push Field** – Remember how Linux buffers data for 0.5 sec before packaging it into a packet and transmitting it onto the network; use this field as “send now” flag without waiting to buffer more data after (ssh is a good example where this field is always set).
+    1. **Reset Flag** – I don’t know what happened to the connection (weird packets received by the server like data arriving before the connection is established); reset the connection and start over.
+    1. **SYN** (connection request)
+    1. **FIN** (connection tear down)
+    1. **Window Size** (AWD advertised window size) – receiver specifies how much data it’s willing to accept (not per packet but per transaction which may consist of multiple packets).
