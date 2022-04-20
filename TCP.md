@@ -63,6 +63,15 @@
 ### Ports and Port Numbers:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp005.png" width="600">
 
+1. TCP Ports are virtual
+1. Router/Switch port numbers are actual physical ports on the device.
+1. Application port numbers are standardized:
+    1. http=80; ssh=22; and so on until 1024;
+    1. port# > 1024 are non-standardized ports – use 1024 and higher for your custom applications)
+1. Port Mapper Service (PMS; port 111) is a daemon (background service) that provides a client with the server port numbers that are registered with PMS.
+1. Each port has 2 dedicated buffers: Tx buffer and Rx buffer!
+
+### TCP Segment Format:
 1. Word 1:
     1. Source Port (16 bits) – the process the data is coming from.
     1. Destination Port (16 its) – destination process the data is sent to.
