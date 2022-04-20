@@ -38,3 +38,11 @@
         1. Provides parallelism by pipelining data (number of frames per window).
         1. By controlling the sliding window you limit the flow.
 1. **Congestion control** (occurs within the network; handled via Sliding Window) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
+
+#### TCP’s Reliable Byte-Stream (packet boundaries are not preserved) Service:
+1. Write occurs to a socket.
+1. Data goes to a dedicated buffer within OS.
+1. Presence of Data in the buffer triggers an algorithm which decided to whether send data immediately resulting in network traffic consisting of many small segments, or waiting for more data to be buffered to construct larger segments to be sent onto the network. Thus, three writes to a FD may still produce a single larger packets to minimize overhead to data ratio (Linux uses a half a second timer; wonder if timer can be disabled and the Tx can be controlled manually!).
+1. If error encountered, retransmission takes place.
+
+### Congestion (Network) & Flow control (Receiver):
