@@ -5,24 +5,20 @@
 
 ### TCP/IP Protocol Overview:
 1. Segment (Packets) format.
-1. Ports provide segment Multiplexing/Demultiplexing; think of NIC card as of a multiplexer (multiple sockets with different ports pump packets into a single NIC on one side of the NIC and the packets are pushed out onto a single cable on the other side of the NIC) and demultiplexer (single cable feeds the data into the NIC on the network side and the data exits the NIC onto multiple sockets with different ports on the OS side).
+1. Ports provide segment **Multiplexing/Demultiplexing**; think of NIC card as of a multiplexer (multiple sockets with different ports pump packets into a single NIC on one side of the NIC and the packets are pushed out onto a single cable on the other side of the NIC) and demultiplexer (single cable feeds the data into the NIC on the network side and the data exits the NIC onto multiple sockets with different ports on the OS side).
     1. 4 tuple = src IP + src port + dest IP + dest port 
 1. Connection Management howtos:
     1. How to setup a connection: 
         1. Set initial Sequence Number
         1. control Sliding Windows.
         1. Control the timers
-   1. How to maintain a connection
+    1. How to maintain a connection:
         1. Handle communication issues by monitoring packets’ sequence numbers and providing error recovery via retransmission.
-3. Word 3:
-    1. Acknowledgement Number (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
-        1. ACK packets are sent by receiver every time receiver get a packet from a transmitter.
-
-        1. How to tear down a connection.
-1. Window Management (sliding windows) – flow and congestion control.
-1. Timer Management (needed for windows, flow and congestion control).
+    1. How to tear down a connection:
+1. **Window Management** (**sliding windows**) – **flow** and **congestion** control.
+1. **Timer Management** (needed for **windows**, **flow** and **congestion** control).
 1. Berkeley Sockets used to create application programs to transfer data.
-1. Full Duplex, reliable byte stream service
+1. Full Duplex, reliable byte stream service.
 
 ### Transport Protocols
 1. **UDP** (unreliable, connectionless - fire and forget)
