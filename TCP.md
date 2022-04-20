@@ -61,6 +61,8 @@
 1. Transmission Delay = Packet Size / Bandwidth.
 
 ### Ports and Port Numbers:
+<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp005.png" width="600">
+
 1. Word 1:
     1. Source Port (16 bits) – the process the data is coming from.
     1. Destination Port (16 its) – destination process the data is sent to.
