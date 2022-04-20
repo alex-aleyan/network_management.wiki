@@ -158,3 +158,7 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. New byte arrives with 60 Byte overhead (20B Link + 20B IP + 20B TCP) at the minimum.
     1. Receiver Buffer is full.
     1. Result is 1 byte efficiency.
+    1. Solution:
+	    1. RTT = Propogation Delay + Queueing Delay + Transmission Delay (on the local Connection)
+		    1. Short RTT indicates severly underutilized network – send short packets frequently; inefficient but we don’t care since network has plenty of bandwidth.
+		    1. Long RTT indicates there is unACKed data in flight (larger network delays; see RTT equations above) forcing sender to send less frequently at greater efficiency (larger packets).
