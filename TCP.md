@@ -21,7 +21,7 @@
 1. Full Duplex, reliable byte stream service
 
 ### Transport Protocols
-1. **UDP** (fire and forget; unreliable, connectionless)
+1. **UDP** (unreliable, connectionless - fire and forget)
 1. **TCP** (reliable, connection-oriented, 95% of network traffic)
 1. **RPC** (Remote Procedure Call) used to run/control programs remotely; see distributed calls.
 
