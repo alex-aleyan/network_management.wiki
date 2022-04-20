@@ -112,3 +112,9 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     1. Padding.
 1. Options – for later development.
 ### Typical Message Exchange Diagrams:
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp010.png" width="400">
+### Connection Establishment (3-way handshake):
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp011.png" width="400">
+### Connection Termination:
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp012.png" width="400">
+1. Two army problem – sender of the last terminating ACK never knows if that ACK reached the destination.
