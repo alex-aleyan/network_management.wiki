@@ -10,7 +10,7 @@
 1. Connection Management howtos:
     1. How to setup a connection: 
         1. Set initial Sequence Number
-        1. control Sliding Windows.
+        1. Control Sliding Windows.
         1. Control the timers
     1. How to maintain a connection:
         1. Handle communication issues by monitoring packets’ sequence numbers and providing error recovery via retransmission.
