@@ -9,11 +9,11 @@
     1. 4 tuple = src IP + src port + dest IP + dest port 
 1. Connection Management howtos:
     1. How to setup a connection: 
-        1. Set initial Sequence Number
-        1. Control Sliding Windows.
-        1. Control the timers
+        1. Set initial **Sequence Number**.
+        1. Control **Sliding Windows**.
+        1. Control the **timers**.
     1. How to maintain a connection:
-        1. Handle communication issues by monitoring packets’ sequence numbers and providing error recovery via retransmission.
+        1. Handle communication issues by monitoring packets’ **sequence numbers** and providing **error recovery** via retransmission.
     1. How to tear down a connection:
 1. **Window Management** (**sliding windows**) – **flow** and **congestion** control.
 1. **Timer Management** (needed for **windows**, **flow** and **congestion** control).
