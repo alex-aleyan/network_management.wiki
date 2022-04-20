@@ -1,11 +1,11 @@
 ### Sources:
-- [Introduction to VLANs](https://www.youtube.com/watch?v=RVNtWjwBNsc)
-- [Introduction to VTP (VLAN Trunking Protocol)](https://www.youtube.com/watch?v=yrgaBnc1Xig)
-- [802.1Q Encapsulation Explained](https://www.youtube.com/watch?v=r3x-Yd3dSDM)
-- [Per VLAN Spanning Tree (PVST)](https://www.youtube.com/watch?v=62lrGVbWpnM)
-- [Introduction to Spanning-Tree](https://www.youtube.com/watch?v=wOsbtA4Hx04)
-- [Spanning Tree Port States](https://www.youtube.com/watch?v=b66jsBbLAxc)
-- [Voice VLAN: Configuration](https://www.youtube.com/watch?v=kC4ujdOTDfE)
+- [NetworkLessons: Introduction to VLANs](https://www.youtube.com/watch?v=RVNtWjwBNsc)
+- [NetworkLessons: Introduction to VTP (VLAN Trunking Protocol)](https://www.youtube.com/watch?v=yrgaBnc1Xig)
+- [NetworkLessons: 802.1Q Encapsulation Explained](https://www.youtube.com/watch?v=r3x-Yd3dSDM)
+- [NetworkLessons: Per VLAN Spanning Tree (PVST)](https://www.youtube.com/watch?v=62lrGVbWpnM)
+- [NetworkLessons: Introduction to Spanning-Tree](https://www.youtube.com/watch?v=wOsbtA4Hx04)
+- [NetworkLessons: Spanning Tree Port States](https://www.youtube.com/watch?v=b66jsBbLAxc)
+- [NetworkLessons: Voice VLAN: Configuration](https://www.youtube.com/watch?v=kC4ujdOTDfE)
 
 ### Ingress/Egress per port configuration:
 **Ingress**:
