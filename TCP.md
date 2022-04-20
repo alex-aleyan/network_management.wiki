@@ -119,4 +119,5 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
 
 ### Connection Termination:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp012.png" width="400">
+
 1. Two army problem – sender of the last terminating ACK never knows if that ACK reached the destination.
