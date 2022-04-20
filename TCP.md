@@ -139,8 +139,8 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp014.png" width="400">
 1. Sequence Number Wraparound (higher data rate increase possibility of the occurance of this issue; can even happen within a single connection):
 
-    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp016.png" width="400">
-    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp015.png" width="400">
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp016.png" width="600">
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp015.png" width="600">
 1. Solution: adding a timestamp in option field will cause the duplicate packet to have a lower timestamp than previous packet which can be caught by the receiving machine!
 1. Timer tick should not be too slow/big enough for the sequence number to roll over and restart the sequence count producing packets with the same sequence and timer values for new data (reincornation):
 1. Timer range should not be too short for the timer to roll over before the sequence number wraps around; otherwise we will have consequent packets with increasing sequence number but lower timer value (we could fix it if we took a note of initial timer value thus if new timer value is lower that latest but lower than initial than it must be a rolled over timer value – append 1 at MSb?):
