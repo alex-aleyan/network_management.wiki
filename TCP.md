@@ -208,3 +208,32 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. Once the timer expires after 2xMSL seconds, the TCP connection is closed and the connection record (allocated buffer and port) is deleted.
 
 ### TCP Congestion Control (inside the network):
+
+1. Occurs on a device within the network – not the client.
+1. Causes multiple segment drops and not just one!
+1. Causes:
+    1. CPU engine is too slow to look up all the routing tables (a packet comes in, look up the forwarding table to determine outgoing port, and forward the packet towards that port) causing excessive data buffering.
+    1. The traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch is routed out of the device at the same single port thus overwhelming the outgoing port’s buffer (MUX; many incoming streams converged into a single outgoing stream).
+1. Handled by reducing the size of the Advertised Sliding Window (AWND).
+1. If packet drop occurred – it’s already too late and congestion took place!
+1. Tends to propogate thru the rest of the network towards upstream (like highway system) especially since the upstream devices on the network will be retransmitting:
+1. Phases of Congestion:
+    1. Assume Poisson Distribution (random)
+    1. We want to operate at the most right end of the Knee section!
+    1. Inter-Arrival time is exponentially distributed.
+    1. Congestion Window – what is it?
+        1. Tackles congetion control.
+    1. Advertised Window – tackles flow control (set by the receiver).
+    1. Effective Window = min (cwnd, awnd) – data_in_flight
+    1. Buffers are usually placed at the output side of the port not input (to prevent head-of-line blocking).
+    1. Arrival rate (λ; bits/sec ingoing to the port; load) vs Throughput (ɣ; bits/s outgoing from the port) μ :
+        1. Throughput at Data Link Layer:
+            ```
+            Throughput (bps) = total transmitted data (bps) - loss (bps).
+            Throughput (bps) = Utilization – (bit_errors + congestion_losses + duplicates).
+            ```
+        1. Throughput at Application Layer:  
+            ```(ɣ at data link) – (Header and Trailer of Data Link, Network, TCP|UDP).```
+
+
+
