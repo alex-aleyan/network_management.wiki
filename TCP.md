@@ -87,6 +87,7 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
 1. Word3:
 
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp007.png" width="400">
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp008.png" width="400">
 
     1. Acknowledgement Number (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
         1. ACK packets are sent by receiver every time receiver get a packet from a transmitter.
