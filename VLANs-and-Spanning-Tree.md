@@ -1,4 +1,7 @@
 ### Sources:
+- https://www.youtube.com/watch?v=RVNtWjwBNsc
+- https://www.youtube.com/watch?v=yrgaBnc1Xig
+- https://www.youtube.com/watch?v=62lrGVbWpnM
 - https://www.youtube.com/watch?v=wOsbtA4Hx04
 - https://www.youtube.com/watch?v=b66jsBbLAxc
 
