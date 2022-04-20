@@ -179,7 +179,7 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. Openning a socket (3-way handshake):
         1. SYN: initiate a connection; normally sent by client to server.
         1. SYN+ACK: confirms a connection initiation; normally sent from server to client.
-        1.     ACK: normally sent by client to server.
+        1. ACK: normally sent by client to server.
     1. Closing a socket ():
         1. FIN: sent from the client to the server to begin tearing down the connection
         1. ACK: sent from the server to the client to acknowledge the above (client’s) FIN.
@@ -198,3 +198,5 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
     1. Protects future incarnations of connection from delayed segments (which may wonder in the network for as along as “2 x MSL” due to 1 MSL from Client to Server + 1 MSL in responds from Server back to Client)
     1. FIN is the only valid segment that the client may receive while the client is in the TIME_WAIT state; if such segment received, the client will resent the ACK (closing a socket – step 4) and restart the TIME_WAIT timer.
     1. Once the timer expires after 2xMSL seconds, the TCP connection is closed and the connection record (allocated buffer and port) is deleted.
+
+### TCP Congestion Control (inside the network):
