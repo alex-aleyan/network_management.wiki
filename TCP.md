@@ -21,9 +21,9 @@
 1. Full Duplex, reliable byte stream service
 
 ### Transport Protocols
-1. UDP (unreliable, connectionless)
-1. TCP (reliable, connection-oriented, 95% of network traffic)
-1. RPC (Remote Procedure Call) used to run/control programs remotely; see distributed calls.
+1. **UDP** (unreliable, connectionless)
+1. **TCP** (reliable, connection-oriented, 95% of network traffic)
+1. **RPC** (Remote Procedure Call) used to run/control programs remotely; see distributed calls.
 
 ### When using TCP, the Transport Protocol should:
 1. Support multiple application simultaneously on the host.
@@ -33,8 +33,8 @@
 1. Handle messages of any size (fragmentation and reassemble).
 1. Synchronization – reordering.
 1. Prevent multiple incarnations of the same connection – new client to server connection happens to have the same client port number that it just torn down.
-1. Flow Control (occurs at the edge of the network; handled via Sliding Window) – fast transmitter should not overwhelm a slow receiver (sliding window).
+1. **Flow Control** (occurs at the edge of the network; handled via Sliding Window) – fast transmitter should not overwhelm a slow receiver (sliding window).
     1. Sliding Window:
         1. Provides parallelism by pipelining data (number of frames per window).
         1. By controlling the sliding window you limit the flow.
-1. Congestion control (occurs within the network; handled via Sliding Window) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
+1. **Congestion control** (occurs within the network; handled via Sliding Window) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
