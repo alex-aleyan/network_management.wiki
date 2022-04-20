@@ -49,3 +49,15 @@
 1. Bandwidth (bits/s) x Time (s) = size of packet (bits transmitted thru).
     1. Low Bandwidth means packets take longer to transmit thru the network.
 1. Transmission Delay = Packet Size / Bandwidth.
+
+### Ports and Port Numbers:
+1. Word 1:
+    1. Source Port (16 bits) – the process the data is coming from.
+    1. Destination Port (16 its) – destination process the data is sent to.
+2. Word 2:
+    1. Sequence Number (32-bits) – is thepacket’s number with a twist. It’s the byte number for the 1st data byte in packet (always starts with a random number + 1st byte number in packet):
+        1. For example, if we send 2 packets where the 1st packet contains byte 0 thru byte 9, and the 2nd packet contains byte 10 thru byte 29. The Sequence Number field in the 1st packet will be set to 0 and the Sequence Number field in the 2nd packet will be set to 10.
+        1. Used to be tighted to the timer but Kevin Mitnick showed it opens a security issue since it could be predicted.
+        1. Initial Sequence Number (ISN) therefore starts with a random number and not zero nor a timer value.
+        1. Another issue arises when Maximum lifetime of a Segment (MSL) is long enough for the Sequence number to roll over and starts reusing the sequence numbers thus the receiver might see an old packet arriving with the sequence number it’s expecting. Therefore the time for sequence number to wrap around should be greater than the maximum lifetime of a segment (MSL); typical MSL is 120 sec:
+Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
