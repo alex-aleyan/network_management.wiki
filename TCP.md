@@ -121,3 +121,28 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp012.png" width="400">
 
 1. Two army problem – sender of the last terminating ACK never knows if that ACK reached the destination.
+
+### Reliable Transmission:
+1. Ask for data that you didn’t receive to be retransmitted to you so you receive missed data.
+1. If data is out of order, reorder the data correctly.
+1. Never accept duplicate transmission.
+
+### Sliding Window (guarantees maximum number of bytes in transit)
+1. What’s a window? Window keeps a number of frames and what ever number of fragments are in the window is what sent out on the netwrok.
+1. On the Tx side: everytime an ACK is received the window as slid by 1 packet and next packet is sent.
+1. On the Rx side: as soon as the receiver sends an ACK it rolls down by 1 frame.
+1. Too large of the window size may cause the seq number to roll over too soon and cause this problem (reducing the window size is the fix: SWS=RWS=seq number space / 2):
+1. Sequence Number Wraparound (higher data rate increase possibility of the occurance of this issue; can even happen within a single connection):
+1. Solution: adding a timestamp in option field will cause the duplicate packet to have a lower timestamp than previous packet which can be caught by the receiving machine!
+1. Timer tick should not be too slow/big enough for the sequence number to roll over and restart the sequence count producing packets with the same sequence and timer values for new data (reincornation):
+1. Timer range should not be too short for the timer to roll over before the sequence number wraps around; otherwise we will have consequent packets with increasing sequence number but lower timer value (we could fix it if we took a note of initial timer value thus if new timer value is lower that latest but lower than initial than it must be a rolled over timer value – append 1 at MSb?):
+1. TCP Example:
+    1. Effective Window Size is the amount of data transmitter believes receiver can accept based on receiver’s advertised windows size and packets in flight from transmitter to receiver:
+Ewnd = Awnd – data in flight (that has not been ack’d)
+1. What should the window size be? - Delay Bandwidth Product!
+     1. Delay Bandwidth Product: tells you what 100% capacity of the channel is and how much you should pump onto the network before you receive you first ACK or pretty much what to set your window size!
+    ```
+        Delay Bandwidth Product = RTT x Bandwidth
+                                = 100 ms x 100 Mbps = 10^7 bits = 1.25 x 10^6 Bytes
+        So 100% utilization here would be 1.25 Mbytes.
+    ```
