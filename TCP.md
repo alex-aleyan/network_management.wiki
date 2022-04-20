@@ -146,3 +146,15 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
                                 = 100 ms x 100 Mbps = 10^7 bits = 1.25 x 10^6 Bytes
         So 100% utilization here would be 1.25 Mbytes.
     ```
+1. Dead Lock Issue:
+    1. Supposed receiver’s buffer got full and awnd sent by receiver is set to 0 by the receiver saying hault sending.
+    1. Sender stops sending and waits for an ACK with non-zero awnd from receiver.
+    1. Receiver never sends an ACK (even if buffers are empty now) because it has to receive a packet to respond to a Sender and therefore we have a deadlock!
+    1. Solution: Smart sender should send a 1 byte segment probing the receiver every x secs!
+1. Silly Window Syndrome (SWS):
+    1. Receiver’s buffer is full.
+    1. Application reads 1 byte from Receiver’s buffer freeing room for 1 byte.
+    1. Window update segment sent.
+    1. New byte arrives with 60 Byte overhead (20B Link + 20B IP + 20B TCP) at the minimum.
+    1. Receiver Buffer is full.
+    1. Result is 1 byte efficiency.
