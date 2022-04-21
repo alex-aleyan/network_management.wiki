@@ -262,12 +262,21 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 			```
         1. Throughput at Application Layer: 
             ```(ɣ at data link) – (Header and Trailer of Data Link, Network, TCP|UDP).```
-    1. Congestion Control – Slow Start (not slow at all): 
+    1. Congestion Control – Slow Start (not slow at all):
+
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp029.png" width="600">
+
         1. Starts with cwnd = 1 segment;
         1. Increases cwnd size by one segment per each ACK which doubles the cwnd with respect to the very previous value (exponential increase: 1,2,4,8,16…)!
-        1. Unbounded Slow Start: 
+        1. Unbounded Slow Start:
+
+            <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp030.png" width="300">
+
             1. the initial slow start that determines the max BandWidth; based on this value the slow start’s congestion threshold is now set at (Max_Bandwidth / 2); past this threshold we increase the cwnd size by 1/(cwnd) resulting in increase of 1 segment per cwnd number of ACKS (non exponensial increase if Max_Bandwidth=16 and ccthreshold=8: 1,2,4,8,9,10,11,12)
     1. Congestion Recovery:
+
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp031.png" width="600">
+
     1. Fast Retransmit & Fast Recovery:
         1. Makes an inference that if duplicate ACKs arrive, its not a congestion that took place on the network but some other minor issue like bit error.
         1. Instead of waiting for timeout, retransmits once 3 duplicate ACKs arrive.
