@@ -35,11 +35,11 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
         1. Are the header and trailer intact (CRC check)?
         1. Does the Destination Address match my address?
         1. Is the address a broadcast address or multicast address I belong to?
-1. Network Layer (network modifiable).
-1. Check the Destination IP Address.
-1. Transport Layer (end-to-end layer from this layer on; data is not modified by the network).
-1. Check the port number to determine the application/process the packet is destined to, and the transport protocol used (TCP or UDP since TCP/port22 is not the same as UDP/port22).
-1. Application Layer (starting with the layer 4 here it’s an end to end layer - not modified by the network).
+    1. Network Layer (network modifiable).
+        1. Check the Destination IP Address.
+    1. Transport Layer (end-to-end layer from this layer on; data is not modified by the network).
+        1. Check the port number to determine the application/process the packet is destined to, and the transport protocol used (TCP or UDP since TCP/port22 is not the same as UDP/port22).
+    1. Application Layer (starting with the layer 4 here it’s an end to end layer - not modified by the network).
 
 ### Circuit Switch vs Packet Switch Network:
 1. Circuit Switch Network (connection oriented; tcp) – like a telephone line Packets arrive in order.
