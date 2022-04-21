@@ -229,6 +229,8 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 
 ### TCP Congestion Control (inside the network):
 
+<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp026.png" width="600">
+
 1. Occurs on a device within the network – not the client.
 1. Causes multiple segment drops and not just one!
 1. Causes:
@@ -237,7 +239,13 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 1. Handled by reducing the size of the Advertised Sliding Window (AWND).
 1. If packet drop occurred – it’s already too late and congestion took place!
 1. Tends to propogate thru the rest of the network towards upstream (like highway system) especially since the upstream devices on the network will be retransmitting:
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp027.png" width="600">
+
 1. Phases of Congestion:
+
+    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp028.png" width="600">
+
     1. Assume Poisson Distribution (random)
     1. We want to operate at the most right end of the Knee section!
     1. Inter-Arrival time is exponentially distributed.
