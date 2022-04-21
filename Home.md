@@ -155,7 +155,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 ### Application Layer (4) Protocols:
 1. **SNMP** – Simple Network Management Protocol which allows to collect network device’s configuration information and to reconfigure the device (similar to how hardware modules are configurable via MM interfaces within a chip).
 1. **DNS** – domain name system resolve IP name to IP Address; resolves domain name to an actual IP.
-1. **DHCP** – here is a MAC address, please provide the IP address. A host at startup broadcasts a query containing host's MAC Address (LAN Address) for the server to provide an IP Address (Reverse of ARP)
+1. **DHCP** – **Dynamic Host Configuration Protocol**. Here is a MAC address, please provide the IP address. A host at startup broadcasts a query containing host's MAC Address (LAN Address) for the server to provide an IP Address (Reverse of ARP)
 1. **HTTP** – Hyper Text Transfer Protocol
 1. **HTTPS** – Hyper Text Transfer Protocol Secured
 1. **BGP** – Border Gateway Protocol designed to exchange.
