@@ -17,11 +17,11 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
     1. Layers are inter-independent! Thus applications don’t care if phy is rf,copper,fiber.
     1. As a result machines with different architecture and internal protocol implementation, but the same network architectural model can still communicate with each other
 1. Protocol defines:
-    1. Data/Packet format (how the data is arranged/laydout)
+    1. Data/Packet format (how the data is arranged/laid out in terms of fields)
     1. Expected behavior (handshakes, acks).
-    1. Does not define the actual “language”
-        1. Hardware used as a physical medium (can be copper, fiber and so on)?
-        1. OS can be any (windows, Linux)
+    1. Does not define the actual “language”:
+        1. Hardware used as a physical medium (can be copper, fiber and so on).
+        1. OS can be any (windows, Linux).
         1. Language (C, C++, Python).
 1. Communication Software must do:
     1. Transmit/Receive (hardware)
