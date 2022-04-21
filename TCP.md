@@ -278,6 +278,10 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
         <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp031.png" width="600">
 
     1. Fast Retransmit & Fast Recovery:
+
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp032.png" width="300">
+        <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp033.png" width="300">
+
         1. Makes an inference that if duplicate ACKs arrive, its not a congestion that took place on the network but some other minor issue like bit error.
         1. Instead of waiting for timeout, retransmits once 3 duplicate ACKs arrive.
         1. Since it’s not a congestion, do not have to go to slow start with cwnd=1, but go into fast recovery (a.k.a. congestion avoidance phace) set cwnd=3 + ½*cwnd (half of current cwnd at which duplicate ACKs received.
@@ -285,24 +289,49 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
         1. Unfair players might never go into slow start or fast recovery and just keep pushing the data at higher rates violating the TCP protocol. UDP does not implement any traffic control and allows easier way to abuse this bug.
     1. Adaptive Retransmission – TIMERS!
         1. How to determine the value of the retransmission timer (not too aggressive but also not too slow)?! 
-            1. If set too high, lost packets wait too long before being retranmitted.
-            1. If set to low (< RTT; even worse case since will cause a retransmission every time!), packet may timeout and trigger retransmission prematurely. 
+            1. If set too high, lost packets wait too long before being retransmitted.
+
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp034.png" width="300">
+
+            1. If set to low (< RTT; even worse case since will cause a retransmission every time!), packet may timeout and trigger retransmission prematurely.
+
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp035.png" width="400">
+
         1. Why simply calculating the mean of observered RTT values does not work? – as the sample size grows, one inconsistent sample (no matter how far it deviates in its value from the rest of the samples) barely affects the calculated value:
             1. For n =3: (1+1+1)/3=1 and (1+1+10)/3 =4 the outlier 10 has greatly affected the result – works!
             1. For n =101: (1+1+..10)/101=1 and (1+1+…10)/101 =1.09 the outlier 10 has barely affected the result – does NOW work!
-        1. Determining Probability Dentsity Function (PDF) of RTT (1-hop) and setting RTT at μ+3σ:
+        1. Determining **Probability Dentsity Function (PDF)** of RTT (1-hop) and setting RTT at μ+3σ:
+
+            <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp036.png" width="400">
+
             1. as seen by the data link layer.
+
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp037.png" width="400">
+
             1. as seen by the TCP (notice using the μ+3σ method would miss the packets with RTT value in the hashed area – therefore would NOT work either!).
+
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp038.png" width="400">
+
         1. Exponential Averaging (exponential forgetting: the older the sample/observation the lower its weight in the average):
             1. Estimated Round-Trip Time:
+
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp039.png" width="400">
+                <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp040.png" width="400">
+
                 1. SampleRTT - the RTT we just measured!
                 1. EstimatedRTT (ERTT) 
                 1. α – weightage; we don’t wannt give much weightage to the latest single sample! Counterintuitive but we actually want to do the opposite and the typical values of alpha are 0.8-0.9!
                 1. Retransmission TimeOut (RTO): timer is typically set to 2 x ERTT!
                 1. What happens if we lose a packet? – next problem occures:
+
+                    <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp041.png" width="300">
+
                     1. Original ACK will provide a faulty sampleRTT as shown in part (b)
                     1. The fix suggested by Karn-Partridge Algorith is to stop measuring SampleRTT and to increase RTO on each segment retransmission by a constanct q:
         1. Jacobson/Karels Algorithm:
+
+            <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp042.png" width="400">
+
             1. Difference – is the difference between ERTT calculated at (t-1; previous) based on the history at (t-2; all the estimates before previous) and the measured RTT
             1. Next ERTT (K+1) is the current ERTT(K) + Difference
 
