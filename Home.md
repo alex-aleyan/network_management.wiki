@@ -112,71 +112,71 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 	 
 
 ### Link Layer (1) Protocols:
-1. ARP – Address Resolution Protocol (IP to MAC translation); here is an IP address please tell me the MAC.
-1. NDP – Neighbor Discovery Protocol; gathers local connections’ configuration, domain name servers (DNS), and gateways used to communicate with more distant systems.
-1. OSPF – Open Shortest Path First; an Interior Gateway (see IGP) type of a routine protocol for IP networks operating within a single autonomous system (Corporate Local Area Network); supports CIDR (classless Inter-Domain Routing) addressing model.
-1. Tunnels – a communication protocol used to encapsulate private network communication for security purpose prior sending the packets across the public network.
-1. PPP – Point-to-Point Protocol.
-1. MAC
-1. DSL –Digital Subscriber Line which provides access to the internet through telephone lines and a modem. 
-1. ISDN – a Integrated Services Digital Network is a circuit-switched telephone network system that transmits both data and voice over a digital line.
-1. FDDI – Fiber Distributed Data Interface is a protocol based on the token ring protocol which uses fiber optic connections in a local area network (LAN) that can extend in range up to 200 kilometers. 
+1. **ARP** – Address Resolution Protocol (IP to MAC translation); here is an IP address please tell me the MAC.
+1. **NDP** – Neighbor Discovery Protocol; gathers local connections’ configuration, domain name servers (DNS), and gateways used to communicate with more distant systems.
+1. **OSPF** – Open Shortest Path First; an Interior Gateway (see IGP) type of a routine protocol for IP networks operating within a single autonomous system (Corporate Local Area Network); supports CIDR (classless Inter-Domain Routing) addressing model.
+1. **Tunnels** – a communication protocol used to encapsulate private network communication for security purpose prior sending the packets across the public network.
+1. **PPP** – Point-to-Point Protocol.
+1. **MAC**
+1. **DSL** –Digital Subscriber Line which provides access to the internet through telephone lines and a modem. 
+1. **ISDN** – a Integrated Services Digital Network is a circuit-switched telephone network system that transmits both data and voice over a digital line.
+1. **FDDI** – Fiber Distributed Data Interface is a protocol based on the token ring protocol which uses fiber optic connections in a local area network (LAN) that can extend in range up to 200 kilometers. 
 
 ### Internet Layer / IP Layer / Network Layer (2) Protocols:
-1. IP
-1. ICMP – Internet Control Message Protocol; network devices send error messages to the source IP when network problems prevent delivery of IP Packets.
-1. ECN – Explicit Congestion Control allows end-to-end notification of network congestion without dropping packets
-1. IGMP – Internet Group Management Protocol is a communications protocol used by nodes on the network to join multicast group membership. IGMP enables a node (receiver) to inform a multicast router (IGMP querier) of the node’s intention to receive particular multicast traffic.
+1. **IP**
+1. **ICMP** – **Internet Control Message Protocol**; network devices send error messages to the source IP when network problems prevent delivery of IP Packets.
+1. **ECN** – **Explicit Congestion Control** allows end-to-end notification of network congestion without dropping packets
+1. **IGMP** – Internet Group Management Protocol is a communications protocol used by nodes on the network to join multicast group membership. IGMP enables a node (receiver) to inform a multicast router (IGMP querier) of the node’s intention to receive particular multicast traffic.
 
 ### Transport Layer (3) Protocols:
-1. UDP (connectionless; unreliable; quick – fire and forget):
+1. **UDP** (connectionless; unreliable; quick – fire and forget):
 				Packet to Packet route is not guaranteed to be the same.
 				Packets arrive out of order.
 				No acks.
-1. TCP (connection oriented):
+1. **TCP** (connection oriented):
 				Retransmission: halt everything and retransmit if data gets corrupted/lost.
 				Connection tear down procedure.
 				Packet order reconstruction.
-1. SST
-1. SPX
-1. SCTP
-1. RUDP
-1. RDP
-1. RPCs
-1. RSVP - Resource Reservation Protocol
-1. NORM
-1. MPTCP
-1. IL
-1. FCP
-1. DCCP
-1. CUDP
-1. ATP
+1. **SST**
+1. **SPX**
+1. **SCTP**
+1. **RUDP**
+1. **RDP**
+1. **RPCs**
+1. **RSVP** - Resource Reservation Protocol
+1. **NORM**
+1. **MPTCP**
+1. **IL**
+1. **FCP**
+1. **DCCP**
+1. **CUDP**
+1. **ATP**
 
 ### Application Layer (4) Protocols:
-1. SNMP – Simple Network Management Protocol which allows to collect network device’s configuration information and to reconfigure the device (similar to how hardware modules are configurable via MM interfaces within a chip).
-1. DNS – domain name system resolve IP name to IP Address; resolves domain name to an actual IP.
-1. DHCP – here is a MAC address, please provide the IP address. A host at startup broadcasts a query containing host's MAC Address (LAN Address) for the server to provide an IP Address (Reverse of ARP)
-1. HTTP – Hyper Text Transfer Protocol
-1. HTTPS – Hyper Text Transfer Protocol Secured
-1. BGP – Border Gateway Protocol designed to exchange.
-1. FTP
-1. IMAP
-1. LDAP
-1. MGCP
-1. MQTT
-1. NNTP
-1. NTP
-1. POP
-1. ONC/RPC
-1. RTP – Real-time Transport Protocol.
-1. RTSP – Real-time Streaming Protocol.
-1. RIP – Routing Information Protocol.
-1. SIP – Session Initiation Protocol used for initiating, maintaining and terminating real-time sessions for voice, video and messaging applications.
-1. SMTP – Simple Mail Transfer Protocol
-1. SSH – Secure Shell.
-1. Telnet
-1. TLS/SSL
-1. XMPP
+1. **SNMP** – Simple Network Management Protocol which allows to collect network device’s configuration information and to reconfigure the device (similar to how hardware modules are configurable via MM interfaces within a chip).
+1. **DNS** – domain name system resolve IP name to IP Address; resolves domain name to an actual IP.
+1. **DHCP** – here is a MAC address, please provide the IP address. A host at startup broadcasts a query containing host's MAC Address (LAN Address) for the server to provide an IP Address (Reverse of ARP)
+1. **HTTP** – Hyper Text Transfer Protocol
+1. **HTTPS** – Hyper Text Transfer Protocol Secured
+1. **BGP** – Border Gateway Protocol designed to exchange.
+1. **FTP**
+1. **IMAP**
+1. **LDAP**
+1. **MGCP**
+1. **MQTT**
+1. **NNTP**
+1. **NTP**
+1. **POP**
+1. **ONC/RPC**
+1. **RTP** – Real-time Transport Protocol.
+1. **RTSP** – Real-time Streaming Protocol.
+1. **RIP** – Routing Information Protocol.
+1. **SIP** – Session Initiation Protocol used for initiating, maintaining and terminating real-time sessions for voice, video and messaging applications.
+1. **SMTP** – Simple Mail Transfer Protocol
+1. **SSH** – Secure Shell.
+1. **Telnet**
+1. **TLS/SSL**
+1. **XMPP**
 
 ### TCP/IP Model: Naming & Addressing:
 1. MAC (Hardware Address)
