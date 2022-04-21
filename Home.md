@@ -6,7 +6,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - https://www.youtube.com/watch?v=L-hlrK9Dq7I
 
 
-### Network Overview
+## Network Overview
 (λ , ɣ, μ, σ , α )
 
 ### Layered Architecture (Protocol Stack)
