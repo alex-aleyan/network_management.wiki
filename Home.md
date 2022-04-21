@@ -117,7 +117,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 1. **OSPF** – **Open Shortest Path First**; an Interior Gateway (see IGP) type of a routine protocol for IP networks operating within a single autonomous system (Corporate Local Area Network); supports CIDR (classless Inter-Domain Routing) addressing model.
 1. **Tunnels** – a communication protocol used to encapsulate private network communication for security purpose prior sending the packets across the public network.
 1. **PPP** – **Point-to-Point Protocol**.
-1. **MAC** - **Media Access Protocol**.
+1. **MAC** - **Media Access Protocol**. Evolution from Point-to-Point communication into **shared media network** a.k.a. **Local Area Network** (**LAN**).
 1. **DSL** – **Digital Subscriber Line** which provides access to the internet through telephone lines and a modem. 
 1. **ISDN** – an **Integrated Services Digital Network** is a circuit-switched telephone network system that transmits both data and voice over a digital line.
 1. **FDDI** – **Fiber Distributed Data Interface** is a protocol based on the token ring protocol which uses fiber optic connections in a local area network (LAN) that can extend in range up to 200 kilometers. 
