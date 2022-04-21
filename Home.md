@@ -26,7 +26,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 1. Communication Software must do:
     1. Transmit/Receive (hardware)
     1. Error Detection (software; FEC, CEC)
-    1. Flow control
+    1. Flow control (how about the network's congestion control?).
     1. Routing
     1. Creating Sessions (transport mechanism for reliability). 
 1. Due to points above we have to break the architecture into modules as a stack of protocols: 
