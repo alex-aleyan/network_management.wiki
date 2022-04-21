@@ -11,11 +11,11 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 
 ### Layered Architecture (Protocol Stack)
 1. Why layers:
-    1. Simplifies design
+    1. Simplifies design.
     1. Flexibility for evolving protocols at a given layer.
     1. Maintainable at a given level (see b above).
     1. Layers are inter-independent! Thus applications don’t care if phy is rf,copper,fiber.
-    1. As a result machines with different architecture and internal protocol implementation, but the same network architectural model can still communicate with each other
+    1. As a result machines with different architecture and internal protocol implementation, but the same network architectural model can still communicate with each other.
 1. Protocol defines:
     1. Data/Packet format (how the data is arranged/laid out in terms of fields)
     1. Expected behavior (handshakes, acks).
@@ -24,10 +24,10 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
         1. OS can be any (windows, Linux).
         1. Language (C, C++, Python).
 1. Communication Software must do:
-    1. Transmit/Receive (hardware)
-    1. Error Detection (software; FEC, CEC)
+    1. Transmit/Receive (hardware).
+    1. Error Detection (software; FEC, CEC).
     1. Flow control (how about the network's congestion control?).
-    1. Routing
+    1. Routing.
     1. Creating Sessions (transport mechanism for reliability). 
 1. Due to points above we have to break the architecture into modules as a stack of protocols: 
     1. PHY (network modifiable; hardware medium change – wifi to copper ethernet).
@@ -36,7 +36,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
         1. Does the Destination Address match my address?
         1. Is the address a broadcast address or multicast address I belong to?
 1. Network Layer (network modifiable).
-1. Check the Destination IP Address
+1. Check the Destination IP Address.
 1. Transport Layer (end-to-end layer from this layer on; data is not modified by the network).
 1. Check the port number to determine the application/process the packet is destined to, and the transport protocol used (TCP or UDP since TCP/port22 is not the same as UDP/port22).
 1. Application Layer (starting with the layer 4 here it’s an end to end layer - not modified by the network).
@@ -54,13 +54,13 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 1. What up with UDP/IP? – too simple to care probably.
 
 ### Network Components:
-1. Host
-1. Repeater
-1. Hub
+1. Host.
+1. Repeater.
+1. Hub.
 1. Switch/Bridge –at least switching (Data Link layers) and Regenerating (Physical Layer).
-1. Router/Bridge
-    1. Routing (Network Layer; forwarding means forwarding packets in foreground process; routing means constructing the routing tables in background process), 
-    1. Switching (Data Link Layer), 
+1. Router/Bridge.
+    1. Routing (Network Layer; forwarding means forwarding packets in foreground process; routing means constructing the routing tables in background process).
+    1. Switching (Data Link Layer).
     1. Regenerating (Physical Layer).
 1. Note: 
     1. remember packets are not broken or reassembled within the network!
