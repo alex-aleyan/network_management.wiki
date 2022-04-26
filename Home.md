@@ -6,6 +6,10 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - https://www.youtube.com/watch?v=L-hlrK9Dq7I
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
 
+### Tools:
+- Lab Emulation Tools:
+    - CISCO Packet Tracer.
+
 ## Network Overview
 (λ , ɣ, μ, σ , α )
 
