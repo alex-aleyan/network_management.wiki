@@ -1,1 +1,1 @@
-DHCP (Hey DHCP Server, here is my MAC, please provision me with IP/SM/DG/DNS)
+DHCP (Hey DHCP Server, here is my MAC, please provide me with IP/SM/DG/DNS)
