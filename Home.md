@@ -5,6 +5,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - https://www.youtube.com/c/professormesser
 - https://www.youtube.com/watch?v=L-hlrK9Dq7I
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
+    - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
 
 ### Tools:
 - Lab Emulation Tools:
