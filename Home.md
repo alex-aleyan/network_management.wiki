@@ -1,8 +1,8 @@
 Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly recommened!)
 ### Resources:
 - https://community.fs.com/blog/layer-2-switch-vs-layer-3-switch-which-one-do-you-need.html#:~:text=The%20layer%202%20and%20Layer,and%20dynamic%20routing%20as%20well.
-- https://www.youtube.com/c/Networklessons
-- https://www.youtube.com/c/professormesser
+- [Networklessons](https://www.youtube.com/c/Networklessons)
+- [ProfessorMesser](https://www.youtube.com/c/professormesser)
 - https://www.youtube.com/watch?v=L-hlrK9Dq7I
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
     - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
