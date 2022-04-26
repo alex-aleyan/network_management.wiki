@@ -12,7 +12,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 ### Layered Architecture (Protocol Stack)
 1. Layers:
     1. Link/MAC/Ethernet Layer.
-    1. Network/IP Layer.
+    1. Internet/Network/IP Layer.
     1. Transport/TCP|UDP/Port Layer.
     1. Application Layer.
 1. Why layers:
