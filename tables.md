@@ -38,6 +38,15 @@
 - **Forwarding Information Table**
 - **Adjacency Table**
 - **Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
+1. MAC Table:
+    ```
+    show mac address-table
+    ```
+1. ARP Table:
+    ```
+    show arp
+    show arp access-list
+    ```
 1. Routing Table:
     ```
     ip route
@@ -46,12 +55,7 @@
     show ip interface Eth1/49
     show forwarding ip route
     ```
-1. ARP Table
-    ```
-    show arp
-    show arp access-list
-    ```
-1. FIB table:
+1. FIB table (similar to Routing Table):
     ```
     show ip cerf
     show ip adjacency
