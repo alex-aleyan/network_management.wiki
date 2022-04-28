@@ -32,28 +32,34 @@
 
 
 ### IP Routing L3: Ethernet Frame (matched against MAC Address in **Access List**) vs IP Packets (matched against IP Address in **Routing Table** or IP Address **Access List**).
-  * **Access List**
-  * **ARP Table**
-  * **Routing Table**
-  * **Forwarding Information Table**
-  * **Adjacency Table**
-**Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
+- **Access List**
+- **ARP Table**
+- **Routing Table**
+- **Forwarding Information Table**
+- **Adjacency Table**
+- **Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
 1. Routing Table:
+    ```
     ip route
     show ip route
     show ip route interface Eth1/49
     show ip interface Eth1/49
     show forwarding ip route
-2. ARP Table 
+    ```
+1. ARP Table
+    ```
     show arp
     show arp access-list
-3. FIB table:
+    ```
+1. FIB table:
+    ```
     show ip cerf
     show ip adjacency
     OR
     show ip adjacency detail
     ???show ip adjacency summary
     ???show ip adjacency
+    ```
 ### SDM Switching Database Manager)
 Used to manage the TCAM (Layer 2 and Layer 3) \\
 CAM (content-addressable memory) Layer 2 Information:
