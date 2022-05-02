@@ -5,6 +5,8 @@
 - [TCP Three Way Handshake](https://www.youtube.com/watch?v=8-WpoF1cLtc)
 - [TCP connection walkthrough - establish, send, and tear down](https://www.youtube.com/watch?v=F27PLin3TV0)
 - [TCP Connection Management <- So So material](https://www.youtube.com/watch?v=wQ4_N73duO0)
+### Reference Code 
+- [socket_programming - Ch06:-Connection-Oriented-Protocols](https://github.com/alex-aleyan/socket_programming/wiki/Ch06:-Connection-Oriented-Protocols)
 ### TCP/IP Protocol Overview:
 1. Segment (Packets) format.
 1. Ports provide segment **Multiplexing/Demultiplexing**; think of NIC card as of a multiplexer (multiple sockets with different ports pump packets into a single NIC on one side of the NIC and the packets are pushed out onto a single cable on the other side of the NIC) and demultiplexer (single cable feeds the data into the NIC on the network side and the data exits the NIC onto multiple sockets with different ports on the OS side).
