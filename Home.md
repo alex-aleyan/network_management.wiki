@@ -5,9 +5,9 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - [ProfessorMesser](https://www.youtube.com/c/professormesser)
 - https://www.youtube.com/watch?v=L-hlrK9Dq7I
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
+    - [Networking Fundamentals Playlist](https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi)
     - [How Data moves through the Internet](https://www.youtube.com/watch?v=YJGGYKAV4pA)
     - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
-    - [Networking Fundamentals Playlist](https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi)
 
 ### Tools:
 - Lab Emulation Tools:
