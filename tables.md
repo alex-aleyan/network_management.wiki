@@ -45,6 +45,7 @@
     show mac address-table
     ```
 1. ARP Table:
+    - starts out empty and filled based on the received packets or ARP requests.
     ```
     show arp
     show arp access-list
@@ -52,6 +53,7 @@
 1. Routing Table:
     - is a map of networks the router is aware of.
     - The Routing Table consists of SubnetIP-to-Port pairs specifying which port to forward a packet to based on the packet's subnet.
+    - Has to be populated ahead of time. Otherwise a sent packet is simply dropped.
     ```
     ip route
     show ip route
