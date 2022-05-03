@@ -50,6 +50,8 @@
     show arp access-list
     ```
 1. Routing Table:
+    - is a map of networks the router is aware of.
+    - The Routing Table consists of SubnetIP-to-Port pairs specifying which port to forward a packet to based on the packet's subnet.
     ```
     ip route
     show ip route
