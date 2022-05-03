@@ -1,3 +1,3 @@
 - Directly Connected - when a Router's port is configured with an IP/subnet address, the Router automatically learns that the IP's subnet can be reached via this port. 
-- Static - an **ip/subnet interface** entry in the Routing Table manually configured by the admin.
-- Dynamic - automatically learned from other Routers.
+- Static Routes - an **ip/subnet interface** entry in the Routing Table manually configured by the admin.
+- Dynamic Routes (**RIP, OSPF, BGP, EIGRP, IS-IS**) - automatically learned from other Routers.
