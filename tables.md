@@ -39,6 +39,8 @@
 - **Adjacency Table**
 - **Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
 1. MAC Table:
+    - Utilized by switching (L2) devices.
+    - A switching device implements a MAC table to map a port to a MAC address by observing the SRC MAC Addressing on incoming traffic thus knowing which MAC addresses can be reach via this port.
     ```
     show mac address-table
     ```
