@@ -40,7 +40,7 @@
 - **Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
 1. MAC Table:
     - Utilized by switching (L2) devices.
-    - During the **Learning stage (Learn, Flood, Forward), a switching device implements a MAC table to map a port to a MAC address by observing the SRC MAC Addressing on incoming traffic thus knowing which MAC addresses can be reach via this port.
+    - During the **Learning** stage (**Learn, Flood, Forward**), a switching device implements a **MAC table** to map a **port to a MAC address** by observing the **SRC MAC Addresses** on **incoming traffic** thus knowing which **MAC addresses** can be reach via the **port**.
     ```
     show mac address-table
     ```
