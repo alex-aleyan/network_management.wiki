@@ -53,6 +53,7 @@
 1. Routing Table:
     - is a map of networks the router is aware of.
     - The Routing Table consists of **SubnetIP-to-Port** pairs specifying which **port|interface** to forward a packet to based on the packet's subnet.
+        - [Routing Summarization @ 04:00](https://www.youtube.com/watch?v=zmxLg4jV0ts&list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi&index=11)
     - Has to be populated ahead of time. Otherwise a sent packet is simply dropped.
     ```
     ip route
