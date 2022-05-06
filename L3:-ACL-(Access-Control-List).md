@@ -69,7 +69,7 @@
         - ``do show run | section access-list``
     - Applying ACL list
         - At most, 4 ACLs can be applied to a single interface: **IPv4 in, IPv4 out, IPv6 in, IPv6 out**. 
-        - When applying **Standard ACL**, applying **Standard ACL** (source IP only) as close to destination as possible is the best practice. Thus using Standard ACL is not the best practice since we want to drop packets as early in the network as possible to prevent unnecessary congestion.
+        - When applying **Standard ACL**, applying **Standard ACL** (source IP only) as close to destination as possible is the best practice. Thus using Standard ACL is not the best practice since we want to drop packets as early in the network as possible to prevent unnecessary congestion. Avoid **Standard ACLs** and use **Extended ACLs** instead.
         - When applying **Extended AC**L, applying **Extended ACL** (+ **Src Port, Dest IP, Dest Port**) as close to the source as possible reduced **network congestion** thus is the best practice.
         - to an interface: 
             - ``interface Eth0/0  ip    access-group <ID>       <in|out>``
