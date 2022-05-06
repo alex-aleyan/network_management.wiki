@@ -3,7 +3,7 @@
 - Static Routes - an **ip/subnet interface** entry in the Routing Table manually configured by the admin.
 - Dynamic Routes (**RIP, OSPF, BGP, EIGRP, IS-IS**) - automatically learned from other Routers.
     - IGP (Interior Gateway Protocols)
-        - **Distance Vector Protocols** (knows only of directly connected neighbors):
+        - **Distance Vector Protocols** (knows only of directly connected neighbors - next hop):
             - RIP - Routing Information Protocol .
             - EIGRP - Enhanced Interior Gateway Routing Protocol.
         - **Link State Protocols** (knows of the entire network topology):
