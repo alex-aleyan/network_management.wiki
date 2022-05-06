@@ -1,8 +1,36 @@
 ### Overbview:
-- ACL is not a protocol but a configuration on a switch that can be applied to **Interface, NAT, VPN, Route-MAP, QoS** per **Interface** per **Direction** per **IP Protocol**, and which allows to filter traffic based on:
+- ACL is not a protocol but a configuration on a switch that can be applied to **Interface, NAT, VPN, Route-MAP, QoS** per **Interface (Eth0/1)** per **Direction** (**in** or **out**) per **IP Protocol** (**IPv4** or **IPv6)**, and which allows to filter traffic based on:
     - **Source IP (Standard ACL)**
     - **Source Port (Extended ACL)**
     - **Destination IP (Extended ACL)**
     - **Destination Port (Extended ACL)**
     - **Protocol (Extended ACL)**
-- 
+- Only one Packet Filter ACL can be applied per Interface per Direction per IP Protocol.
+- ACL comes in 2 flavors:
+    - **Numbered ACL** (subset of Named ACL). Syntax:
+        - ``access-list <ID/#> <action> <source>``
+            - ID:
+                - **1-99, 1300-1999** for **Standard ACL**
+                - **100-199, 2000-2699** for **Numbered Extended ACL**
+            - Action:
+                - permit - pass the traffic thru
+                - deny - drop the traffic.
+                - remark - comments.
+            - Protocol:
+    - **Named ACL** (superset to Numbered ACL). Syntax:
+        - ``access-list <ID#> <action> <protocol> <source IP> <optional source Port> <destination IP> <optional destination Port>``
+            - ID:
+                - **1-99, 1300-1999** for **Standard ACL**
+                - **100-199, 2000-2699** for **Numbered Extended ACL**
+            - Action:
+                - permit - pass the traffic thru
+                - deny - drop the traffic.
+                - remark - comments.
+            - Protocol:
+                - ip - all IPv4 traffic
+                - TCP - Matches TCP traffic (optionally specify port)
+                - UDP - Matches UDP traffic (optionally specify port)
+                - ICMP  - Matches ICMP  traffic (optionally specify port)
+                - gre, esp, etc.
+            - source:
+- Syntax:
