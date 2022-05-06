@@ -41,3 +41,14 @@
                 - To match a range of Ports: ``range <#> <#>``
                 - Other: ``gt <#>, lt <#>, neq <#>``
 - Syntax:
+    - All Access Lists implicitly specify ``deny any`` at the end of the list.
+    - Order matters.
+    - Numbered ACL:
+        - ``do show run | section access-list``
+        - ``access-list 101 remark ACL Example``
+        - ``access-list 101 permit ip      host 192.168.10.10            host 205.205.5.5``
+        - ``access-list 101 deny   ip      host 192.168.10.10 eq ntp     192.168.0.0 0.0.255.255``
+        - ``access-list 101 permit ip      host 192.168.10.10            192.168.0.0 0.0.255.255``
+        - ``access-list 101 permit icmp    any                           any``
+        - ``access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
+        - ``do show run | section access-list``
