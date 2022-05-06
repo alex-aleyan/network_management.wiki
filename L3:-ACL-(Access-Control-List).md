@@ -43,7 +43,7 @@
 - Syntax:
     - All Access Lists implicitly specify ``deny any`` at the end of the list.
     - Order matters.
-    - Numbered ACL:
+    - Creating Numbered ACL List:
         - ``do show run | section access-list``
         - ``access-list 101 remark ACL Example``
         - ``access-list 101 permit ip      host 192.168.10.10            host 205.205.5.5``
@@ -56,7 +56,7 @@
         - Two Solutions:
             - Copy the list before using the ``no`` command and reenter the commands again without the one line you try to remove.
             - Use Extended ACL which allows to remove one specific line based on the **sequence number**.
-    - Named ACL:
+    - Creating Named ACL List:
         - ``do show run | section access-list``
         - ``ip access-list extended PRACNET
         - ``ip access-list extended PRACNET    permit ip      host 192.168.10.10            host 205.205.5.5``
@@ -67,3 +67,12 @@
         - ``ip access-list extended PRACNET 67 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
         - ``ip access-list resequence PRACNET 3000 10``
         - ``do show run | section access-list``
+    - Applying ACL list
+        - At most, 4 ACLs can be applied to a single interface: **IPv4 in, IPv4 out, IPv6 in, IPv6 out**. 
+        -  to an interface: 
+            - ``interface Eth0/0  ip    access-group <ID>       <in|out>``
+            - ``interface Eth0/0  ipv6  access-group <ID>       <in|out>``
+            - ``interface Eth0/0  ip    access-group PRACNET    in``
+            - ``interface Eth0/0  ip    access-group PRACNET    out``
+            - ``interface Eth0/0  ip    access-group PRACNETv6  in``
+            - ``interface Eth0/0  ip    access-group PRACNETv6  out``
