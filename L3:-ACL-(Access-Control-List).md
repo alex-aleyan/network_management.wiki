@@ -9,7 +9,7 @@
 - ACL comes in 2 flavors:
     - **Numbered ACL** (subset of Named ACL). Syntax:
         - ``access-list <ID/#> <action> <source>``
-            - ID:
+            - ID#:
                 - **1-99, 1300-1999** for **Standard ACL**
                 - **100-199, 2000-2699** for **Numbered Extended ACL**
             - Action:
@@ -19,9 +19,9 @@
             - Protocol:
     - **Named ACL** (superset to Numbered ACL). Syntax:
         - ``ip access-list <standerd|extended> <ID#> [optional sequence#] <action> <protocol> <source IP> [optional source Port] <destination IP> [optional destination Port]``
-            - ID:
-                - **1-99, 1300-1999** for **Standard ACL**
-                - **100-199, 2000-2699** for **Numbered Extended ACL**
+            - <standerd|extended>: in Named ACL the ID# does not define whether it's standerd or extended ACL.
+            - ID#:
+            - Sequence#: allows to insert ACL entry at any position in the ACL list.
             - Action:
                 - ``permit`` - pass the traffic thru
                 - ``deny`` - drop the traffic.
@@ -52,7 +52,18 @@
         - ``access-list 101 permit icmp    any                           any``
         - ``access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
         - ``do show run | section access-list``
-    - Problem of standard ACL: Using ```no access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80`` will empty the whole list and not just that one entry.
+    - Problem of Numbered ACL: Using ```no access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80`` will empty the whole list and not just that one entry.
         - Two Solutions:
             - Copy the list before using the ``no`` command and reenter the commands again without the one line you try to remove.
             - Use Extended ACL which allows to remove one specific line based on the **sequence number**.
+    - Named ACL:
+        - ``do show run | section access-list``
+        - ``ip access-list extended PRACNET
+        - ``ip access-list extended PRACNET    permit ip      host 192.168.10.10            host 205.205.5.5``
+        - ``ip access-list extended PRACNET    deny   ip      host 192.168.10.10 eq ntp     192.168.0.0 0.0.255.255``
+        - ``ip access-list extended PRACNET    permit ip      host 192.168.10.10            192.168.0.0 0.0.255.255``
+        - ``ip access-list extended PRACNET    permit icmp    any                           any``
+        - ``ip access-list extended PRACNET    permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
+        - ``ip access-list extended PRACNET 67 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
+        - ``ip access-list resequence PRACNET 3000 10``
+        - ``do show run | section access-list``
