@@ -7,15 +7,15 @@
         - intra-autonomous system protocols that live within an autonomous network.
         - typically utilized by enterprise networks, and not by backbone/ISPs.
         - **Distance Vector Protocols** (knows only of directly connected neighbors - next hop):
-            - **RIP** - Routing Information Protocol .
-            - **EIGRP** - Enhanced Interior Gateway Routing Protocol.
-            - **OSPF** - open shortes path first
-            - **IS-IS** 
+            - **RIP** - **R**outing **I**nformation **P**rotocol .
+            - **EIGRP** - **E**nhanced **I**nterior **G**ateway **R**outing **P**rotocol.
+            - **OSPF** - **O**pen **S**hortes **P**ath **F**irst
+            - **IS-IS** - **I**ntermediate **S**ystem to **I**ntermediate **S**ystem
         - **Link State Protocols** (knows of the entire network topology):
             - inter-autonomous system protocols which allow different Autonomous Systems exchange network information.
             - Typically utilized by ISPs.
-            - OSPF - Open Shortest Path First protocol.
-            - IS-IS - Intermediate System to Intermediate System.
+            - **OSPF** - **O**pen **S**hortest **P**ath **F**irst protocol.
+            - **IS-IS** - **I**ntermediate **S**ystem to **I**ntermediate **S**ystem.
     - **EGP** (Exterior Gateway Protocols)
         - **BGP** - Border Gateway Protocol.
 
