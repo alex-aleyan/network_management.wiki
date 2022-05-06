@@ -18,7 +18,7 @@
                 - ``remark`` - comments.
             - Protocol:
     - **Named ACL** (superset to Numbered ACL). Syntax:
-        - ``access-list <ID#> <action> <protocol> <source IP> [optional source Port] <destination IP> [optional destination Port]``
+        - ``ip access-list <standerd|extended> <ID#> [optional sequence#] <action> <protocol> <source IP> [optional source Port] <destination IP> [optional destination Port]``
             - ID:
                 - **1-99, 1300-1999** for **Standard ACL**
                 - **100-199, 2000-2699** for **Numbered Extended ACL**
