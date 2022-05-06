@@ -3,7 +3,7 @@
 - Static Routes - an **ip/subnet interface** entry in the Routing Table manually configured by the admin.
 - Autonomous System - Routers and Networks under a single administrative control.
 - Dynamic Routes (**RIP, OSPF, BGP, EIGRP, IS-IS**) - automatically learned from other Routers.
-    - **IGP** (Interior Gateway Protocols)
+    - **IGP** (**I**nterior **G**ateway **P**rotocols)
         - intra-autonomous system protocols that live within an autonomous network.
         - typically utilized by enterprise networks, and not by backbone/ISPs.
         - **Distance Vector Protocols** (knows only of directly connected neighbors - next hop):
@@ -14,7 +14,7 @@
             - Typically utilized by ISPs.
             - **OSPF** - **O**pen **S**hortest **P**ath **F**irst protocol.
             - **IS-IS** - **I**ntermediate **S**ystem to **I**ntermediate **S**ystem.
-    - **EGP** (Exterior Gateway Protocols)
+    - **EGP** (**E**xterior **G**ateway **P**rotocols)
         - **BGP** - Border Gateway Protocol.
 
 ### Dynamic Routing Protocols:
