@@ -18,7 +18,7 @@
                 - remark - comments.
             - Protocol:
     - **Named ACL** (superset to Numbered ACL). Syntax:
-        - ``access-list <ID#> <action> <protocol> <source IP> <optional source Port> <destination IP> <optional destination Port>``
+        - ``access-list <ID#> <action> <protocol> <source IP> [optional source Port] <destination IP> [optional destination Port]``
             - ID:
                 - **1-99, 1300-1999** for **Standard ACL**
                 - **100-199, 2000-2699** for **Numbered Extended ACL**
@@ -32,5 +32,12 @@
                 - UDP - Matches UDP traffic (optionally specify port)
                 - ICMP  - Matches ICMP  traffic (optionally specify port)
                 - gre, esp, etc.
-            - source:
+            - Source Port|Destination IPs:
+                - To match a subnet <netid>/<wildcard Mask>
+                - To match a single IP Address: host <XXX.XXX.XXX.XXX>
+                - To match all IP Addresses: any
+            - Source Port|Destination Ports:
+                - To match a specific port: eq <port #>
+                - To match a range of Ports: range <#> <#>
+                - Other: gt <#>, lt <#>, neq <#>
 - Syntax:
