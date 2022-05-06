@@ -58,7 +58,7 @@
             - Use Extended ACL which allows to remove one specific line based on the **sequence number**.
     - Creating Named ACL List:
         - ``do show run | section access-list``
-        - ``ip access-list extended PRACNET
+        - ``ip access-list extended PRACNET``
         - ``ip access-list extended PRACNET    permit ip      host 192.168.10.10            host 205.205.5.5``
         - ``ip access-list extended PRACNET    deny   ip      host 192.168.10.10 eq ntp     192.168.0.0 0.0.255.255``
         - ``ip access-list extended PRACNET    permit ip      host 192.168.10.10            192.168.0.0 0.0.255.255``
