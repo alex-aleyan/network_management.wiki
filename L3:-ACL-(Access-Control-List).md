@@ -4,7 +4,7 @@
     - **Source Port (Extended ACL only)**
     - **Destination IP (Extended ACL only)**
     - **Destination Port (Extended ACL only)**
-    - **Protocol (Extended ACL only)**
+    - **L4 Protocol (Extended ACL only)**
 - Only one Packet Filter ACL can be applied per Interface per Direction per IP Protocol.
 - ACL comes in 2 flavors:
     - **Numbered ACL** (subset of Named ACL). Syntax:
