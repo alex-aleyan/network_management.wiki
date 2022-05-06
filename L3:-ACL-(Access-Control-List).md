@@ -52,3 +52,7 @@
         - ``access-list 101 permit icmp    any                           any``
         - ``access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80``
         - ``do show run | section access-list``
+    - Problem of standard ACL: Using ```no access-list 101 permit tcp     host 10.0.0.1                 host 56.5.2.3 eq 80`` will empty the whole list and not just that one entry.
+        - Two Solutions:
+            - Copy the list before using the ``no`` command and reenter the commands again without the one line you try to remove.
+            - Use Extended ACL which allows to remove one specific line based on the **sequence number**.
