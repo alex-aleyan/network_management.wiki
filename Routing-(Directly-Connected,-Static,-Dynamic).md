@@ -7,7 +7,7 @@
         - **Distance Vector Protocols** (knows only of directly connected neighbors - next hop):
             - RIP - Routing Information Protocol .
             - EIGRP - Enhanced Interior Gateway Routing Protocol.
-        - **Link State Protocols** (knows of the entire network topology - inter-autonomous system protocols):
+        - **Link State Protocols** (knows of the entire network topology - inter-autonomous system protocols which allow different Autonomous Systems exchange network information):
             - OSPF - Open Shortest Path First protocol.
             - IS-IS - Intermediate System to Intermediate System.
     - EGP (Exterior Gateway Protocols)
