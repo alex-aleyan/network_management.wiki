@@ -9,8 +9,6 @@
         - **Distance Vector Protocols** (knows only of directly connected neighbors - next hop):
             - **RIP** - **R**outing **I**nformation **P**rotocol .
             - **EIGRP** - **E**nhanced **I**nterior **G**ateway **R**outing **P**rotocol.
-            - **OSPF** - **O**pen **S**hortes **P**ath **F**irst
-            - **IS-IS** - **I**ntermediate **S**ystem to **I**ntermediate **S**ystem
         - **Link State Protocols** (knows of the entire network topology):
             - inter-autonomous system protocols which allow different Autonomous Systems exchange network information.
             - Typically utilized by ISPs.
