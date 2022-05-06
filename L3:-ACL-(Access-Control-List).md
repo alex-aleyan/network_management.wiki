@@ -1,10 +1,10 @@
 ### Overbview:
 - ACL is not a protocol but a configuration on a switch that can be applied to **Interface, NAT, VPN, Route-MAP, QoS** per **Interface (Eth0/1)** per **Direction** (**in** or **out**) per **IP Protocol** (**IPv4** or **IPv6)**, and which allows to filter traffic based on:
     - **Source IP (Standard ACL)**
-    - **Source Port (Extended ACL)**
-    - **Destination IP (Extended ACL)**
-    - **Destination Port (Extended ACL)**
-    - **Protocol (Extended ACL)**
+    - **Source Port (Extended ACL only)**
+    - **Destination IP (Extended ACL only)**
+    - **Destination Port (Extended ACL only)**
+    - **Protocol (Extended ACL only)**
 - Only one Packet Filter ACL can be applied per Interface per Direction per IP Protocol.
 - ACL comes in 2 flavors:
     - **Numbered ACL** (subset of Named ACL). Syntax:
