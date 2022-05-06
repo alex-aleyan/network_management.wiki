@@ -23,21 +23,21 @@
                 - **1-99, 1300-1999** for **Standard ACL**
                 - **100-199, 2000-2699** for **Numbered Extended ACL**
             - Action:
-                - permit - pass the traffic thru
-                - deny - drop the traffic.
-                - remark - comments.
+                - ``permit`` - pass the traffic thru
+                - ``deny`` - drop the traffic.
+                - ``remark`` - comments.
             - Protocol:
-                - ip - all IPv4 traffic
-                - TCP - Matches TCP traffic (optionally specify port)
-                - UDP - Matches UDP traffic (optionally specify port)
-                - ICMP  - Matches ICMP  traffic (optionally specify port)
-                - gre, esp, etc.
+                - ``ip`` - all IPv4 traffic
+                - ```tcp```- Matches TCP traffic (optionally specify port)
+                - ```udp``` - Matches UDP traffic (optionally specify port)
+                - ```icmp```  - Matches ICMP  traffic (optionally specify port)
+                - ```gre```, ```esp```, etc.
             - Source Port|Destination IPs:
-                - To match a subnet <netid>/<wildcard Mask>
-                - To match a single IP Address: host <XXX.XXX.XXX.XXX>
-                - To match all IP Addresses: any
+                - To match a subnet: ``<netid>/<wildcard Mask>``
+                - To match a single IP Address: ``host <XXX.XXX.XXX.XXX>``
+                - To match all IP Addresses: ``any``
             - Source Port|Destination Ports:
-                - To match a specific port: eq <port #>
-                - To match a range of Ports: range <#> <#>
-                - Other: gt <#>, lt <#>, neq <#>
+                - To match a specific port: ``eq <port #>``
+                - To match a range of Ports: ``range <#> <#>``
+                - Other: ``gt <#>, lt <#>, neq <#>``
 - Syntax:
