@@ -3,7 +3,8 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - https://community.fs.com/blog/layer-2-switch-vs-layer-3-switch-which-one-do-you-need.html#:~:text=The%20layer%202%20and%20Layer,and%20dynamic%20routing%20as%20well.
 - [Networklessons](https://www.youtube.com/c/Networklessons)
 - [ProfessorMesser](https://www.youtube.com/c/professormesser)
-- https://www.youtube.com/watch?v=L-hlrK9Dq7I
+    - [Network Troubleshooting Methodology](https://www.youtube.com/watch?v=L-hlrK9Dq7I)
+- [[System Engineer](https://www.youtube.com/channel/UCYXeWsTEK__JdAMds-_i6tA)](https://www.youtube.com/playlist?list=PLcxPetO_cDzvtZpI-zjKKsc1LZ7K_fDuC)
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
     - [Networking Fundamentals Playlist](https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi)
     - [Dynamic Routing Protocols](https://www.youtube.com/watch?v=KjNYEzEBRD8)
