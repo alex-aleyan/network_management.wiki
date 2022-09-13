@@ -125,10 +125,10 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
     1. Name resolution (dns)
     1. Real-time transport (rtp/rtcp)
 
-### TCP/IP: Protocol Suite
-	 
+### Physical Layer (1):
+- See PHY datasheets.
 
-### Link Layer (1) Protocols:
+### Link Layer (2) Protocols:
 1. **ARP** – **Address Resolution Protocol** (IP to MAC translation); here is an IP address please tell me the MAC.
 1. **NDP** – **Neighbor Discovery Protocol**; gathers local connections’ configuration, domain name servers (DNS), and gateways used to communicate with more distant systems.
 1. **OSPF** – **Open Shortest Path First**; an Interior Gateway (see IGP) type of a routine protocol for IP networks operating within a single autonomous system (Corporate Local Area Network); supports CIDR (classless Inter-Domain Routing) addressing model.
@@ -140,13 +140,13 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 1. **FDDI** – **Fiber Distributed Data Interface** is a protocol based on the token ring protocol which uses fiber optic connections in a local area network (LAN) that can extend in range up to 200 kilometers. 
 1. **OTN** - **Optical Transport Network** protocol.
 
-### Internet Layer / IP Layer / Network Layer (2) Protocols:
+### Network Layer / Internet Layer / IP Layer (3) Protocols:
 1. **IP** - **Internet Protocol**
 1. **ICMP** – **Internet Control Message Protocol**; network devices send error messages to the source IP when network problems prevent delivery of IP Packets.
 1. **ECN** – **Explicit Congestion Control** allows end-to-end notification of network congestion without dropping packets
 1. **IGMP** – **Internet Group Management Protocol** is a communications protocol used by nodes on the network to join multicast group membership. IGMP enables a node (receiver) to inform a multicast router (IGMP querier) of the node’s intention to receive particular multicast traffic.
 
-### Transport Layer (3) Protocols:
+### Transport Layer (4) Protocols:
 1. **UDP** - **User Datagram Protocol** (connectionless; unreliable; quick – fire and forget):
     1. Packet to Packet route is not guaranteed to be the same.
     1. Packets arrive out of order.
