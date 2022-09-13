@@ -8,6 +8,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
     - [Networking Fundamentals Playlist](https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi)
     - [Dynamic Routing Protocols](https://www.youtube.com/watch?v=KjNYEzEBRD8)
     - [Route Precedence -- How does a Router choose a path when multiple paths exist?](https://www.youtube.com/watch?v=PDcwijVC4XE)
+    - [How Data moves through a Network](https://www.youtube.com/watch?v=rYodcvhh7b8)
     - [How Data moves through the Internet](https://www.youtube.com/watch?v=YJGGYKAV4pA)
     - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
 
