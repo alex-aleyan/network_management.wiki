@@ -4,7 +4,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - [Networklessons](https://www.youtube.com/c/Networklessons)
 - [ProfessorMesser](https://www.youtube.com/c/professormesser)
     - [Network Troubleshooting Methodology](https://www.youtube.com/watch?v=L-hlrK9Dq7I)
-- [[System Engineer](https://www.youtube.com/channel/UCYXeWsTEK__JdAMds-_i6tA)](https://www.youtube.com/playlist?list=PLcxPetO_cDzvtZpI-zjKKsc1LZ7K_fDuC)
+- [System Engineer](https://www.youtube.com/channel/UCYXeWsTEK__JdAMds-_i6tA)](https://www.youtube.com/playlist?list=PLcxPetO_cDzvtZpI-zjKKsc1LZ7K_fDuC)
 - [Practical Networking YouTube](https://www.youtube.com/channel/UCKmU-GKiukM8LYjkJFb8oBQ)
     - [Networking Fundamentals Playlist](https://www.youtube.com/playlist?list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi)
     - [Dynamic Routing Protocols](https://www.youtube.com/watch?v=KjNYEzEBRD8)
@@ -12,6 +12,8 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
     - [How Data moves through a Network](https://www.youtube.com/watch?v=rYodcvhh7b8)
     - [How Data moves through the Internet](https://www.youtube.com/watch?v=YJGGYKAV4pA)
     - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
+- [NetworkChuck](https://www.youtube.com/c/NetworkChuck)
+- [NetworkEngineerPro](https://www.youtube.com/c/NetworkEngineerPro)
 
 ### Tools:
 - Lab Emulation Tools:
