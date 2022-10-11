@@ -20,7 +20,8 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - Lab Emulation Tools:
     - CISCO Packet Tracer.
     - Cisco Modeling Labs
-
+- https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html
+    - https://forge.kmi.open.ac.uk/pt/app/default.html#/s/BETXxDGnSiKxwd5cNKdb4A--
 ## Network Overview
 (λ , ɣ, μ, σ , α )
 
