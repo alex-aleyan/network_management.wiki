@@ -1,6 +1,7 @@
 ### short notes:
 
 ```
+  enable
   show ip igmp interface eth0/1
   
   show ip igmp snooping
