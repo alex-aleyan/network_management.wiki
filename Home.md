@@ -28,6 +28,8 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
         - https://developer.cisco.com/docs/modeling-labs/
         - https://developer.cisco.com/docs/modeling-labs/#!cml-quick-start-guide/installing-cml
         - https://developer.cisco.com/docs/modeling-labs/#!cml-users-guide
+        - https://www.netacad.com/courses/packet-tracer
+            - https://skillsforall.com/course/getting-started-cisco-packet-tracer?utm_source=netacad.com&utm_medium=referral&utm_campaign=packet-tracer&userLang=en-US&userlogin=0
     - Cisco Modeling Labs
 - https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html
     - https://forge.kmi.open.ac.uk/pt/app/default.html#/s/BETXxDGnSiKxwd5cNKdb4A--
