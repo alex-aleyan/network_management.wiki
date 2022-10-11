@@ -14,6 +14,7 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
     - [CISCO Packet Tracer example](https://www.youtube.com/watch?v=iHioYYvQIMU&list=PLIFyRwBY_4bRmOsO1EIPOIC3T5HLvz2_6)
 - [NetworkChuck](https://www.youtube.com/c/NetworkChuck)
 - [NetworkEngineerPro](https://www.youtube.com/c/NetworkEngineerPro)
+- [Network Protocol Ladder Diagrams](https://www.eventhelix.com/networking/)
 
 ### Tools:
 - Lab Emulation Tools:
