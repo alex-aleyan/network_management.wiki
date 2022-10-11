@@ -15,7 +15,11 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 - [NetworkChuck](https://www.youtube.com/c/NetworkChuck)
 - [NetworkEngineerPro](https://www.youtube.com/c/NetworkEngineerPro)
 - [Networking Protocol Sequence Diagrams](https://www.eventhelix.com/networking/)
-
+- CISCO shell commands:
+    - https://www.cisco.com/c/en/us/td/docs/server_nw_virtual/2-5_release/command_reference/show.html#wp1120849
+    - https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/command/reference/cf_book.pdf
+    - https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book.pdf
+    - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/12-2_20_se/command/reference/3560cr/intro.pdf
 ### Tools:
 - Lab Emulation Tools:
     - CISCO Packet Tracer.
