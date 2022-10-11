@@ -23,6 +23,11 @@ Cheat sheets on stuff I found online and and www.networklessons.com (<- Highly r
 ### Tools:
 - Lab Emulation Tools:
     - CISCO Packet Tracer.
+        - https://learningnetwork.cisco.com/s/packet-tracer-alternative-lab-solutions
+        - https://learningnetworkstore.cisco.com/cisco-modeling-labs-personal/cisco-modeling-labs-personal/CML-PERSONAL.html
+        - https://developer.cisco.com/docs/modeling-labs/
+        - https://developer.cisco.com/docs/modeling-labs/#!cml-quick-start-guide/installing-cml
+        - https://developer.cisco.com/docs/modeling-labs/#!cml-users-guide
     - Cisco Modeling Labs
 - https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html
     - https://forge.kmi.open.ac.uk/pt/app/default.html#/s/BETXxDGnSiKxwd5cNKdb4A--
