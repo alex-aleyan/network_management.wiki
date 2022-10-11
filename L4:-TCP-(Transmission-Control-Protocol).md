@@ -1,4 +1,5 @@
 ### Sources:
+- [TCP Sequence Diagrams](https://www.eventhelix.com/networking/tcp/)
 - https://networklessons.com/cisco/ccnp-route/introduction-to-tcp-and-udp?utm_source=youtube&utm_medium=social&utm_campaign=Introduction%20to%20TCP%20and%20UDP
 - [Introduction to TCP and UDP](https://www.youtube.com/watch?v=ILKxzaKEsI0)
 - [TCP/IP Stack Tutorial](https://www.youtube.com/watch?v=R30zDT7KVM8)
