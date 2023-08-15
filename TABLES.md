@@ -123,55 +123,62 @@ The 3 switching methods:
     ```
 
 ### TABLES:
-**Access List:**
-  show mac address-table #Lyaer 2 switching known MAC Addresses
-  show mac address-table vlan 1
-  show mac address-table static
-  show mac address-table dynamic
-  show mac address-table aging-time
-  show mac address-table multicast
-  show mac access-group
-  show mac access-group interface Gi1/0/14
-  
-  configure terminal
-  mac address-table static YOUR.MAC.ADDRESS.HERE vlan 1 interface Gi1/0/14
-  mac address-table static YOUR.MAC.ADDRESS.HERE vlan 1 interface Gi1/0/14 drop
-  
-  show mac address-table
-
-**ARP Table**:
-  show ip arp #ARP Table
-  show ip vlan 1
-
-  configure terminal
-  interface vlan 1
-  ip address 192.168.12.2 255.255.255.0
-  no ip address 192.168.12.2 255.255.255.0
-
-  show ip arp
-  show ip vlan 1
-
-**Static Route (Routing Table)**:
-  show ip route #Routing Table
-  ip route 192.168.40.0 255.255.255.0 192.168.12.1 #to reach anyone on 192.168.40.0/24 use 192.168.12.1
-
-**FIB Table** (Forwarding Information Base; Routing Table):
-  show ip cef
-  show ip cef switching statistics
-
-**Adjacency Table** (using ARP Table IP to MAC):
-  show adjacency summary
-
-3.  
-  Switch_1G_A# configure
-  Switch_1G_A# show running-config
-OR
-  Switch_1G_A# show running-config
-
-4. **MAC Address (Show Dynamic (learned) or Static (Configured) MACs)**:
-  show mac address-table
-  show mac address-table aging-time
-
+1. **Access List:**
+    ```
+    show mac address-table #Lyaer 2 switching known MAC Addresses
+    show mac address-table vlan 1
+    show mac address-table static
+    show mac address-table dynamic
+    show mac address-table aging-time
+    show mac address-table multicast
+    show mac access-group
+    show mac access-group interface Gi1/0/14
+    
+    configure terminal
+    mac address-table static YOUR.MAC.ADDRESS.HERE vlan 1 interface Gi1/0/14
+    mac address-table static YOUR.MAC.ADDRESS.HERE vlan 1 interface Gi1/0/14 drop
+    
+    show mac address-table
+    ```
+1. **ARP Table**:
+    ```
+    show ip arp #ARP Table
+    show ip vlan 1
+    
+    configure terminal
+    interface vlan 1
+    ip address 192.168.12.2 255.255.255.0
+    no ip address 192.168.12.2 255.255.255.0
+    
+    show ip arp
+    show ip vlan 1
+    ```
+1. **Static Route (Routing Table)**:
+    ```
+    show ip route #Routing Table
+    ip route 192.168.40.0 255.255.255.0 192.168.12.1 #to reach anyone on 192.168.40.0/24 use 192.168.12.1
+    ```
+1. **FIB Table** (Forwarding Information Base; Routing Table):
+    ```
+    show ip cef
+    show ip cef switching statistics
+    ```
+1. **Adjacency Table** (using ARP Table IP to MAC):
+    ```
+    show adjacency summary
+    ```
+1.
+    ```  
+    Switch_1G_A# configure
+    Switch_1G_A# show running-config
+    OR
+    Switch_1G_A# show running-config
+    ```
+1. **MAC Address (Show Dynamic (learned) or Static (Configured) MACs)**:
+    ```
+    show mac address-table
+    show mac address-table aging-time
+    ```
 4.1 **Dynamic MAC Info**:
   show interface status
   show mac address-table dynamic
