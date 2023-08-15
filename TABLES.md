@@ -91,36 +91,37 @@ The 3 switching methods:
 ### TCAM
 1. Show current TCAM usage:
 ```
- SW1#show platform tcam utilization 
+SW1#show platform tcam utilization 
 
- CAM Utilization for ASIC# 0                      Max            Used
-                                             Masks/Values    Masks/values
+CAM Utilization for ASIC# 0                      Max            Used
+                                            Masks/Values    Masks/values
 
- Unicast mac addresses:                        784/6272         13/26    
- IPv4 IGMP groups + multicast routes:          144/1152          6/26    
- IPv4 unicast directly-connected routes:       784/6272         13/26    
- IPv4 unicast indirectly-connected routes:     272/2176          8/44    
- IPv4 policy based routing aces:                 0/0             0/0     
- IPv4 qos aces:                                768/768         260/260   
- IPv4 security aces:                          1024/1024         27/27
+Unicast mac addresses:                        784/6272         13/26    
+IPv4 IGMP groups + multicast routes:          144/1152          6/26    
+IPv4 unicast directly-connected routes:       784/6272         13/26    
+IPv4 unicast indirectly-connected routes:     272/2176          8/44    
+IPv4 policy based routing aces:                 0/0             0/0     
+IPv4 qos aces:                                768/768         260/260   
+IPv4 security aces:                          1024/1024         27/27
 ```
 1. Show avalable SDM templates:
 ```
-  SW1# show sdm prefer ?
-    access              Access bias
-    default             Default bias
-    dual-ipv4-and-ipv6  Support both IPv4 and IPv6
-    ipe                 IPe bias
-    routing             Unicast bias
-    vlan                VLAN bias
-    |                   Output modifiers
-    <cr>
+SW1# show sdm prefer ?
+  access              Access bias
+  default             Default bias
+  dual-ipv4-and-ipv6  Support both IPv4 and IPv6
+  ipe                 IPe bias
+  routing             Unicast bias
+  vlan                VLAN bias
+  |                   Output modifiers
+  <cr>
 ```
 1. Set preferred SDM Template:
 ```
-  SW1# sdm prefer vlan
-  SW1# reload
+SW1# sdm prefer vlan
+SW1# reload
 ```
+
 ### TABLES:
 **Access List:**
   show mac address-table #Lyaer 2 switching known MAC Addresses
