@@ -1,35 +1,35 @@
 ### short notes:
 ```
-  show ip igmp interface eth0/1
-  
-  show ip igmp snooping
-  show ip igmp snooping vlan <VLAN_NUM>
-  show ip igmp snooping vlan <VLAN_NUM> detail
-  show ip igmp snooping querier
-  show ip igmp snooping groups
-  show ip igmp snooping groups detail
-  show ip igmp snooping groups 239.1.1.1 detail 
+show ip igmp interface eth0/1
 
-  show mac address-table #Lyaer 2 switching known MAC Addresses
-  show mac address-table vlan 1
-  show mac address-table static
-  show mac address-table dynamic
-  show mac address-table aging-time
-  show mac address-table multicast
+show ip igmp snooping
+show ip igmp snooping vlan <VLAN_NUM>
+show ip igmp snooping vlan <VLAN_NUM> detail
+show ip igmp snooping querier
+show ip igmp snooping groups
+show ip igmp snooping groups detail
+show ip igmp snooping groups 239.1.1.1 detail 
 
-  show mac access-group
-  show mac access-group interface Gi1/0/14
+show mac address-table #Lyaer 2 switching known MAC Addresses
+show mac address-table vlan 1
+show mac address-table static
+show mac address-table dynamic
+show mac address-table aging-time
+show mac address-table multicast
 
-  show ip route interface <Eth1/1>
-  show forwarding ip route
+show mac access-group
+show mac access-group interface Gi1/0/14
 
-  show arp
-  show arp access-list
-  show ip arp detail
-  
-  show ip cerf
-  show ip adjacency
-  show ip adjacency detail
+show ip route interface <Eth1/1>
+show forwarding ip route
+
+show arp
+show arp access-list
+show ip arp detail
+
+show ip cerf
+show ip adjacency
+show ip adjacency detail
 ```
 
 ### IP Routing L3: Ethernet Frame (matched against MAC Address in **Access List**) vs IP Packets (matched against IP Address in **Routing Table** or IP Address **Access List**).
