@@ -197,6 +197,3 @@ The 3 switching methods:
   Switch_1G_A(config)# show mac address-table static | include Fa0/1
 4.2.3 (Optional) to force switch drop all frames destined to **001d.a18b.36d0**:
   Switch_1G_A(config)# mac address-table static 001d.a18b.36d0 vlan 1 drop
-
-
-
