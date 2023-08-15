@@ -88,10 +88,9 @@ The 3 switching methods:
   * **Fast switching** (a.k.a. **Route Caching**): The first packet in a flow is examined by the CPU; the forwarding decision is cached in firmware for the next packets in the same flow.
   * **Cisco Express Forwarding**: Forwarding table created in hardware beforehand. All packets will be switched using hardware. This is the fastest method but there are some limitations. Multilayer switches and routers use CEF
 
-
-
+### TCAM
 1. Show current TCAM usage:
-<code>
+```
  SW1#show platform tcam utilization 
 
  CAM Utilization for ASIC# 0                      Max            Used
@@ -104,8 +103,9 @@ The 3 switching methods:
  IPv4 policy based routing aces:                 0/0             0/0     
  IPv4 qos aces:                                768/768         260/260   
  IPv4 security aces:                          1024/1024         27/27
-</code>
-2. Show avalable SDM templates:
+```
+1. Show avalable SDM templates:
+```
   SW1# show sdm prefer ?
     access              Access bias
     default             Default bias
@@ -115,10 +115,12 @@ The 3 switching methods:
     vlan                VLAN bias
     |                   Output modifiers
     <cr>
-
-3. Set preferred SDM Template:
+```
+1. Set preferred SDM Template:
+```
   SW1# sdm prefer vlan
   SW1# reload
+```
 ### TABLES:
 **Access List:**
   show mac address-table #Lyaer 2 switching known MAC Addresses
