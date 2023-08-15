@@ -1,4 +1,5 @@
 ### short notes:
+```
   show ip igmp interface eth0/1
   
   show ip igmp snooping
@@ -29,7 +30,7 @@
   show ip cerf
   show ip adjacency
   show ip adjacency detail
-
+```
 
 ### IP Routing L3: Ethernet Frame (matched against MAC Address in **Access List**) vs IP Packets (matched against IP Address in **Routing Table** or IP Address **Access List**).
 - **Access List**
@@ -38,19 +39,19 @@
 - **Forwarding Information Table**
 - **Adjacency Table**
 - **Control Panel** uses information found in **Routing Table** and **ARP Table** to build **Hardware Tables** (**Forwarding Information Table** and **FIT**'s **Adjacency Table**). \\
-1. MAC Table:
+1. **MAC Table**:
     - Utilized by switching (L2) devices.
     - During the **Learning** stage (**Learn, Flood, Forward**), a switching device implements a **MAC table** to map a **port to a MAC address** by observing the **SRC MAC Addresses** on **incoming traffic** thus knowing which **MAC addresses** can be reach via the **port**.
     ```
     show mac address-table
     ```
-1. ARP Table:
+1. **ARP Table**:
     - starts out empty and filled based on the received packets or ARP requests.
     ```
     show arp
     show arp access-list
     ```
-1. Routing Table:
+1. **Routing Table**:
     - is a map of networks the router is aware of.
     - The Routing Table consists of **SubnetIP-to-Port** pairs specifying which **port|interface** to forward a packet to based on the packet's subnet.
         - [Routing Summarization @ 04:00](https://www.youtube.com/watch?v=zmxLg4jV0ts&list=PLIFyRwBY_4bRLmKfP1KnZA6rZbRHtxmXi&index=11) - Remember the more specific routing summary wins meaning 10.77.0.0/16 wins over 10.0.0.0/8 when a packet with an IP that starts with 10.77.XX.XX arrives onto Router.
@@ -62,7 +63,7 @@
     show ip interface Eth1/49
     show forwarding ip route
     ```
-1. FIB table (similar to Routing Table):
+1. **FIB** table (similar to **Routing Table**):
     ```
     show ip cerf
     show ip adjacency
