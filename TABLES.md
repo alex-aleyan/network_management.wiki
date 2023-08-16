@@ -167,7 +167,7 @@ The 3 switching methods:
     ```
     show adjacency summary
     ```
-1.
+1. Show currently running config:
     ```  
     Switch_1G_A# configure
     Switch_1G_A# show running-config
@@ -179,21 +179,28 @@ The 3 switching methods:
     show mac address-table
     show mac address-table aging-time
     ```
-4.1 **Dynamic MAC Info**:
-  show interface status
-  show mac address-table dynamic
-  show mac address-table dynamic interface Eth1/51
-  show mac aging time
-  clear mac address-table dynamic interface Eth1/51
-
-4.2 **Static MAC Info**:
-4.2.1. To assign a IP address to an interface:
-  Switch_1G_A(config)# interface fastEthernet eth1/49
-  Switch_1G_A(config-if)# no shutdown
-  Switch_1G_A(config-if)# ip address 192.168.14.1. 255.255.255.0
-4.2.2. To assign a Static MAC address (can be overridden only by an admin within the switch):
-  Switch_1G_A# show mac address-table dynamic vlan 1
-  Switch_1G_A(config)# mac address-table static 001d.a18b.36d0 vlan 1 interface eth1/49
-  Switch_1G_A(config)# show mac address-table static | include Fa0/1
-4.2.3 (Optional) to force switch drop all frames destined to **001d.a18b.36d0**:
-  Switch_1G_A(config)# mac address-table static 001d.a18b.36d0 vlan 1 drop
+1. **Dynamic MAC Info**:
+    ```
+    show interface status
+    show mac address-table dynamic
+    show mac address-table dynamic interface Eth1/51
+    show mac aging time
+    clear mac address-table dynamic interface Eth1/51
+    ```
+1. **Static MAC Info**:
+    1. To assign a IP address to an interface:
+        ```
+        Switch_1G_A(config)# interface fastEthernet eth1/49
+        Switch_1G_A(config-if)# no shutdown
+        Switch_1G_A(config-if)# ip address 192.168.14.1. 255.255.255.0
+        ```
+    1. To assign a Static MAC address (can be overridden only by an admin within the switch):
+        ```
+        Switch_1G_A# show mac address-table dynamic vlan 1
+        Switch_1G_A(config)# mac address-table static 001d.a18b.36d0 vlan 1 interface eth1/49
+        Switch_1G_A(config)# show mac address-table static | include Fa0/1
+        ```
+    1. (Optional) to force switch drop all frames destined to **001d.a18b.36d0**:
+        ```
+        Switch_1G_A(config)# mac address-table static 001d.a18b.36d0 vlan 1 drop
+        ```
