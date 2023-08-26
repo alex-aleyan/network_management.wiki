@@ -97,7 +97,10 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
     1. **SYN** (connection request)
     1. **FIN** (connection tear down)
     1. **Window Size** (AWD advertised window size) – receiver specifies how much data it’s willing to accept (not per packet but per transaction which may consist of multiple packets).
-1. **Checksum** – Remember Data Link Layer uses CRC, IP Layer uses a checksum, and TCP has this checksum that calculates the checksum for this pseudo header constructed from fields found in IP and TCP headers:
+1. **Checksum** – Remember 
+    1. **MAC Layer (Data Link)** uses **CRC**. 
+    1. **IP Layer (Network)** uses a **checksum**.
+    1. **TCP Layer (Transport)** has this checksum that calculates the checksum for this pseudo header constructed from fields found in IP and TCP headers:
 
         <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp009.png" width="400">
 
