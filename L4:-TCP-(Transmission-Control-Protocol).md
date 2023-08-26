@@ -349,10 +349,6 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
 
 ### GOTCHAS:
 ```
-[TCP/IP Gotchas](https://confluence.barcapint.com/pages/viewpage.action?pageId=1623912797)
-
- 
-
 Legend - INPUTS/OUTPUTS
 
     Upper case INPUTS are events from the other end of the connection.
