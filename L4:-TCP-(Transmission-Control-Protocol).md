@@ -75,16 +75,16 @@
 ### TCP Segment Format:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_header.png" width="600">
 
-1. Source Port (16 bits) – the process the data is coming from.
-1. Destination Port (16 its) – destination process the data is sent to.
-1. Sequence Number (32-bits) – is thepacket’s number with a twist. It’s the byte number for the 1st data byte in packet (always starts with a random number + 1st byte number in packet):
+1. **Source Port** (16 bits) – the process the data is coming from.
+1. **Destination Port** (16 its) – destination process the data is sent to.
+1. **Sequence Number** (32-bits) – is thepacket’s number with a twist. It’s the byte number for the 1st data byte in packet (always starts with a random number + 1st byte number in packet):
     1. For example, if we send 2 packets where the 1st packet contains byte 0 thru byte 9, and the 2nd packet contains byte 10 thru byte 29. The Sequence Number field in the 1st packet will be set to 0 and the Sequence Number field in the 2nd packet will be set to 10.
     1. Used to be tighted to the timer but Kevin Mitnick showed it opens a security issue since it could be predicted.
     1. Initial Sequence Number (ISN) therefore starts with a random number and not zero nor a timer value.
     1. Another issue arises when Maximum lifetime of a Segment (MSL) is long enough for the Sequence number to roll over and starts reusing the sequence numbers thus the receiver might see an old packet arriving with the sequence number it’s expecting. Therefore the time for sequence number to wrap around should be greater than the maximum lifetime of a segment (MSL); typical MSL is 120 sec:
 Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
-1. Acknowledgement Number (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
-    1. ACK packets are sent by receiver every time receiver get a packet from a transmitter.
+1. **ACKnowledgement Number** (32-bit; valid only when ACK flag is set) – the receiver uses this field to acknowledge received bytes by sending the ACK message with this field set to the next expected byte (Sequence Number of the next byte expected by receiver) in data and the ACK flag set.
+    1. **ACK packets** are sent by receiver every time receiver get a packet from a transmitter.
 
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp007.png" width="400">
     <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp008.png" width="400">
@@ -106,10 +106,10 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
         1. Checksum (eight 0s).
         1. Protocol (set to 6 for TCP).
         1. TCP Segment Length field.
-1. Urgent Pointer – see word 4 -> urgent flag
-1. Options (time stamp, window size multiplier and others).
-1. Padding.
-1. Options – for later development.
+1. **Urgent Pointer** – see word 4 -> urgent flag
+1. **Options** (time stamp, window size multiplier and others).
+1. **Padding**.
+1. **Options** – for later development.
 ### Typical Message Exchange Diagrams:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp010.png" width="400">
 
