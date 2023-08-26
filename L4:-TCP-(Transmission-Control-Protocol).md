@@ -347,3 +347,88 @@ Ewnd = Awnd – data in flight (that has not been ack’d)
         1. Notice how with wireless we have a many more cases of incorrect assumptions by the protocol.
         1. Thus TCP Reno does a lot better in the wireless situation:
 
+### GOTCHAS:
+```
+[TCP/IP Gotchas](https://confluence.barcapint.com/pages/viewpage.action?pageId=1623912797)
+
+ 
+
+Legend - INPUTS/OUTPUTS
+
+    Upper case INPUTS are events from the other end of the connection.
+    Lower case INPUTS are events from the application (software talking to a NIC card)
+    OUTPUTs are events from this socket to the other end of connection.
+    Note: the client can close at least 3 different ways due to the order in which the ACK, and FIN/ACK packets may arrive. 
+
+ 
+
+Connection initialization:
+
+    We should go over the TCP FSM to make sure they implemented all of the “socket opening” scenarios.
+
+ 
+
+Tear down:
+
+    Test that all 3 tear down scenarios are supported .
+    Make sure that after the tear down, the server waits for the MLS before using the same port again. 
+
+ 
+
+Multiple Application Support:
+
+    tested by opening a large number of connections, closing the connections, opening the connections again…
+
+ 
+
+Segmentation:
+
+    support for message size variance - test by sending jumbo packets, tiny packets, jumbo packets again.
+        Remember there are 2 sets of TX and RX Queues:
+            2 in KERNEL
+            2 on a NIC.
+        The Queues in KERNEL are pushed/pulled based on timer expiration or other system configurations (/etc/sysctl.conf & /etc/sysctl.d/99-ched-attributes.conf).
+        The Queues on the NIC (in our case on the FPGA card) are configured via ethtool –G <devname> rx <N> rx-jumbo <N> tx <N> option.
+    Software writes multiple bursts of small data sizes - FPGA turns them into a jumbo packet based on timers values (timer period is large)
+    Software writes one large burst of data, FPGA segments it into many smaller packets (timer period is small).
+
+ 
+
+Sequence Number:
+
+    Sequence Number randomization - first packet sequence number is a random number, next packet is the same random number + the number of the first byte in that packet. We need to see if they implemented this sequence number randomization or do they just count up from 0. This is mostly a security issue and not a performance (throughput/latency) issue.
+    The sequence number wraparound issue: A packet with the a large lifetime may end up wondering around a network (typically indicates issues with the network configuration – loops). The MSL (Maximum Segment Lifetime) configured to be larger than the sequence number wraparound period, or too large of the window size may cause the receiver to receive old duplicate packets as new ones. We need to make sure they utilized a time stamp in the options field which resolves this sequence number wraparound issue.
+
+ 
+
+Flags:
+
+    PUSH flag:
+        Sending: the NIC card should not buffer the packet that has the PUSH field set, but should forward this packet immediately onto the network;
+        Receiving: the received packet is sent to the KERNEL bypassing the NIC’s Rx Queue.
+    RESET flag – must reset the connection (what happens to sequence number, timer, etc).
+
+ 
+
+Retransmission support:
+
+    Absence of ACK should cause retransmission.
+    Server/client should ask for data that it expected to receive and didn’t receive.
+    Synchronization (reordering) – in the test bench, do they send packets out of order.
+    Duplicate data should not be accepted but dropped – in the test bench, do they send a bunch of packets and resend duplicates after a while to see if it breaks things.
+
+ 
+
+Flow and congestion control:
+
+    slow receiver pushes back at fast transmitter by adjusting down the AWND (Advertised Window Size) .
+    Too large of a AWND at higher data rates can cause the sequence number to wrap around - solved by having the receiver look up the time stamp (options) in addition to the sequence number. If next sequence number has timer value older than the previous sequence number will be caught as problematic packet. Timer range shall not be low enough for the timer to wrap around producing new packets with the “older” time stamp (watch those frequencies!)
+    Deadlock handling: Receiver is full and responds with 0 AWND ACK, the sender stops sending, the receiver needs to receive a packet to send an ACK with a non-zero AWND  – resolved by having the sender send the small “probing” packets which allows the receiver to respond with the updated AWND  Make sure the sender knows to probe the receiver when receiver’s buffers are overwhelmed and the receiver responds with 0 AWND  ACKs. 
+
+ 
+
+Reincarnation:
+
+    A new connection is opened using the same port that it just torn down. Can cause problems of the old connection’s packets arriving to this newly established connections.
+    resolved by utilizing a timer stamp in the option field & the TCP state machine remaining in TIME_WAIT state after teardown for longer than the MLS.
+```
