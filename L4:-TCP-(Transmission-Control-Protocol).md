@@ -9,6 +9,7 @@
 - [Practical Networking: TCP - 12 simple ideas to explain the Transmission Control Protocol](https://youtu.be/JFch3ctY6nE?si=49l2f6fNs9OomFMH)
 ### Reference Code 
 - [socket_programming - Ch06:-Connection-Oriented-Protocols](https://github.com/alex-aleyan/socket_programming/wiki/Ch06:-Connection-Oriented-Protocols)
+- FXIME: ADD PYTHON HERE!
 ### TCP/IP Protocol Overview:
 1. Segment (Packets) format.
 1. Ports provide segment **Multiplexing/De-multiplexing**; think of NIC card as of a multiplexer (multiple sockets with different ports pump packets into a single NIC on one side of the NIC and the packets are pushed out onto a single cable on the other side of the NIC) and de-multiplexer (single cable feeds the data into the NIC on the network side and the data exits the NIC onto multiple sockets with different ports on the OS side).
