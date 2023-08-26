@@ -6,7 +6,7 @@
 - [TCP Three Way Handshake](https://www.youtube.com/watch?v=8-WpoF1cLtc)
 - [TCP connection walk through - establish, send, and tear down](https://www.youtube.com/watch?v=F27PLin3TV0)
 - [TCP Connection Management <- So So material](https://www.youtube.com/watch?v=wQ4_N73duO0)
-- [TCP - 12 simple ideas to explain the Transmission Control Protocol](https://youtu.be/JFch3ctY6nE?si=49l2f6fNs9OomFMH)
+- [Practical Networking: TCP - 12 simple ideas to explain the Transmission Control Protocol](https://youtu.be/JFch3ctY6nE?si=49l2f6fNs9OomFMH)
 ### Reference Code 
 - [socket_programming - Ch06:-Connection-Oriented-Protocols](https://github.com/alex-aleyan/socket_programming/wiki/Ch06:-Connection-Oriented-Protocols)
 ### TCP/IP Protocol Overview:
