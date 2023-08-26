@@ -120,8 +120,8 @@ Total Sequence Numbers (2^n) > 2 * MSL (sec) * Byte Rate (bytes/sec)
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp010.png" width="400">
 
 ### Connection Establishment (3-way handshake):
-<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_3way_handshake.txt.png" width="300">
-<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp012.png" width="400">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_3way_handshake.png" width="300">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_prior_incarnation.png" width="300">
 
 ### Connection Termination:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp013.png" width="400">
