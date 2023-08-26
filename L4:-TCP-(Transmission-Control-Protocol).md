@@ -120,9 +120,9 @@
 <img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_prior_incarnation.png" width="300">
 
 ### Connection Termination:
-<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_fin_ack_fin_ack.png" width="300">
-<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_fin_finack_ack.png" width="375">
-<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_rst.png" width="400">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_fin_ack_fin_ack.png" width="225">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_fin_finack_ack.png" width="275">
+<img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_rst.png" width="300">
 
 1. Two army problem – sender of the last terminating ACK never knows if that ACK reached the destination.
 
