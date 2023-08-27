@@ -34,17 +34,17 @@
 
 ### When using TCP, the Transport Protocol should:
 1. Support multiple application simultaneously on the host.
-1. Guarantee message delivery (no ACK = retransmission).
-1. Deliver messages in order.
+1. Guarantee message delivery (missing ACK => retransmission).
+1. Deliver messages in order (receiver sets ACK# to tell the sender the next byte it expects).
 1. Eliminate message duplicates (no loops; spanning-tree).
 1. Handle messages of any size (fragmentation and reassemble).
 1. Synchronization – reordering.
-1. Prevent multiple incarnations of the same connection – new client to server connection happens to have the same client port number that it just torn down.
+1. Prevent __incarnations__ of the same connection – new client to server connection happens to have __the same client port number__ that it just torn down.
 1. **Flow Control** (occurs at the edge of the network; handled via Sliding Window) – fast transmitter should not overwhelm a slow receiver (sliding window).
-    1. Sliding Window:
+    1. **Sliding Window**:
         1. Provides parallelism by pipe-lining data (number of frames per window).
-        1. By controlling the sliding window you limit the flow.
-1. **Congestion control** (occurs within the network; handled via Sliding Window) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
+        1. By dynamically controlling the sliding window size, you limit the flow. Receiver sets the AWD to 0, sender stops sending. Receiver sends another ACK with AWD to "non-zero," the sender resumes sending.
+1. **Congestion control** (occurs within the network; handled via **Sliding Window**) – happens when traffic from different sources converges at a single node (router/switch) in the network. Traffic incoming at different ports of the router/switch converges at the same single port to be forwarded out of the router/switch.
 
 ### TCP’s Reliable Byte-Stream (packet boundaries are not preserved) Service:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/tcp001.png" width="600">
