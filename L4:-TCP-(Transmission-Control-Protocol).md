@@ -114,12 +114,13 @@
 1. **Options** (time stamp, window size multiplier and others).
 1. **Padding**.
 1. **Options** – for later development.
-### Typical Message Exchange Diagrams:
-<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp010.png" width="400">
 
 ### Connection Establishment (3-way handshake):
 <img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_3way_handshake.png" width="300">
 <img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_syn_prior_incarnation.png" width="300">
+
+### Typical Message Exchange Diagrams:
+<img src="https://github.com/alex-aleyan/network_management/blob/master/tcp010.png" width="400">
 
 ### Connection Termination:
 <img src="https://github.com/alex-aleyan/network_management/blob/master/l4_tcp/tcp_teardown_fin_ack_fin_ack.png" width="225">
